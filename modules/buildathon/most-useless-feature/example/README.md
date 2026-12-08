@@ -65,7 +65,7 @@ That's a complete buildathon entry. To submit your own:
 
 1. Make your `index.html` (or any runnable project) do its pointless thing reliably.
 2. Write the one-sentence "this is useless because…" defense (checkpoint 4).
-3. Add a row to the [submissions table](../#submissions) with a link, via a pull request.
+3. Submit it as a pull request — see [How to submit](../#how-to-submit).
 
 ## Going further (deeper into the void)
 

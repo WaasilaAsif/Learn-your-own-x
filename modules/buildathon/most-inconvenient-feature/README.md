@@ -6,7 +6,7 @@
 **You'll build:** a feature that does its job correctly but is maximally tedious, confusing, or absurd to actually use
 **You'll understand:** that good UX is *invisible* — the fastest way to learn what makes an interface good is to deliberately make it terrible and watch people suffer
 **Format:** solo or teams of up to 3 · one evening of building · demo + vote at the end
-**Submission:** add a row to the [submissions table](#submissions) with links (see [How to submit](#how-to-submit))
+**Submission:** a pull request adding your project folder (see [How to submit](#how-to-submit))
 
 ---
 
@@ -39,21 +39,14 @@ A worked, runnable example lives in [`example/`](example/) — **The Inconvenien
 
 ## How to submit
 
+Submissions go through one pull request to this repo, following the shared steps in the [buildathon README](../#how-to-submit-your-project):
+
 1. Build your feature. A single self-contained `index.html` is perfect (no build step, opens anywhere), but any runnable project is fine.
-2. Put it somewhere with a link — a GitHub repo, a Gist, a GitHub Pages URL, a CodePen, or a short screen-recording.
-3. **Add one row to the [submissions table](#submissions) below** via a pull request. Keep the description to one line. Fill every column.
-4. Open the PR to the `buildathon` branch. Title it `Submit: <your feature name>`.
+2. Fork the repo and add a folder: `modules/buildathon/submissions/<your-project-name>/`.
+3. Put your project files there, plus a `README.md` with your members' name/email/CMS, the project name and a one-line description, how to run it, and a deployed link if you have one.
+4. Open a pull request titled `<Project Name> – Inconvenient`, editing only your own folder.
 
-That PR *is* your entry. (Bonus: for many of you this is also real practice of the module 00 fork → branch → PR workflow.)
-
-## Submissions
-
-Add your entry as a new row. Newest at the bottom. Keep the example row at the top as the format reference.
-
-| Feature name | What it does (and why it's torture) | Team | Link |
-|--------------|-------------------------------------|------|------|
-| The Inconvenient Timer (example) | A working countdown timer you can only set by clicking "+1 second" — and the button runs away | Maintainers | [example/](example/) |
-| _Your feature_ | _one line_ | _you_ | _repo / demo / video_ |
+That PR *is* your entry. (For many of you it's also real practice of the module 00 fork → branch → PR workflow.)
 
 ---
 

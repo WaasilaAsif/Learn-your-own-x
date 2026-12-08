@@ -6,7 +6,7 @@
 **You'll build:** a feature that does *something*, does it reliably, and accomplishes absolutely *nothing* of value
 **You'll understand:** what "value" in software actually means — by building the purest possible absence of it, and defending why it's useless
 **Format:** solo or teams of up to 3 · one evening of building · demo + vote at the end
-**Submission:** add a row to the [submissions table](#submissions) with links (see [How to submit](#how-to-submit))
+**Submission:** a pull request adding your project folder (see [How to submit](#how-to-submit))
 
 ---
 
@@ -49,21 +49,14 @@ A worked, runnable example lives in [`example/`](example/) — **The Useless Mac
 
 ## How to submit
 
+Submissions go through one pull request to this repo, following the shared steps in the [buildathon README](../#how-to-submit-your-project):
+
 1. Build your pointless feature. A single self-contained `index.html` is perfect, but any runnable project is fine.
-2. Put it somewhere with a link — a GitHub repo, a Gist, a GitHub Pages URL, a CodePen, or a short screen-recording.
-3. **Add one row to the [submissions table](#submissions) below** via a pull request. One-line description, and one line defending its uselessness.
-4. Open the PR to the `buildathon` branch. Title it `Submit: <your useless thing>`.
+2. Fork the repo and add a folder: `modules/buildathon/submissions/<your-project-name>/`.
+3. Put your project files there, plus a `README.md` with your members' name/email/CMS, the project name and a one-line description (include your one-line defense of its uselessness), how to run it, and a deployed link if you have one.
+4. Open a pull request titled `<Project Name> – Useless`, editing only your own folder.
 
 That PR *is* your entry. (For many of you it's also real practice of the module 00 fork → branch → PR workflow.)
-
-## Submissions
-
-Add your entry as a new row. Newest at the bottom. Keep the example row at the top as the format reference.
-
-| Feature name | What it does | Why it's useless | Team | Link |
-|--------------|--------------|------------------|------|------|
-| The Useless Machine (example) | A switch that flips itself back off every time you turn it on | You can never leave it on, so it achieves nothing | Maintainers | [example/](example/) |
-| _Your feature_ | _one line_ | _one line_ | _you_ | _repo / demo / video_ |
 
 ---
 

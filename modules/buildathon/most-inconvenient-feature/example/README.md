@@ -62,7 +62,7 @@ That's a complete buildathon entry. To submit your own:
 
 1. Make your `index.html` (or any runnable project) do its task correctly but awfully.
 2. Confirm checkpoint 4 for *your* task — it must complete every time.
-3. Add a row to the [submissions table](../#submissions) with a link, via a pull request.
+3. Submit it as a pull request — see [How to submit](../#how-to-submit).
 
 ## Going further (crank the cruelty)
 
