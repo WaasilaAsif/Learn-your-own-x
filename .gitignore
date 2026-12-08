@@ -1,0 +1,4 @@
+
+./hidden/
+# Ignore all files in the hidden directory
+hidden/*
