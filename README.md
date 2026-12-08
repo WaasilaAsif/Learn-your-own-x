@@ -19,11 +19,11 @@
 
 </div>
 
-> 🏆 **GDGoC NUST × Capital Youth Expo 2026:** submitting? Start at [events/cye-2026](events/cye-2026/).
+> 🏆 **GDGoC NUST Most Useless & Most Inconvenient Buildathon:** submitting your project? Start at [modules/buildathon](modules/buildathon/#how-to-submit-your-project).
 
-> Want to follow more upcoming hackathons? See [opportunities/hackathons.md](opportunities/hackathons.md) . 
+> 🚀 **Hunting for a hackathon to join?** A curated, open-to-join list, refreshed every Monday — see [opportunities/hackathons.md](opportunities/hackathons.md).
+
 ---
-
 Each module is a handout for a live workshop run by GDGoC NUST, and a self-paced guide for anyone else. Every module has starter code that runs on day one, and staged checkpoints you can verify yourself.
 
 Maintained by [Waasila Asif](https://github.com/WaasilaAsif). Workshops run by the GDGoC NUST core team.
