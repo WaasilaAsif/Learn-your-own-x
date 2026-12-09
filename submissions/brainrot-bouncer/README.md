@@ -21,10 +21,10 @@ Built with plain JavaScript, HTML/CSS and a JSON manifest. No frameworks and no 
 
 ## How to Run
 
-1. Download or clone this folder (it contains manifest.json, content.js and style.css).
+1. Get the project files. They are in the folder `submissions/brainrot-bouncer/` of this repo. Either download the whole repo (Code → Download ZIP, then unzip it and open `submissions/brainrot-bouncer`), or download the 3 files (`manifest.json`, `content.js`, `style.css`) and put them together in one new folder on your computer, for example `brainrot-bouncer`. All 3 files must be in the same folder.
 2. Open Google Chrome (or Edge) and go to `chrome://extensions`.
 3. Turn on **Developer mode** (top right).
-4. Click **Load unpacked** and select this folder.
+4. Click **Load unpacked** and select that folder (the one that directly contains `manifest.json`, `content.js`, `style.css` ).
 5. Open https://www.instagram.com/reels/ and the bouncer will appear.
 6. For the voice puzzle, click Allow when Chrome asks for the microphone. It only measures loudness and records nothing.
 
