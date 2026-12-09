@@ -1,0 +1,294 @@
+/* Brainrot Bouncer styles. All classes start with "bb-" so they never clash with Instagram. */
+
+#bb-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: none;               /* JS switches this to flex */
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 30%, #2b1055, #0b0b14 70%);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: #fff;
+}
+
+#bb-overlay * {
+  box-sizing: border-box;
+}
+
+.bb-card {
+  width: min(92vw, 440px);
+  margin: auto;
+  padding: 28px 24px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+}
+
+.bb-bouncer {
+  font-size: 56px;
+  line-height: 1;
+}
+
+.bb-card h1 {
+  margin: 8px 0 4px;
+  font-size: 26px;
+  font-weight: 800;
+  color: #fff;
+  background: none;
+}
+
+.bb-sub {
+  margin: 0 0 18px;
+  color: #c9c9e0;
+  font-size: 15px;
+}
+
+.bb-title {
+  margin-bottom: 12px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffd166;
+}
+
+.bb-box {
+  min-height: 110px;
+  margin-bottom: 10px;
+}
+
+.bb-big {
+  font-size: 44px;
+  line-height: 1.3;
+  margin-bottom: 14px;
+  letter-spacing: 4px;
+}
+
+.bb-text {
+  font-size: 18px;
+  line-height: 1.4;
+  margin-bottom: 14px;
+}
+
+.bb-input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 17px;
+  text-align: center;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.45);
+  border: 2px solid #6c5ce7;
+  border-radius: 12px;
+  outline: none;
+}
+.bb-input:focus {
+  border-color: #ffd166;
+}
+
+/* ---------- Sudoku ---------- */
+.bb-sudoku {
+  display: grid;
+  grid-template-columns: repeat(4, 56px);
+  grid-template-rows: repeat(4, 56px);
+  gap: 0;
+  width: max-content;
+  margin: 0 auto 10px;
+  border: 3px solid #ffd166;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.bb-cell {
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 0;
+  outline: none;
+}
+.bb-cell:focus {
+  background: rgba(108, 92, 231, 0.5);
+}
+.bb-given {
+  background: rgba(255, 209, 102, 0.22);
+  color: #ffd166;
+  -webkit-text-fill-color: #ffd166;
+  opacity: 1;
+}
+.bb-right {
+  border-right: 3px solid #ffd166;
+}
+.bb-bottom {
+  border-bottom: 3px solid #ffd166;
+}
+
+/* ---------- Messages and buttons ---------- */
+.bb-msg {
+  min-height: 40px;
+  margin: 6px 0 10px;
+  font-size: 14px;
+  color: #ff7675;
+}
+
+.bb-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.bb-buttons button {
+  padding: 11px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.bb-buttons button:hover {
+  transform: scale(1.05);
+}
+.bb-submit {
+  color: #fff;
+  background: linear-gradient(135deg, #6c5ce7, #e84393);
+}
+.bb-skip {
+  color: #ddd;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.bb-stats {
+  margin-top: 16px;
+  font-size: 13px;
+  color: #a5a5c8;
+}
+
+/* ---------- Wrong answer shake ---------- */
+.bb-shake {
+  animation: bb-shake 0.4s;
+}
+@keyframes bb-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(10px); }
+  60% { transform: translateX(-8px); }
+  80% { transform: translateX(8px); }
+}
+
+/* ---------- Success toast ---------- */
+.bb-toast {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  padding: 12px 22px;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #00b894, #0984e3);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  animation: bb-fade 2.2s forwards;
+  pointer-events: none;
+}
+@keyframes bb-fade {
+  0% { opacity: 0; transform: translate(-50%, -10px); }
+  10% { opacity: 1; transform: translate(-50%, 0); }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ---------- v2 additions ---------- */
+
+/* Crack the Code */
+.bb-code-intro {
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #c9c9e0;
+}
+.bb-clues {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.bb-clue {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px;
+  text-align: left;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 10px;
+}
+.bb-clue-digits {
+  display: flex;
+  gap: 4px;
+}
+.bb-clue-digits b {
+  width: 28px;
+  height: 32px;
+  line-height: 32px;
+  text-align: center;
+  font-size: 18px;
+  color: #ffd166;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+}
+.bb-clue-text {
+  flex: 1;
+  font-size: 13px;
+  color: #e6e6f5;
+}
+.bb-code-input {
+  letter-spacing: 12px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* ---------- Rant Mode ---------- */
+.bb-rant-timer {
+  margin-bottom: 6px;
+  font-size: 30px;
+  font-weight: 800;
+  color: #ffd166;
+}
+.bb-rant-cheer {
+  min-height: 20px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #55efc4;
+}
+
+.bb-mic-bar {
+  width: 100%;
+  height: 12px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+}
+.bb-mic-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #00b894, #ffd166, #e84393);
+  transition: width 0.1s;
+}
+.bb-rant-status {
+  min-height: 20px;
+  margin-bottom: 4px;
+  font-size: 14px;
+  color: #c9c9e0;
+}
