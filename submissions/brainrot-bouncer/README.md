@@ -11,8 +11,10 @@
 
 ## Short Description
 
-🚪🧠 Brainrot Bouncer: YOUR GET IT WHEN YOU EARN IT!! EARNING WHAT????? AN INSTAGRAM REEL🤩
+🚪🧠 Brainrot Bouncer: YOUR GET IT WHEN YOU EARN IT!! EARNING WHAT????? AN INSTAGRAM REEL🤩 
+
 Proudly solves no problem. Makes the easiest task (watching a reel) as painful as possible: talk out loud for 5 whole minutes , solve Sudoku, crack a code, or answer riddles . Then enjoy exactly one reel. Scroll again and the bouncer is back. Zero productivity gained. 10/10 inconvenient.
+
 100% RAGEBAITE😈. YOUR ME TIME SUCESSFULLY WASTED🤌🏻
 
 Built with plain JavaScript, HTML/CSS and a JSON manifest. No frameworks and no external services.
