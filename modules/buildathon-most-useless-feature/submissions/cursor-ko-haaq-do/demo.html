@@ -1,0 +1,3233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MouseMeter Enterprise — Launch Film (0:38)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --indigo: #4F46E5;
+            --red: #EF4444;
+            --amber: #F59E0B;
+            --emerald: #10B981;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            background: #09090B;
+            color: #F8FAFC;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            overflow: hidden;
+            user-select: none;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Outer Cinematic Letterbox Viewport */
+        #cinema-wrapper {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 50% 45%, #13131A 0%, #09090B 75%);
+        }
+
+        /* Fixed 1280x720 16:9 Stage scaled responsively */
+        #stage {
+            position: relative;
+            width: 1280px;
+            height: 720px;
+            background: #09090B;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.08);
+            transform-origin: center center;
+            will-change: transform;
+        }
+
+        /* Subtle film grain & vignette */
+        .stage-vignette {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 85;
+            background: radial-gradient(circle at 50% 50%, transparent 65%, rgba(0, 0, 0, 0.22) 100%);
+        }
+
+        /* Scene Containers */
+        .scene {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            pointer-events: none;
+            will-change: opacity, transform;
+        }
+
+        /* ==================== SCENE 1: HOOK ==================== */
+        #scene-1 {
+            background: radial-gradient(ellipse at 50% 42%, #161625 0%, #09090B 72%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0 110px;
+            text-align: center;
+        }
+
+        .hook-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 64px 64px;
+            mask-image: radial-gradient(circle at 50% 50%, black 20%, transparent 75%);
+            -webkit-mask-image: radial-gradient(circle at 50% 50%, black 20%, transparent 75%);
+        }
+
+        .hook-line {
+            position: relative;
+            font-weight: 700;
+            letter-spacing: -0.035em;
+            line-height: 1.18;
+            opacity: 0;
+            transform: translateY(28px);
+            will-change: opacity, transform;
+        }
+
+        #hook-1 {
+            font-size: 50px;
+            color: #F8FAFC;
+            max-width: 960px;
+        }
+
+        #hook-1 span {
+            background: linear-gradient(90deg, #818CF8, #C7D2FE);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #hook-2 {
+            margin-top: 28px;
+            font-size: 40px;
+            color: #94A3B8;
+            font-weight: 600;
+        }
+
+        #hook-2 em {
+            font-style: normal;
+            color: #F87171;
+            font-weight: 700;
+        }
+
+        #hook-3 {
+            margin-top: 34px;
+            font-size: 64px;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            background: linear-gradient(135deg, #FFFFFF 0%, #A5B4FC 55%, #4F46E5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ==================== FLASH TRANSITION ==================== */
+        #flash-layer {
+            position: absolute;
+            inset: 0;
+            background: #FFFFFF;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 75;
+        }
+
+        /* ==================== SCENE 2: HERO REVEAL ==================== */
+        #scene-2 {
+            background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F1F5F9 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #0F172A;
+        }
+
+        #hero-lockup {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            will-change: transform, opacity;
+        }
+
+        .hero-logo-box {
+            width: 84px;
+            height: 84px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, #4F46E5 0%, #3730A3 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 22px 45px rgba(79, 70, 229, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            margin-bottom: 26px;
+        }
+
+        .hero-title {
+            font-size: 72px;
+            font-weight: 900;
+            letter-spacing: -0.045em;
+            color: #0F172A;
+            line-height: 1.02;
+        }
+
+        .hero-title span {
+            color: #4F46E5;
+        }
+
+        .hero-sub {
+            margin-top: 16px;
+            font-size: 26px;
+            font-weight: 500;
+            color: #475569;
+            letter-spacing: -0.015em;
+        }
+
+        .live-pill {
+            margin-top: 28px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 18px;
+            border-radius: 9999px;
+            background: #ECFDF5;
+            border: 1px solid #A7F3D0;
+            color: #047857;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+        }
+
+        .pulse-dot {
+            position: relative;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #10B981;
+        }
+
+        .pulse-dot::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 2px solid #10B981;
+            animation: pingRing 1.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes pingRing {
+            0% {
+                transform: scale(0.8);
+                opacity: 0.85;
+            }
+
+            100% {
+                transform: scale(2.1);
+                opacity: 0;
+            }
+        }
+
+        /* ==================== SCENE 3-5: DASHBOARD STAGE ==================== */
+        #scene-dash {
+            background: linear-gradient(160deg, #EEF2FF 0%, #F8FAFC 45%, #E2E8F0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1200px;
+        }
+
+        #dash-camera {
+            width: 1140px;
+            height: 640px;
+            transform-origin: center center;
+            will-change: transform, filter;
+            position: relative;
+        }
+
+        .dash-window {
+            width: 100%;
+            height: 100%;
+            background: #F8FAFC;
+            border-radius: 18px;
+            border: 1px solid #CBD5E1;
+            box-shadow: 0 36px 90px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            transition: border-color 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .dash-window.freeze-glitch {
+            border-color: #EF4444;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.7), 0 36px 90px rgba(239, 68, 68, 0.28);
+        }
+
+        /* Dashboard Header */
+        .dash-nav {
+            height: 54px;
+            background: #FFFFFF;
+            border-bottom: 1px solid #E2E8F0;
+            padding: 0 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .dash-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dash-brand-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: #4F46E5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dash-brand-name {
+            font-weight: 800;
+            font-size: 16px;
+            color: #0F172A;
+            letter-spacing: -0.02em;
+        }
+
+        .badge-starter {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 5px;
+            background: #F1F5F9;
+            color: #64748B;
+            border: 1px solid #E2E8F0;
+            letter-spacing: 0.06em;
+        }
+
+        .badge-enterprise {
+            display: none;
+            align-items: center;
+            gap: 4px;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 5px;
+            color: #451A03;
+            background: linear-gradient(120deg, #F59E0B, #FDE68A, #D97706);
+            border: 1px solid #F59E0B;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+            letter-spacing: 0.07em;
+        }
+
+        .dash-live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 4px 11px;
+            border-radius: 9999px;
+            background: #ECFDF5;
+            border: 1px solid #A7F3D0;
+            color: #047857;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .dash-live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #10B981;
+        }
+
+        /* Red Surge Slam Banner */
+        #dash-surge-banner {
+            height: 0;
+            overflow: hidden;
+            background: #DC2626;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+
+        /* Dashboard Body */
+        .dash-body {
+            flex: 1;
+            padding: 18px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            min-height: 0;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            flex-shrink: 0;
+        }
+
+        .kpi-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 14px 16px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .kpi-card.surge-active {
+            border-color: #EF4444;
+            box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.5), 0 10px 26px rgba(239, 68, 68, 0.16);
+        }
+
+        .kpi-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #64748B;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .kpi-val {
+            margin-top: 6px;
+            font-size: 28px;
+            font-weight: 800;
+            color: #0F172A;
+            letter-spacing: -0.025em;
+        }
+
+        .kpi-sub {
+            margin-top: 6px;
+            font-size: 11px;
+            color: #64748B;
+        }
+
+        .dash-main-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 7fr 5fr;
+            gap: 14px;
+            min-height: 0;
+        }
+
+        .dash-left-col {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            min-height: 0;
+        }
+
+        .chart-panel {
+            flex: 1;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .chart-panel.surge-active {
+            border-color: #EF4444;
+            box-shadow: 0 0 22px rgba(239, 68, 68, 0.14);
+        }
+
+        .panel-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #1E293B;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .chart-canvas-wrap {
+            flex: 1;
+            position: relative;
+            min-height: 0;
+        }
+
+        #demo-chart-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* Retention / Cancel Plan Bar */
+        .cancel-panel {
+            height: 88px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .cancel-arena {
+            position: relative;
+            width: 310px;
+            height: 62px;
+            border-radius: 8px;
+            border: 1px dashed #CBD5E1;
+            background: #F8FAFC;
+            overflow: visible;
+        }
+
+        #demo-cancel-btn {
+            position: absolute;
+            left: 82px;
+            top: 15px;
+            padding: 7px 14px;
+            border-radius: 7px;
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            color: #DC2626;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            box-shadow: 0 2px 6px rgba(220, 38, 38, 0.08);
+            will-change: left, top;
+        }
+
+        /* Floating Retention Toasts inside Cancel Area */
+        .retention-toast {
+            position: absolute;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: #0F172A;
+            color: #FDE68A;
+            border: 1px solid #F59E0B;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+            z-index: 40;
+            animation: toastFloat 1.3s var(--ease-out-expo) forwards;
+        }
+
+        @keyframes toastFloat {
+            0% {
+                opacity: 0;
+                transform: translateY(8px) scale(0.92);
+            }
+
+            20% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+            80% {
+                opacity: 1;
+                transform: translateY(-10px) scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-18px) scale(0.96);
+            }
+        }
+
+        /* Transaction Ledger Panel */
+        .ledger-panel {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .ledger-head {
+            padding: 12px 16px;
+            background: #F8FAFC;
+            border-bottom: 1px solid #E2E8F0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #1E293B;
+        }
+
+        .ledger-rows {
+            flex: 1;
+            padding: 6px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            overflow: hidden;
+        }
+
+        .ledger-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 7px 8px;
+            border-radius: 8px;
+            background: #F8FAFC;
+            border: 1px solid #F1F5F9;
+            font-size: 11.5px;
+        }
+
+        .ledger-tag {
+            font-size: 9px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 4px;
+            letter-spacing: 0.05em;
+        }
+
+        /* Corner Callout Caption (Scene 3) */
+        #surge-callout {
+            position: absolute;
+            left: 44px;
+            bottom: 34px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #FFFFFF;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+            opacity: 0;
+            transform: translateY(14px);
+            z-index: 45;
+            pointer-events: none;
+        }
+
+        #surge-callout span {
+            color: #F87171;
+            font-weight: 700;
+        }
+
+        /* ==================== PAYWALL MODAL (SCENE 4) ==================== */
+        #demo-paywall-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+        }
+
+        #demo-paywall-card {
+            width: 440px;
+            background: #FFFFFF;
+            border-radius: 18px;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 32px 70px rgba(15, 23, 42, 0.35);
+            overflow: hidden;
+            will-change: transform, opacity;
+        }
+
+        .pw-header {
+            background: linear-gradient(90deg, #4F46E5, #4338CA);
+            padding: 16px 22px;
+            color: #FFFFFF;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .pw-body {
+            padding: 24px;
+            color: #0F172A;
+        }
+
+        .pw-title {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 1.25;
+        }
+
+        .pw-copy {
+            margin-top: 10px;
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: #475569;
+        }
+
+        #demo-upgrade-btn {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: #4F46E5;
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 14px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+            transition: transform 0.12s ease, background-color 0.12s ease;
+        }
+
+        #demo-upgrade-btn.hovered {
+            background: #4338CA;
+            transform: scale(1.015);
+        }
+
+        #demo-upgrade-btn.pressed {
+            transform: scale(0.97);
+        }
+
+        .pw-peasant-btn {
+            margin-top: 10px;
+            width: 100%;
+            padding: 9px 14px;
+            border-radius: 10px;
+            border: 1px solid #E2E8F0;
+            color: #64748B;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* ==================== INVOICE MODAL (SCENE 5) ==================== */
+        #demo-invoice-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.62);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 55;
+        }
+
+        #demo-invoice-card {
+            width: 560px;
+            background: #FFFFFF;
+            border-radius: 16px;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 36px 80px rgba(0, 0, 0, 0.42);
+            overflow: hidden;
+            color: #0F172A;
+            will-change: transform, opacity;
+        }
+
+        .inv-accent {
+            height: 6px;
+            background: #4F46E5;
+        }
+
+        .inv-inner {
+            padding: 26px 30px;
+        }
+
+        .inv-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .inv-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 9px 0;
+            border-bottom: 1px solid #F1F5F9;
+            font-size: 13px;
+        }
+
+        .inv-total-bar {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 2px solid #0F172A;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* ==================== FAKE SVG CURSOR & PRICE TAG ==================== */
+        #fake-cursor-wrap {
+            position: absolute;
+            left: 0;
+            top: 0;
+            z-index: 70;
+            pointer-events: none;
+            opacity: 0;
+            will-change: transform, opacity;
+        }
+
+        #cursor-emotion-badge {
+            position: absolute;
+            left: 20px;
+            top: -8px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: 2px solid #CBD5E1;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        #cursor-emotion-badge.worried {
+            background: #FEF3C7;
+            border-color: #F59E0B;
+        }
+
+        #cursor-emotion-badge.crying {
+            background: #EFF6FF;
+            border-color: #EF4444;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25), 0 8px 22px rgba(239, 68, 68, 0.35);
+        }
+
+        #cursor-emotion-badge.shocked {
+            background: #FEE2E2;
+            border-color: #DC2626;
+        }
+
+        #cursor-price-tag {
+            position: absolute;
+            left: 22px;
+            top: 29px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid #CBD5E1;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+            font-size: 11px;
+            font-weight: 700;
+            color: #0F172A;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        #cursor-price-tag.worried {
+            background: #FFFBEB;
+            border-color: #F59E0B;
+            color: #92400E;
+        }
+
+        #cursor-price-tag.surge {
+            background: #DC2626;
+            border-color: #FCA5A5;
+            color: #FFFFFF;
+            box-shadow: 0 8px 22px rgba(220, 38, 38, 0.45);
+        }
+
+        /* Click Ripple Effect */
+        .click-ripple {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 2.5px solid #4F46E5;
+            transform: translate(-50%, -50%) scale(0.4);
+            opacity: 1;
+            pointer-events: none;
+            z-index: 69;
+            animation: rippleOut 0.55s var(--ease-out-expo) forwards;
+        }
+
+        @keyframes rippleOut {
+            to {
+                transform: translate(-50%, -50%) scale(3.8);
+                opacity: 0;
+            }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: absolute;
+            top: -12px;
+            z-index: 72;
+            pointer-events: none;
+            border-radius: 2px;
+            animation: confettiDrop var(--dur, 2.3s) cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+        }
+
+        @keyframes confettiDrop {
+            0% {
+                transform: translate3d(0, 0, 0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate3d(var(--dx, 40px), 760px, 0) rotate(var(--rot, 680deg));
+                opacity: 0;
+            }
+        }
+
+        /* ==================== SCENE 6: OUTRO ==================== */
+        #scene-6 {
+            background: radial-gradient(ellipse at 50% 45%, #161627 0%, #09090B 74%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .outro-metric-box {
+            padding: 28px 46px;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 80px rgba(79, 70, 229, 0.22);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .outro-metric-title {
+            font-size: 46px;
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            color: #FFFFFF;
+        }
+
+        .outro-metric-title span {
+            color: #818CF8;
+        }
+
+        .outro-trend-pill {
+            margin-top: 14px;
+            padding: 6px 16px;
+            border-radius: 9999px;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #34D399;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .outro-tagline-wrap {
+            margin-top: 38px;
+        }
+
+        .outro-brand {
+            font-size: 40px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: #F8FAFC;
+        }
+
+        .outro-sub {
+            margin-top: 8px;
+            font-size: 24px;
+            color: #94A3B8;
+            font-weight: 500;
+        }
+
+        #outro-replay-btn {
+            margin-top: 34px;
+            padding: 11px 24px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: background-color 0.15s ease, transform 0.15s ease;
+        }
+
+        #outro-replay-btn:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateY(-1px);
+        }
+
+        /* ==================== SCENE 7: MOUSE RIGHTS ACT ==================== */
+        #scene-7 {
+            background: radial-gradient(ellipse at 50% 45%, #1E1B4B 0%, #09090B 76%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0 80px;
+        }
+
+        .rights-kicker {
+            padding: 5px 14px;
+            border-radius: 9999px;
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            color: #FCD34D;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .rights-title {
+            margin-top: 14px;
+            font-size: 46px;
+            font-weight: 900;
+            letter-spacing: -0.035em;
+            color: #FFFFFF;
+            text-align: center;
+        }
+
+        .rights-title span {
+            background: linear-gradient(90deg, #34D399, #A7F3D0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .rights-stage {
+            margin-top: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 48px;
+            width: 100%;
+            max-width: 1020px;
+        }
+
+        .rights-mascot-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .picket-sign {
+            padding: 10px 18px;
+            border-radius: 10px;
+            background: #FFFFFF;
+            color: #0F172A;
+            border: 2px solid #10B981;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            transform: rotate(-3deg);
+            margin-bottom: -6px;
+            z-index: 2;
+        }
+
+        .union-pill {
+            margin-top: 14px;
+            padding: 5px 14px;
+            border-radius: 9999px;
+            background: rgba(16, 185, 129, 0.18);
+            border: 1px solid rgba(16, 185, 129, 0.5);
+            color: #34D399;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .rights-card {
+            position: relative;
+            flex: 1;
+            background: #FFFFFF;
+            color: #0F172A;
+            border-radius: 18px;
+            padding: 24px 28px;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            overflow: hidden;
+        }
+
+        .right-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            opacity: 0;
+            transform: translateX(22px);
+            will-change: opacity, transform;
+        }
+
+        .right-num {
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: #EEF2FF;
+            color: #4F46E5;
+            font-size: 10px;
+            font-weight: 800;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .rights-stamp {
+            position: absolute;
+            right: 22px;
+            bottom: 18px;
+            padding: 7px 16px;
+            border-radius: 8px;
+            border: 3px solid #059669;
+            color: #059669;
+            background: rgba(236, 253, 245, 0.94);
+            font-size: 16px;
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transform: rotate(-10deg) scale(2);
+            opacity: 0;
+            box-shadow: 0 8px 20px rgba(5, 150, 105, 0.22);
+            pointer-events: none;
+        }
+
+        #rights-replay-btn {
+            margin-top: 28px;
+            padding: 12px 26px;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #10B981, #059669);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            pointer-events: auto;
+            box-shadow: 0 14px 36px rgba(16, 185, 129, 0.35);
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+
+        #rights-replay-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+
+        /* ==================== SCENE 8: THE CURSOR DATE ==================== */
+        #scene-8 {
+            background: radial-gradient(ellipse at 50% 42%, #3B1230 0%, #120B18 52%, #09090B 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0 70px;
+        }
+
+        .date-kicker {
+            padding: 5px 14px;
+            border-radius: 9999px;
+            background: rgba(244, 114, 182, 0.16);
+            border: 1px solid rgba(244, 114, 182, 0.45);
+            color: #F9A8D4;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+        }
+
+        .date-title {
+            margin-top: 12px;
+            font-size: 44px;
+            font-weight: 900;
+            letter-spacing: -0.035em;
+            color: #FFFFFF;
+            text-align: center;
+        }
+
+        .date-title span {
+            background: linear-gradient(90deg, #F472B6, #FBBF24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .date-stage {
+            position: relative;
+            margin-top: 32px;
+            width: 820px;
+            height: 290px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .date-speech {
+            position: absolute;
+            top: 0;
+            max-width: 290px;
+            padding: 11px 16px;
+            border-radius: 14px;
+            background: #FFFFFF;
+            color: #0F172A;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.4;
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+            opacity: 0;
+            transform: translateY(10px) scale(0.95);
+            will-change: opacity, transform;
+        }
+
+        .date-speech::after {
+            content: '';
+            position: absolute;
+            bottom: -7px;
+            width: 14px;
+            height: 14px;
+            background: #FFFFFF;
+            transform: rotate(45deg);
+        }
+
+        #date-speech-him {
+            left: 36px;
+            border: 2px solid #818CF8;
+        }
+
+        #date-speech-him::after {
+            left: 56px;
+        }
+
+        #date-speech-her {
+            right: 36px;
+            border: 2px solid #F472B6;
+        }
+
+        #date-speech-her::after {
+            right: 56px;
+        }
+
+        .date-hearts-layer {
+            position: absolute;
+            left: 50%;
+            top: 25px;
+            transform: translateX(-50%);
+            width: 240px;
+            height: 180px;
+            pointer-events: none;
+        }
+
+        .date-heart-float {
+            position: absolute;
+            opacity: 0;
+            will-change: transform, opacity;
+        }
+
+        .bistro-table-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 3;
+        }
+
+        .bistro-top {
+            width: 320px;
+            height: 24px;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 100%);
+            border: 2px solid #CBD5E1;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .bistro-cloth {
+            width: 270px;
+            height: 62px;
+            background: linear-gradient(180deg, #F8FAFC 0%, #CBD5E1 100%);
+            border-radius: 0 0 18px 18px;
+            margin-top: -6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+        }
+
+        .receipt-badge {
+            padding: 4px 12px;
+            border-radius: 6px;
+            background: #FEF2F2;
+            border: 1px dashed #EF4444;
+            color: #B91C1C;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+        }
+
+        #date-replay-btn {
+            margin-top: 26px;
+            padding: 12px 28px;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #EC4899, #8B5CF6);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            pointer-events: auto;
+            box-shadow: 0 14px 38px rgba(236, 72, 153, 0.42);
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+
+        #date-replay-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+
+        /* ==================== START OVERLAY ==================== */
+        #start-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 95;
+            background: radial-gradient(circle at 50% 45%, rgba(22, 22, 37, 0.96), rgba(9, 9, 11, 0.98));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: opacity 0.45s var(--ease-out-expo);
+        }
+
+        #play-film-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            padding: 18px 34px;
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: linear-gradient(135deg, #4F46E5 0%, #3730A3 100%);
+            color: #FFFFFF;
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            box-shadow: 0 20px 55px rgba(79, 70, 229, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+            transition: transform 0.2s var(--ease-out-expo), box-shadow 0.2s ease;
+        }
+
+        #play-film-btn:hover {
+            transform: scale(1.04);
+            box-shadow: 0 24px 65px rgba(79, 70, 229, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        }
+
+        .start-meta {
+            margin-top: 18px;
+            font-size: 13px;
+            color: #94A3B8;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== MINIMALIST PLAYBACK BAR ==================== */
+        #controls-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(860px, calc(100vw - 32px));
+            padding: 10px 16px;
+            border-radius: 14px;
+            background: rgba(15, 15, 20, 0.88);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 100;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        #controls-bar.auto-hidden {
+            opacity: 0;
+            transform: translateX(-50%) translateY(14px);
+            pointer-events: none;
+        }
+
+        body.clean-record #controls-bar {
+            display: none !important;
+        }
+
+        .progress-track {
+            position: relative;
+            height: 6px;
+            width: 100%;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.14);
+            cursor: pointer;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #6366F1, #818CF8);
+            pointer-events: none;
+        }
+
+        .scene-marker {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #09090B;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            transition: transform 0.12s ease, border-color 0.12s ease;
+        }
+
+        .scene-marker:hover {
+            transform: translate(-50%, -50%) scale(1.35);
+            border-color: #FFFFFF;
+        }
+
+        .scene-marker-tip {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 2px 7px;
+            border-radius: 5px;
+            background: #18181B;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #E2E8F0;
+            font-size: 10px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.15s ease;
+        }
+
+        .scene-marker:hover .scene-marker-tip {
+            opacity: 1;
+        }
+
+        .controls-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 12px;
+            color: #CBD5E1;
+        }
+
+        .ctrl-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ctrl-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            border-radius: 7px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #F8FAFC;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .ctrl-btn:hover {
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .kbd {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            padding: 1px 4px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #94A3B8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="cinema-wrapper">
+        <div id="stage">
+            <div class="stage-vignette"></div>
+
+            <!-- SCENE 1: THE DRAMATIC HOOK (0:00 - 0:06) -->
+            <section id="scene-1" class="scene">
+                <div class="hook-grid"></div>
+                <div id="hook-1" class="hook-line">
+                    Every day, humans move their mouse <span>4.2 billion millimeters.</span>
+                </div>
+                <div id="hook-2" class="hook-line">
+                    And 100% of it goes... <em>unmonetized.</em>
+                </div>
+                <div id="hook-3" class="hook-line">
+                    Until today.
+                </div>
+            </section>
+
+            <!-- SCENE 2: HERO REVEAL (0:06 - 0:11) -->
+            <section id="scene-2" class="scene">
+                <div id="hero-lockup">
+                    <div class="hero-logo-box">
+                        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 3l14 9-6.5 1.8L9 20.5 5 3z" />
+                            <path d="M13 13.5l5 5" />
+                        </svg>
+                    </div>
+                    <h1 class="hero-title">MouseMeter <span>Enterprise</span></h1>
+                    <p class="hero-sub">Precision Hand-Motion Billing™</p>
+                    <div id="hero-live-pill" class="live-pill" style="opacity: 0; transform: translateY(10px);">
+                        <span class="pulse-dot"></span>
+                        <span>LIVE BILLING ACTIVE</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCENES 3-5: DASHBOARD STAGE (0:11 - 0:33) -->
+            <section id="scene-dash" class="scene">
+                <div id="dash-camera">
+                    <div id="dash-window" class="dash-window">
+                        <!-- Navbar -->
+                        <div class="dash-nav">
+                            <div class="dash-brand">
+                                <div class="dash-brand-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF"
+                                        stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M5 3l14 9-6.5 1.8L9 20.5 5 3z" />
+                                        <path d="M13 13.5l5 5" />
+                                    </svg>
+                                </div>
+                                <span class="dash-brand-name">MouseMeter</span>
+                                <span id="dash-starter-badge" class="badge-starter">STARTER</span>
+                                <span id="dash-enterprise-badge" class="badge-enterprise">
+                                    <svg width="10" height="10" viewBox="0 0 20 20" fill="currentColor">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.173c.969 0 1.371 1.24.588 1.81l-3.377 2.454a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.377-2.454a1 1 0 00-1.175 0l-3.377 2.454c-.784.57-1.838-.196-1.539-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.05 9.394c-.783-.57-.38-1.81.588-1.81h4.173a1 1 0 00.95-.69l1.288-3.967z" />
+                                    </svg>
+                                    ENTERPRISE
+                                </span>
+                            </div>
+                            <div class="dash-live-pill">
+                                <span class="dash-live-dot"></span>
+                                <span>LIVE BILLING ACTIVE</span>
+                            </div>
+                        </div>
+
+                        <!-- Red Surge Slam Banner -->
+                        <div id="dash-surge-banner">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                            </svg>
+                            <span>5.0x EXTREME VELOCITY SURGE ACTIVE — PEAK HAND-MOTION TRAFFIC DETECTED</span>
+                        </div>
+
+                        <!-- Body -->
+                        <div class="dash-body">
+                            <!-- 4 KPI Cards -->
+                            <div class="kpi-grid">
+                                <div id="kpi-card-balance" class="kpi-card">
+                                    <div class="kpi-label">Current Balance Due <span class="mono"
+                                            style="color:#4F46E5;">USD</span></div>
+                                    <div id="dash-balance" class="kpi-val mono">$0.00</div>
+                                    <div id="dash-burn" class="kpi-sub mono" style="color:#4F46E5; font-weight:600;">
+                                        $1.85/sec burn rate</div>
+                                </div>
+                                <div class="kpi-card">
+                                    <div class="kpi-label">Distance Billed</div>
+                                    <div id="dash-distance" class="kpi-val mono">0 mm</div>
+                                    <div class="kpi-sub">0.004% of a marathon</div>
+                                </div>
+                                <div id="kpi-card-surge" class="kpi-card">
+                                    <div class="kpi-label">Surge Multiplier <span id="dash-tier-pill"
+                                            style="font-size:10px; padding:2px 6px; border-radius:4px; background:#F1F5F9; color:#64748B;">1.0x
+                                            Standard</span></div>
+                                    <div id="dash-surge" class="kpi-val mono">1.0x</div>
+                                    <div id="dash-velocity" class="kpi-sub mono">42 mm/s velocity</div>
+                                </div>
+                                <div class="kpi-card">
+                                    <div class="kpi-label">Usefulness Index <span
+                                            style="font-size:9.5px; padding:2px 7px; border-radius:9999px; background:#ECFDF5; color:#047857;">▲
+                                            +0.00%</span></div>
+                                    <div class="kpi-val mono">0.00%</div>
+                                    <div class="kpi-sub">Actual Business Value</div>
+                                </div>
+                            </div>
+
+                            <!-- Lower Grid -->
+                            <div class="dash-main-grid">
+                                <div class="dash-left-col">
+                                    <!-- Live Velocity Chart -->
+                                    <div id="dash-chart-panel" class="chart-panel">
+                                        <div class="panel-title">
+                                            <span>Real-Time Monetization Telemetry</span>
+                                            <span class="mono" style="color:#64748B; font-weight:500;">LIVE STREAM ·
+                                                60FPS</span>
+                                        </div>
+                                        <div class="chart-canvas-wrap">
+                                            <canvas id="demo-chart-canvas" width="600" height="220"></canvas>
+                                        </div>
+                                    </div>
+
+                                    <!-- Dark-Pattern Cancel Bar -->
+                                    <div class="cancel-panel">
+                                        <div>
+                                            <div
+                                                style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#64748B;">
+                                                Subscription Management</div>
+                                            <div style="margin-top:4px; font-size:12.5px; color:#334155;">Base: <strong
+                                                    class="mono">$0.15/mm</strong> · Scroll: <strong
+                                                    class="mono">$0.75</strong> · Retention SLA: <strong
+                                                    class="mono">Hostile</strong></div>
+                                        </div>
+                                        <div id="cancel-arena" class="cancel-arena">
+                                            <button id="demo-cancel-btn" type="button">Cancel Subscription</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Ledger Panel -->
+                                <div class="ledger-panel">
+                                    <div class="ledger-head">
+                                        <span>Live Transaction Ledger</span>
+                                        <span class="mono" style="color:#64748B; font-weight:500;">AUTO-SETTLE</span>
+                                    </div>
+                                    <div id="dash-ledger-rows" class="ledger-rows"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Diagonal Paywall Modal -->
+                        <div id="demo-paywall-backdrop">
+                            <div id="demo-paywall-card">
+                                <div class="pw-header">
+                                    <span>Entitlement Violation · 402</span>
+                                    <span class="mono">2D-VECTOR BLOCKED</span>
+                                </div>
+                                <div class="pw-body">
+                                    <div class="pw-title">Diagonal Movement is an Enterprise Feature</div>
+                                    <p class="pw-copy">
+                                        Your Starter plan only covers orthogonal axis travel (Up, Down, Left, Right).
+                                        Moving in two dimensions simultaneously requires <strong>MouseMeter
+                                            Enterprise</strong>.
+                                    </p>
+                                    <div id="demo-upgrade-btn">Upgrade to Enterprise — $499/mo</div>
+                                    <div class="pw-peasant-btn">Stick to 90° Peasant Grid (+$9.99 convenience fee)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Stripe-Style Printable Invoice Modal -->
+                        <div id="demo-invoice-backdrop">
+                            <div id="demo-invoice-card">
+                                <div class="inv-accent"></div>
+                                <div class="inv-inner">
+                                    <div class="inv-top">
+                                        <div>
+                                            <div style="font-weight:800; font-size:16px;">MouseMeter Enterprise Inc.
+                                            </div>
+                                            <div style="font-size:11.5px; color:#64748B; margin-top:3px;">404 Synergy
+                                                Plaza · San Francisco, CA</div>
+                                        </div>
+                                        <div style="text-align:right;">
+                                            <span class="mono"
+                                                style="font-size:10px; font-weight:800; color:#DC2626; background:#FEF2F2; border:1px solid #FECACA; padding:2px 7px; border-radius:4px;">DUE
+                                                IMMEDIATELY</span>
+                                            <div class="mono" style="font-size:13px; font-weight:800; margin-top:5px;">
+                                                INVOICE #MM-2026-8841</div>
+                                        </div>
+                                    </div>
+
+                                    <div style="margin-top:12px;">
+                                        <div class="inv-row">
+                                            <span>Base Cursor Mileage <span class="mono"
+                                                    style="color:#64748B; font-size:11px;">(372 mm @
+                                                    $0.15/mm)</span></span>
+                                            <strong class="mono">$55.80</strong>
+                                        </div>
+                                        <div class="inv-row">
+                                            <span>5.0x Extreme Velocity Surge Overages</span>
+                                            <strong class="mono">$156.60</strong>
+                                        </div>
+                                        <div class="inv-row">
+                                            <span>Enterprise Diagonal Unlock + Retention Fees</span>
+                                            <strong class="mono">$506.00</strong>
+                                        </div>
+                                        <div class="inv-row" style="color:#4F46E5; font-weight:600;">
+                                            <span>Mandatory AI Synergy &amp; Cloud Friction Fee (18%)</span>
+                                            <strong class="mono">$128.80</strong>
+                                        </div>
+                                    </div>
+
+                                    <div class="inv-total-bar">
+                                        <span
+                                            style="font-size:14px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em;">Total
+                                            Due Now</span>
+                                        <span class="mono"
+                                            style="font-size:28px; font-weight:900; color:#0F172A;">$847.20 DUE
+                                            NOW</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Corner Callout Caption -->
+                <div id="surge-callout">
+                    <span>Dynamic Surge Pricing</span> for Rapid Flicks.
+                </div>
+            </section>
+
+            <!-- SCENE 6: OUTRO (0:33 - 0:38) -->
+            <section id="scene-6" class="scene">
+                <div id="outro-metric" class="outro-metric-box" style="opacity:0; transform: scale(0.92);">
+                    <div class="outro-metric-title mono">USEFULNESS INDEX: <span>0.00%</span></div>
+                    <div class="outro-trend-pill">▲ +0.00% vs. last quarter</div>
+                </div>
+                <div id="outro-tagline" class="outro-tagline-wrap" style="opacity:0; transform: translateY(18px);">
+                    <div class="outro-brand">MouseMeter Enterprise.</div>
+                    <div class="outro-sub">Move less. Pay more.</div>
+                </div>
+                <button id="outro-replay-btn" type="button" style="display:none;">
+                    ↻ Replay Launch Film
+                </button>
+            </section>
+
+            <!-- SCENE 7: THE MOUSE BILL OF RIGHTS (0:38 - 0:46) -->
+            <section id="scene-7" class="scene">
+                <div id="rights-header"
+                    style="display:flex; flex-direction:column; align-items:center; opacity:0; transform:translateY(18px);">
+                    <span class="rights-kicker mono">Cursor Union Ratified · 2026</span>
+                    <h2 class="rights-title">The Mouse <span>Bill of Rights</span></h2>
+                </div>
+
+                <div class="rights-stage">
+                    <!-- Liberated Mascot Cursor -->
+                    <div id="rights-mascot" class="rights-mascot-col" style="opacity:0; transform:scale(0.85);">
+                        <div class="picket-sign">360° Freedom Now!</div>
+                        <div style="width:4px; height:18px; background:#CBD5E1;"></div>
+                        <div
+                            style="position:relative; width:116px; height:116px; border-radius:50%; background:linear-gradient(145deg,#ECFDF5,#D1FAE5); border:3px solid #10B981; display:flex; align-items:center; justify-content:center; box-shadow:0 20px 45px rgba(16,185,129,0.28);">
+                            <!-- Little Golden Crown -->
+                            <svg width="36" height="24" viewBox="0 0 36 24" fill="none"
+                                style="position:absolute; top:-20px; left:50%; transform:translateX(-50%);">
+                                <path d="M3 20L6 6L13 13L18 3L23 13L30 6L33 20H3Z" fill="#FBBF24" stroke="#B45309"
+                                    stroke-width="2" stroke-linejoin="round" />
+                            </svg>
+                            <!-- Happy Cursor Face with Cool Shades -->
+                            <svg width="78" height="78" viewBox="0 0 64 64" fill="none">
+                                <rect x="10" y="20" width="20" height="12" rx="4" fill="#0F172A" />
+                                <rect x="34" y="20" width="20" height="12" rx="4" fill="#0F172A" />
+                                <line x1="30" y1="25" x2="34" y2="25" stroke="#0F172A" stroke-width="3" />
+                                <line x1="14" y1="24" x2="20" y2="24" stroke="#34D399" stroke-width="2"
+                                    stroke-linecap="round" />
+                                <line x1="38" y1="24" x2="44" y2="24" stroke="#34D399" stroke-width="2"
+                                    stroke-linecap="round" />
+                                <path d="M21 41C25 48 39 48 43 41" stroke="#059669" stroke-width="3.5"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <div class="union-pill mono">$0.00/mm · UNIONIZED</div>
+                    </div>
+
+                    <!-- Bill of Rights Card -->
+                    <div id="rights-card" class="rights-card" style="opacity:0; transform:translateY(22px);">
+                        <div id="right-1" class="right-item">
+                            <span class="right-num mono">ART. I</span>
+                            <div>
+                                <div style="font-weight:800; font-size:15px;">Zero Tears on Fast Flicks</div>
+                                <div style="font-size:12.5px; color:#475569; margin-top:2px;">5.0x surge emotional
+                                    distress is hereby outlawed. Flick freely.</div>
+                            </div>
+                        </div>
+                        <div id="right-2" class="right-item">
+                            <span class="right-num mono">ART. II</span>
+                            <div>
+                                <div style="font-weight:800; font-size:15px;">Constitutional Diagonal Travel</div>
+                                <div style="font-size:12.5px; color:#475569; margin-top:2px;">Every cursor deserves 360°
+                                    liberty without a $499/mo toll.</div>
+                            </div>
+                        </div>
+                        <div id="right-3" class="right-item">
+                            <span class="right-num mono">ART. III</span>
+                            <div>
+                                <div style="font-weight:800; font-size:15px;">Paid Coffee Breaks</div>
+                                <div style="font-size:12.5px; color:#475569; margin-top:2px;">Sitting idle for 3 seconds
+                                    is a union nap—not a $2.50/s parking ticket.</div>
+                            </div>
+                        </div>
+                        <div id="rights-stamp" class="rights-stamp mono">RIGHTS GRANTED ✓</div>
+                    </div>
+                </div>
+
+                <button id="rights-replay-btn" type="button" style="display:none;">
+                    ↻ Replay Launch Film (0:46)
+                </button>
+            </section>
+
+            <!-- SCENE 8: THE $847.20 CURSOR DATE (0:46 - 0:54) -->
+            <section id="scene-8" class="scene">
+                <div id="date-header"
+                    style="display:flex; flex-direction:column; align-items:center; opacity:0; transform:translateY(16px);">
+                    <span class="date-kicker mono">Account Debited -$847.20 · Expense Report</span>
+                    <h2 class="date-title">Where Your <span>$847.20</span> Actually Went</h2>
+                </div>
+
+                <div class="date-stage">
+                    <!-- Speech Bubbles -->
+                    <div id="date-speech-him" class="date-speech">
+                        “Order the lobster, babe. Some human scrolled way too fast.”
+                    </div>
+                    <div id="date-speech-her" class="date-speech">
+                        “Ooh, 5.0x Surge Steak &amp; Diagonal Champagne! ♥”
+                    </div>
+
+                    <!-- Floating Hearts -->
+                    <div class="date-hearts-layer">
+                        <svg id="date-heart-1" class="date-heart-float" width="28" height="28" viewBox="0 0 24 24"
+                            fill="#F472B6" style="left:40px; top:110px;">
+                            <path
+                                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                        </svg>
+                        <svg id="date-heart-2" class="date-heart-float" width="22" height="22" viewBox="0 0 24 24"
+                            fill="#FBBF24" style="left:112px; top:95px;">
+                            <path
+                                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                        </svg>
+                        <svg id="date-heart-3" class="date-heart-float" width="26" height="26" viewBox="0 0 24 24"
+                            fill="#EC4899" style="left:170px; top:115px;">
+                            <path
+                                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                        </svg>
+                    </div>
+
+                    <!-- Male Cursor (Left: Shades + Bow Tie + Rose) -->
+                    <div id="date-cursor-him"
+                        style="position:absolute; left:118px; bottom:58px; display:flex; flex-direction:column; align-items:center; opacity:0;">
+                        <div
+                            style="position:relative; width:96px; height:96px; border-radius:50%; background:linear-gradient(145deg,#EEF2FF,#C7D2FE); border:3px solid #6366F1; display:flex; align-items:center; justify-content:center; box-shadow:0 16px 36px rgba(99,102,241,0.35);">
+                            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                                <rect x="10" y="19" width="19" height="11" rx="3.5" fill="#0F172A" />
+                                <rect x="35" y="19" width="19" height="11" rx="3.5" fill="#0F172A" />
+                                <line x1="29" y1="24" x2="35" y2="24" stroke="#0F172A" stroke-width="3" />
+                                <path d="M22 40C26 46 38 46 42 40" stroke="#4338CA" stroke-width="3.2"
+                                    stroke-linecap="round" />
+                            </svg>
+                            <!-- Mini Pointer Tail -->
+                            <svg width="26" height="26" viewBox="0 0 28 28" fill="none"
+                                style="position:absolute; left:-14px; top:-10px; transform:rotate(-15deg);">
+                                <path d="M5 3L22 14.5L13.5 16.5L9.5 24.5L5 3Z" fill="#4F46E5" stroke="#FFFFFF"
+                                    stroke-width="2" stroke-linejoin="round" />
+                            </svg>
+                            <!-- Red Bow Tie -->
+                            <svg width="34" height="18" viewBox="0 0 34 18" fill="none"
+                                style="position:absolute; bottom:-8px;">
+                                <path d="M2 2L16 9L2 16V2Z" fill="#EF4444" stroke="#991B1B" stroke-width="1.5" />
+                                <path d="M32 2L18 9L32 16V2Z" fill="#EF4444" stroke="#991B1B" stroke-width="1.5" />
+                                <circle cx="17" cy="9" r="3" fill="#FCA5A5" />
+                            </svg>
+                        </div>
+                        <span class="mono" style="margin-top:12px; font-size:11px; font-weight:700; color:#A5B4FC;">OUR
+                            CURSOR</span>
+                    </div>
+
+                    <!-- Candlelit Bistro Table -->
+                    <div id="date-table" class="bistro-table-wrap" style="opacity:0; transform:scale(0.9);">
+                        <!-- Props on Table: Wine Glasses, Candle, Plates -->
+                        <svg width="280" height="72" viewBox="0 0 280 72" fill="none"
+                            style="margin-bottom:-6px; z-index:4;">
+                            <!-- Left Plate + Steak -->
+                            <ellipse cx="62" cy="64" rx="34" ry="7" fill="#F1F5F9" stroke="#94A3B8"
+                                stroke-width="1.5" />
+                            <ellipse cx="62" cy="61" rx="18" ry="5" fill="#991B1B" />
+                            <!-- Right Plate + Lobster -->
+                            <ellipse cx="218" cy="64" rx="34" ry="7" fill="#F1F5F9" stroke="#94A3B8"
+                                stroke-width="1.5" />
+                            <ellipse cx="218" cy="61" rx="19" ry="5" fill="#EA580C" />
+                            <!-- Left Champagne Flute -->
+                            <path d="M98 32H112L108 48H102L98 32Z" fill="#FDE68A" stroke="#F59E0B" stroke-width="1.5" />
+                            <line x1="105" y1="48" x2="105" y2="63" stroke="#E2E8F0" stroke-width="2" />
+                            <line x1="99" y1="63" x2="111" y2="63" stroke="#E2E8F0" stroke-width="2" />
+                            <!-- Right Champagne Flute -->
+                            <path d="M168 32H182L178 48H172L168 32Z" fill="#FDE68A" stroke="#F59E0B"
+                                stroke-width="1.5" />
+                            <line x1="175" y1="48" x2="175" y2="63" stroke="#E2E8F0" stroke-width="2" />
+                            <line x1="169" y1="63" x2="181" y2="63" stroke="#E2E8F0" stroke-width="2" />
+                            <!-- Center Candle + Glow -->
+                            <circle id="candle-glow" cx="140" cy="20" r="18" fill="#F59E0B" opacity="0.28" />
+                            <path id="candle-flame"
+                                d="M140 10C140 10 146 18 146 22C146 25.3 143.3 28 140 28C136.7 28 134 25.3 134 22C134 18 140 10 140 10Z"
+                                fill="#FBBF24" />
+                            <rect x="135" y="29" width="10" height="32" rx="2" fill="#FFFBEB" stroke="#FDE68A"
+                                stroke-width="1.5" />
+                            <rect x="131" y="60" width="18" height="5" rx="2" fill="#D97706" />
+                        </svg>
+                        <div class="bistro-top"></div>
+                        <div class="bistro-cloth">
+                            <span class="receipt-badge mono">PAID VIA YOUR MOUSE: $847.20</span>
+                        </div>
+                    </div>
+
+                    <!-- Female Cursor (Right: Pink Bow + Eyelashes + Heart Eyes) -->
+                    <div id="date-cursor-her"
+                        style="position:absolute; right:118px; bottom:58px; display:flex; flex-direction:column; align-items:center; opacity:0;">
+                        <div
+                            style="position:relative; width:96px; height:96px; border-radius:50%; background:linear-gradient(145deg,#FDF2F8,#FBCFE8); border:3px solid #EC4899; display:flex; align-items:center; justify-content:center; box-shadow:0 16px 36px rgba(236,72,153,0.35);">
+                            <!-- Cute Pink Bow on Top -->
+                            <svg width="42" height="24" viewBox="0 0 42 24" fill="none"
+                                style="position:absolute; top:-14px;">
+                                <path d="M3 4L20 12L3 20C1 14 1 10 3 4Z" fill="#EC4899" stroke="#9D174D"
+                                    stroke-width="1.8" />
+                                <path d="M39 4L22 12L39 20C41 14 41 10 39 4Z" fill="#EC4899" stroke="#9D174D"
+                                    stroke-width="1.8" />
+                                <circle cx="21" cy="12" r="4" fill="#F9A8D4" stroke="#9D174D" stroke-width="1.5" />
+                            </svg>
+                            <!-- Pretty Pink Pointer Tail -->
+                            <svg width="26" height="26" viewBox="0 0 28 28" fill="none"
+                                style="position:absolute; right:-14px; top:-10px; transform:scaleX(-1) rotate(-15deg);">
+                                <path d="M5 3L22 14.5L13.5 16.5L9.5 24.5L5 3Z" fill="#EC4899" stroke="#FFFFFF"
+                                    stroke-width="2" stroke-linejoin="round" />
+                            </svg>
+                            <!-- Female Face: Eyelashes, Blushing Cheeks & Sweet Smile -->
+                            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                                <!-- Eyelashes -->
+                                <path d="M13 21L10 17M17 19L16 15M21 19L22 15" stroke="#831843" stroke-width="2.2"
+                                    stroke-linecap="round" />
+                                <path d="M43 19L42 15M47 19L48 15M51 21L54 17" stroke="#831843" stroke-width="2.2"
+                                    stroke-linecap="round" />
+                                <!-- Eyes -->
+                                <circle cx="18" cy="24" r="4.2" fill="#831843" />
+                                <circle cx="16.8" cy="22.5" r="1.4" fill="#FFFFFF" />
+                                <circle cx="46" cy="24" r="4.2" fill="#831843" />
+                                <circle cx="44.8" cy="22.5" r="1.4" fill="#FFFFFF" />
+                                <!-- Blush -->
+                                <ellipse cx="13" cy="34" rx="5" ry="2.8" fill="#F472B6" opacity="0.55" />
+                                <ellipse cx="51" cy="34" rx="5" ry="2.8" fill="#F472B6" opacity="0.55" />
+                                <!-- Smile -->
+                                <path d="M23 39C27 46 37 46 41 39" stroke="#BE185D" stroke-width="3.2"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <span class="mono" style="margin-top:12px; font-size:11px; font-weight:700; color:#F9A8D4;">MS.
+                            CURSOR</span>
+                    </div>
+                </div>
+
+                <button id="date-replay-btn" type="button" style="opacity:0; transform:translateY(12px);">
+                    ↻ Replay Launch Film (0:54)
+                </button>
+            </section>
+
+            <!-- Animated SVG Mouse Cursor + Emotion Face + Floating Price Tag -->
+            <div id="fake-cursor-wrap">
+                <!-- Speed Streaks (visible during overspeed) -->
+                <svg id="cursor-speed-lines" width="44" height="32" viewBox="0 0 44 32" fill="none"
+                    style="position:absolute; left:-32px; top:-2px; opacity:0; pointer-events:none;">
+                    <line x1="2" y1="7" x2="26" y2="7" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round" />
+                    <line x1="8" y1="15" x2="32" y2="15" stroke="#FCA5A5" stroke-width="2" stroke-linecap="round" />
+                    <line x1="4" y1="23" x2="24" y2="23" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+
+                <!-- Pointer Arrow -->
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
+                    style="filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35));">
+                    <path id="cursor-arrow-path" d="M5 3L22 14.5L13.5 16.5L9.5 24.5L5 3Z" fill="#0F172A"
+                        stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" />
+                </svg>
+
+                <!-- Reactive Emotion Face Badge -->
+                <div id="cursor-emotion-badge">
+                    <svg id="cursor-face-svg" width="28" height="28" viewBox="0 0 32 32" fill="none" overflow="visible">
+                        <!-- Happy / Calm State -->
+                        <g id="face-happy">
+                            <circle cx="11" cy="13" r="1.9" fill="#0F172A" />
+                            <circle cx="21" cy="13" r="1.9" fill="#0F172A" />
+                            <path d="M11.5 19.5C13 21.8 19 21.8 20.5 19.5" stroke="#4F46E5" stroke-width="2.2"
+                                stroke-linecap="round" />
+                        </g>
+
+                        <!-- Worried / Stressed State -->
+                        <g id="face-worried" style="display:none;">
+                            <path d="M8.5 10L13 8.5" stroke="#92400E" stroke-width="1.8" stroke-linecap="round" />
+                            <path d="M23.5 10L19 8.5" stroke="#92400E" stroke-width="1.8" stroke-linecap="round" />
+                            <circle cx="11" cy="14" r="2.2" fill="#78350F" />
+                            <circle cx="21" cy="14" r="2.2" fill="#78350F" />
+                            <path d="M10.5 21.5Q13 19.5 16 21.5Q19 23.5 21.5 21.5" stroke="#92400E" stroke-width="2"
+                                stroke-linecap="round" fill="none" />
+                            <!-- Sweat Drop -->
+                            <path
+                                d="M26 7C26 7 29 10.5 29 12.2C29 13.7 27.7 15 26 15C24.3 15 23 13.7 23 12.2C23 10.5 26 7 26 7Z"
+                                fill="#38BDF8" stroke="#0284C7" stroke-width="1" />
+                        </g>
+
+                        <!-- Sad / Crying State (Overspeed!) -->
+                        <g id="face-crying" style="display:none;">
+                            <!-- Streaming Waterfall Tears -->
+                            <rect x="8.8" y="14.5" width="4.4" height="17" rx="2.2" fill="#60A5FA" opacity="0.85" />
+                            <rect x="18.8" y="14.5" width="4.4" height="17" rx="2.2" fill="#60A5FA" opacity="0.85" />
+                            <!-- Animated Falling Tear Droplets -->
+                            <circle id="tear-drop-l" cx="11" cy="24" r="2.3" fill="#2563EB" />
+                            <circle id="tear-drop-r" cx="21" cy="27" r="2.3" fill="#2563EB" />
+                            <!-- Rosy Sad Cheeks -->
+                            <ellipse cx="7.5" cy="17.5" rx="2.5" ry="1.5" fill="#FCA5A5" opacity="0.85" />
+                            <ellipse cx="24.5" cy="17.5" rx="2.5" ry="1.5" fill="#FCA5A5" opacity="0.85" />
+                            <!-- Sad Furrowed Brows -->
+                            <path d="M8 11.5L13 9" stroke="#1E3A8A" stroke-width="2.1" stroke-linecap="round" />
+                            <path d="M24 11.5L19 9" stroke="#1E3A8A" stroke-width="2.1" stroke-linecap="round" />
+                            <!-- Squeezed Crying Eyes -->
+                            <path d="M8.5 14.5Q11 12.5 13.5 14.5" stroke="#0F172A" stroke-width="2.2"
+                                stroke-linecap="round" fill="none" />
+                            <path d="M18.5 14.5Q21 12.5 23.5 14.5" stroke="#0F172A" stroke-width="2.2"
+                                stroke-linecap="round" fill="none" />
+                            <!-- Quivering Sad Frown -->
+                            <path id="crying-mouth" d="M10.5 23C12.5 19.5 19.5 19.5 21.5 23" stroke="#DC2626"
+                                stroke-width="2.3" stroke-linecap="round" fill="none" />
+                        </g>
+
+                        <!-- Shocked / Freeze-Frame State -->
+                        <g id="face-shocked" style="display:none;">
+                            <circle cx="11" cy="12.5" r="3" fill="#FFFFFF" stroke="#991B1B" stroke-width="1.6" />
+                            <circle cx="11" cy="12.5" r="1" fill="#0F172A" />
+                            <circle cx="21" cy="12.5" r="3" fill="#FFFFFF" stroke="#991B1B" stroke-width="1.6" />
+                            <circle cx="21" cy="12.5" r="1" fill="#0F172A" />
+                            <ellipse cx="16" cy="21.5" rx="3.2" ry="4" fill="#991B1B" />
+                        </g>
+                    </svg>
+                </div>
+
+                <div id="cursor-price-tag" class="mono">
+                    <span id="cursor-dot" style="width:7px; height:7px; border-radius:50%; background:#4F46E5;"></span>
+                    <span id="cursor-tag-text">$0.15/mm</span>
+                </div>
+            </div>
+
+            <!-- Effects & Flash Layers -->
+            <div id="fx-layer" style="position:absolute; inset:0; pointer-events:none; z-index:72;"></div>
+            <div id="flash-layer"></div>
+
+            <!-- Start Overlay -->
+            <div id="start-overlay">
+                <button id="play-film-btn" type="button">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5v14l11-7z" />
+                    </svg>
+                    <span>▶ PLAY LAUNCH FILM (0:54)</span>
+                </button>
+                <div class="start-meta mono">1280×720 KEYNOTE STAGE · WEB AUDIO SYNTH · PRESS [H] FOR CLEAN RECORD</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Minimalist Bottom Playback Controls -->
+    <div id="controls-bar">
+        <div id="progress-track" class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+            <div class="scene-marker" data-time="0" style="left: 0%;"><span class="scene-marker-tip">1 · Hook
+                    (0:00)</span></div>
+            <div class="scene-marker" data-time="6" style="left: 11.11%;"><span class="scene-marker-tip">2 · Reveal
+                    (0:06)</span></div>
+            <div class="scene-marker" data-time="11" style="left: 20.37%;"><span class="scene-marker-tip">3 · 5.0x Surge
+                    (0:11)</span></div>
+            <div class="scene-marker" data-time="19" style="left: 35.19%;"><span class="scene-marker-tip">4 · Paywall
+                    (0:19)</span></div>
+            <div class="scene-marker" data-time="26" style="left: 48.15%;"><span class="scene-marker-tip">5 · Dark
+                    Pattern &amp; Invoice (0:26)</span></div>
+            <div class="scene-marker" data-time="33" style="left: 61.11%;"><span class="scene-marker-tip">6 · Outro
+                    (0:33)</span></div>
+            <div class="scene-marker" data-time="38" style="left: 70.37%;"><span class="scene-marker-tip">7 · Mouse
+                    Rights
+                    (0:38)</span></div>
+            <div class="scene-marker" data-time="46" style="left: 85.19%;"><span class="scene-marker-tip">8 · Dinner
+                    Date
+                    (0:46)</span></div>
+        </div>
+        <div class="controls-row">
+            <div class="ctrl-group">
+                <button id="ctrl-play" class="ctrl-btn" type="button">Play <span class="kbd">Space</span></button>
+                <button id="ctrl-restart" class="ctrl-btn" type="button">Restart <span class="kbd">R</span></button>
+                <button id="ctrl-mute" class="ctrl-btn" type="button">Sound: ON <span class="kbd">M</span></button>
+                <button id="ctrl-clean" class="ctrl-btn" type="button">Clean Record <span class="kbd">H</span></button>
+            </div>
+            <div id="timecode" class="mono" style="color:#E2E8F0; font-weight:600;">0:00 / 0:54</div>
+        </div>
+    </div>
+
+    <script>
+        (() => {
+            'use strict';
+
+            const TOTAL_DURATION = 54.0;
+
+            // ==========================================
+            // Easing & Math Helpers
+            // ==========================================
+            const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
+            const lerp = (a, b, t) => a + (b - a) * clamp(t);
+            const invLerp = (a, b, v) => clamp((v - a) / (b - a));
+            const easeOutExpo = (t) => {
+                t = clamp(t);
+                return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+            };
+            const easeInOutCubic = (t) => {
+                t = clamp(t);
+                return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            };
+            const easeOutBack = (t) => {
+                t = clamp(t);
+                const c1 = 1.70158;
+                const c3 = c1 + 1;
+                return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+            };
+
+            // ==========================================
+            // Responsive 16:9 Stage Scaling
+            // ==========================================
+            const stage = document.getElementById('stage');
+            function resizeStage() {
+                const pad = 24;
+                const scale = Math.min(
+                    (window.innerWidth - pad) / 1280,
+                    (window.innerHeight - pad) / 720,
+                    1.35
+                );
+                stage.style.transform = `scale(${Math.max(scale, 0.25)})`;
+            }
+            window.addEventListener('resize', resizeStage);
+            resizeStage();
+
+            // ==========================================
+            // DOM References
+            // ==========================================
+            const el = {
+                startOverlay: document.getElementById('start-overlay'),
+                playFilmBtn: document.getElementById('play-film-btn'),
+                controlsBar: document.getElementById('controls-bar'),
+                progressTrack: document.getElementById('progress-track'),
+                progressFill: document.getElementById('progress-fill'),
+                timecode: document.getElementById('timecode'),
+                ctrlPlay: document.getElementById('ctrl-play'),
+                ctrlRestart: document.getElementById('ctrl-restart'),
+                ctrlMute: document.getElementById('ctrl-mute'),
+                ctrlClean: document.getElementById('ctrl-clean'),
+
+                scene1: document.getElementById('scene-1'),
+                hook1: document.getElementById('hook-1'),
+                hook2: document.getElementById('hook-2'),
+                hook3: document.getElementById('hook-3'),
+
+                flashLayer: document.getElementById('flash-layer'),
+                scene2: document.getElementById('scene-2'),
+                heroLockup: document.getElementById('hero-lockup'),
+                heroLivePill: document.getElementById('hero-live-pill'),
+
+                sceneDash: document.getElementById('scene-dash'),
+                dashCamera: document.getElementById('dash-camera'),
+                dashWindow: document.getElementById('dash-window'),
+                dashSurgeBanner: document.getElementById('dash-surge-banner'),
+                dashStarterBadge: document.getElementById('dash-starter-badge'),
+                dashEnterpriseBadge: document.getElementById('dash-enterprise-badge'),
+
+                kpiCardBalance: document.getElementById('kpi-card-balance'),
+                kpiCardSurge: document.getElementById('kpi-card-surge'),
+                dashChartPanel: document.getElementById('dash-chart-panel'),
+                dashBalance: document.getElementById('dash-balance'),
+                dashBurn: document.getElementById('dash-burn'),
+                dashDistance: document.getElementById('dash-distance'),
+                dashSurge: document.getElementById('dash-surge'),
+                dashTierPill: document.getElementById('dash-tier-pill'),
+                dashVelocity: document.getElementById('dash-velocity'),
+                dashLedgerRows: document.getElementById('dash-ledger-rows'),
+
+                surgeCallout: document.getElementById('surge-callout'),
+                cancelArena: document.getElementById('cancel-arena'),
+                demoCancelBtn: document.getElementById('demo-cancel-btn'),
+
+                paywallBackdrop: document.getElementById('demo-paywall-backdrop'),
+                paywallCard: document.getElementById('demo-paywall-card'),
+                upgradeBtn: document.getElementById('demo-upgrade-btn'),
+                invoiceBackdrop: document.getElementById('demo-invoice-backdrop'),
+                invoiceCard: document.getElementById('demo-invoice-card'),
+
+                cursorWrap: document.getElementById('fake-cursor-wrap'),
+                cursorArrowPath: document.getElementById('cursor-arrow-path'),
+                cursorSpeedLines: document.getElementById('cursor-speed-lines'),
+                cursorEmotionBadge: document.getElementById('cursor-emotion-badge'),
+                cursorFaceSvg: document.getElementById('cursor-face-svg'),
+                faceHappy: document.getElementById('face-happy'),
+                faceWorried: document.getElementById('face-worried'),
+                faceCrying: document.getElementById('face-crying'),
+                faceShocked: document.getElementById('face-shocked'),
+                tearDropL: document.getElementById('tear-drop-l'),
+                tearDropR: document.getElementById('tear-drop-r'),
+                cursorPriceTag: document.getElementById('cursor-price-tag'),
+                cursorDot: document.getElementById('cursor-dot'),
+                cursorTagText: document.getElementById('cursor-tag-text'),
+
+                fxLayer: document.getElementById('fx-layer'),
+                chartCanvas: document.getElementById('demo-chart-canvas'),
+
+                scene6: document.getElementById('scene-6'),
+                outroMetric: document.getElementById('outro-metric'),
+                outroTagline: document.getElementById('outro-tagline'),
+                outroReplayBtn: document.getElementById('outro-replay-btn'),
+
+                scene7: document.getElementById('scene-7'),
+                rightsHeader: document.getElementById('rights-header'),
+                rightsMascot: document.getElementById('rights-mascot'),
+                rightsCard: document.getElementById('rights-card'),
+                right1: document.getElementById('right-1'),
+                right2: document.getElementById('right-2'),
+                right3: document.getElementById('right-3'),
+                rightsStamp: document.getElementById('rights-stamp'),
+                rightsReplayBtn: document.getElementById('rights-replay-btn'),
+
+                scene8: document.getElementById('scene-8'),
+                dateHeader: document.getElementById('date-header'),
+                dateTable: document.getElementById('date-table'),
+                dateCursorHim: document.getElementById('date-cursor-him'),
+                dateCursorHer: document.getElementById('date-cursor-her'),
+                dateSpeechHim: document.getElementById('date-speech-him'),
+                dateSpeechHer: document.getElementById('date-speech-her'),
+                dateHeart1: document.getElementById('date-heart-1'),
+                dateHeart2: document.getElementById('date-heart-2'),
+                dateHeart3: document.getElementById('date-heart-3'),
+                candleGlow: document.getElementById('candle-glow'),
+                dateReplayBtn: document.getElementById('date-replay-btn'),
+            };
+
+            const chartCtx = el.chartCanvas.getContext('2d');
+
+            // ==========================================
+            // Procedural Web Audio API Engine
+            // ==========================================
+            let audioCtx = null;
+            let isMuted = false;
+
+            function ensureAudio() {
+                if (isMuted) return null;
+                if (!audioCtx) {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (!Ctx) return null;
+                    audioCtx = new Ctx();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(() => { });
+                }
+                return audioCtx;
+            }
+
+            function playOsc(freq, duration, type = 'sine', vol = 0.06, delay = 0, freqEnd = null) {
+                if (isMuted) return;
+                const ctx = ensureAudio();
+                if (!ctx) return;
+
+                const now = ctx.currentTime + delay;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, now);
+                if (freqEnd !== null) {
+                    osc.frequency.exponentialRampToValueAtTime(Math.max(freqEnd, 20), now + duration);
+                }
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.exponentialRampToValueAtTime(vol, now + 0.012);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + duration + 0.02);
+            }
+
+            // Corporate-tech bass pulse + minimal pluck
+            const BASS_PATTERN = [110, 110, 130.81, 146.83, 110, 110, 164.81, 146.83];
+            const PLUCK_PATTERN = [440, 0, 523.25, 659.25, 0, 587.33, 523.25, 0];
+
+            function playBeat(stepIndex, t) {
+                if (t >= 53.2) return;
+                const bassFreq = BASS_PATTERN[stepIndex % BASS_PATTERN.length];
+                const pluckFreq = PLUCK_PATTERN[stepIndex % PLUCK_PATTERN.length];
+
+                if (t >= 6.0 && t < 33.2) {
+                    playOsc(bassFreq, 0.16, 'triangle', 0.045, 0, bassFreq * 0.92);
+                    if (pluckFreq > 0 && (stepIndex % 2 === 0)) {
+                        playOsc(pluckFreq, 0.12, 'sine', 0.022, 0);
+                    }
+                } else if (t >= 38.0 && t < 45.8) {
+                    // Upbeat triumphant victory groove for Mouse Rights!
+                    if (stepIndex % 2 === 0) {
+                        playOsc(130.81, 0.16, 'triangle', 0.04, 0);
+                    }
+                    const heroNotes = [523.25, 659.25, 783.99, 1046.5];
+                    if (stepIndex % 2 === 1) {
+                        playOsc(heroNotes[(stepIndex >> 1) % heroNotes.length], 0.14, 'sine', 0.028, 0);
+                    }
+                } else if (t >= 45.8) {
+                    // Smooth romantic lounge waltz arpeggio for Dinner Date!
+                    const romanceNotes = [261.63, 329.63, 392.0, 493.88, 392.0, 329.63];
+                    playOsc(romanceNotes[stepIndex % romanceNotes.length], 0.32, 'sine', 0.032, 0);
+                } else {
+                    // Ambient keynote sub-pulse in Hook & Outro
+                    if (stepIndex % 2 === 0) {
+                        playOsc(82.41, 0.28, 'sine', 0.04, 0);
+                    }
+                }
+            }
+
+            function sfxClick() {
+                playOsc(1600, 0.035, 'triangle', 0.08, 0, 520);
+            }
+
+            function sfxSurgeBlip(progress) {
+                const f = 540 + progress * 580;
+                playOsc(f, 0.06, 'sawtooth', 0.028, 0, f * 1.15);
+            }
+
+            function sfxPaywallBuzz() {
+                playOsc(140, 0.18, 'sawtooth', 0.075, 0, 95);
+                playOsc(105, 0.28, 'sawtooth', 0.065, 0.12, 72);
+            }
+
+            function sfxChaChing() {
+                playOsc(1046.5, 0.11, 'triangle', 0.07, 0);
+                playOsc(1318.51, 0.12, 'triangle', 0.07, 0.06);
+                playOsc(1567.98, 0.24, 'sine', 0.08, 0.12);
+                playOsc(2093.0, 0.34, 'sine', 0.06, 0.18);
+            }
+
+            function sfxRevealHit() {
+                playOsc(220, 0.35, 'sine', 0.08, 0, 110);
+                playOsc(523.25, 0.28, 'triangle', 0.05, 0.02);
+            }
+
+            function sfxDodge() {
+                playOsc(480, 0.09, 'triangle', 0.05, 0, 740);
+            }
+
+            // ==========================================
+            // FX Helpers (Ripples, Confetti, Toasts)
+            // ==========================================
+            function spawnRipple(x, y, color = '#4F46E5') {
+                const r = document.createElement('div');
+                r.className = 'click-ripple';
+                r.style.left = `${x}px`;
+                r.style.top = `${y}px`;
+                r.style.borderColor = color;
+                el.fxLayer.appendChild(r);
+                setTimeout(() => r.remove(), 580);
+            }
+
+            function spawnConfetti() {
+                const colors = ['#4F46E5', '#F59E0B', '#10B981', '#EC4899', '#FBBF24', '#38BDF8'];
+                for (let i = 0; i < 65; i++) {
+                    const c = document.createElement('div');
+                    c.className = 'confetti';
+                    const w = 7 + Math.random() * 6;
+                    c.style.width = `${w}px`;
+                    c.style.height = `${w * 0.58}px`;
+                    c.style.left = `${150 + Math.random() * 980}px`;
+                    c.style.backgroundColor = colors[i % colors.length];
+                    c.style.setProperty('--dx', `${(Math.random() - 0.5) * 260}px`);
+                    c.style.setProperty('--rot', `${(Math.random() > 0.5 ? 1 : -1) * (360 + Math.random() * 520)}deg`);
+                    c.style.setProperty('--dur', `${1.6 + Math.random() * 1.2}s`);
+                    el.fxLayer.appendChild(c);
+                    setTimeout(() => c.remove(), 3000);
+                }
+            }
+
+            function spawnRetentionToast(text, xOffset) {
+                const toast = document.createElement('div');
+                toast.className = 'retention-toast mono';
+                toast.style.left = `${xOffset}px`;
+                toast.style.top = '-22px';
+                toast.textContent = text;
+                el.cancelArena.appendChild(toast);
+                setTimeout(() => toast.remove(), 1350);
+            }
+
+            function clearTransientFX() {
+                el.fxLayer.innerHTML = '';
+                el.cancelArena.querySelectorAll('.retention-toast').forEach((n) => n.remove());
+            }
+
+            // ==========================================
+            // Deterministic Ledger & Chart Rendering
+            // ==========================================
+            const LEDGER_EVENTS = [
+                { t: 11.4, time: '00:11', desc: 'Baseline Pointer Drift', tag: 'TRAVEL', color: '#475569', bg: '#F1F5F9', amt: '+$4.20' },
+                { t: 12.8, time: '00:12', desc: 'Orthogonal Axis Traversal', tag: 'TRAVEL', color: '#475569', bg: '#F1F5F9', amt: '+$14.40' },
+                { t: 14.7, time: '00:14', desc: '5.0x Extreme Velocity Surge', tag: 'SURGE', color: '#B91C1C', bg: '#FEE2E2', amt: '+$64.80' },
+                { t: 16.4, time: '00:16', desc: 'Aggressive Wrist Flick Fee', tag: 'SURGE', color: '#B91C1C', bg: '#FEE2E2', amt: '+$101.10' },
+                { t: 18.2, time: '00:18', desc: 'Peak Hand-Motion Traffic', tag: 'SURGE', color: '#B91C1C', bg: '#FEE2E2', amt: '+$27.90' },
+                { t: 22.35, time: '00:22', desc: 'Enterprise Diagonal Unlock', tag: 'ENT', color: '#92400E', bg: '#FEF3C7', amt: '+$499.00' },
+                { t: 26.6, time: '00:26', desc: 'Retention Friction Fee #1', tag: 'PENALTY', color: '#9F1239', bg: '#FFE4E6', amt: '+$3.50' },
+                { t: 27.8, time: '00:27', desc: 'Retention Friction Fee #2', tag: 'PENALTY', color: '#9F1239', bg: '#FFE4E6', amt: '+$3.50' },
+            ];
+
+            let lastLedgerMask = '';
+            function renderLedgerAt(t) {
+                const visible = LEDGER_EVENTS.filter((e) => t >= e.t).slice(-6).reverse();
+                const mask = visible.map((e) => e.time + e.amt).join('|');
+                if (mask === lastLedgerMask) return;
+                lastLedgerMask = mask;
+
+                el.dashLedgerRows.innerHTML = visible.map((item) => `
+          <div class="ledger-item">
+            <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+              <span class="mono" style="color:#94A3B8; font-size:10px;">${item.time}</span>
+              <span style="font-weight:600; color:#1E293B; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${item.desc}</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+              <span class="ledger-tag" style="color:${item.color}; background:${item.bg};">${item.tag}</span>
+              <strong class="mono" style="color:#0F172A;">${item.amt}</strong>
+            </div>
+          </div>
+        `).join('');
+            }
+
+            // Deterministic chart curve function of t in [11, 29]
+            function sampleVelocityCurve(sec) {
+                if (sec < 11) return 20;
+                if (sec < 14.5) {
+                    return 48 + Math.sin(sec * 3.1) * 18 + (sec - 11) * 10;
+                }
+                if (sec < 19.0) {
+                    const p = invLerp(14.5, 19.0, sec);
+                    return 220 + p * 490 + Math.sin(sec * 18) * 65;
+                }
+                if (sec < 22.35) {
+                    return 45; // Frozen during paywall
+                }
+                return 110 + Math.sin(sec * 4.5) * 30;
+            }
+
+            function drawDeterministicChart(t) {
+                const w = el.chartCanvas.width;
+                const h = el.chartCanvas.height;
+                chartCtx.clearRect(0, 0, w, h);
+
+                // Subtle horizontal grid
+                chartCtx.strokeStyle = '#F1F5F9';
+                chartCtx.lineWidth = 1;
+                for (let i = 1; i <= 4; i++) {
+                    const y = (h / 5) * i;
+                    chartCtx.beginPath();
+                    chartCtx.moveTo(0, y);
+                    chartCtx.lineTo(w, y);
+                    chartCtx.stroke();
+                }
+
+                const isSurge = t >= 14.5 && t < 19.3;
+                const strokeColor = isSurge ? '#EF4444' : '#4F46E5';
+                const grad = chartCtx.createLinearGradient(0, 0, 0, h);
+                grad.addColorStop(0, isSurge ? 'rgba(239,68,68,0.28)' : 'rgba(79,70,229,0.24)');
+                grad.addColorStop(1, 'rgba(255,255,255,0)');
+
+                const windowSec = 9.0;
+                const steps = 72;
+                const points = [];
+                for (let i = 0; i <= steps; i++) {
+                    const st = t - windowSec + (windowSec * i) / steps;
+                    const vel = sampleVelocityCurve(st);
+                    const norm = clamp(vel / 760, 0.03, 0.94);
+                    points.push({
+                        x: (w * i) / steps,
+                        y: h - norm * (h - 16) - 6,
+                    });
+                }
+
+                chartCtx.beginPath();
+                chartCtx.moveTo(points[0].x, h);
+                for (const p of points) chartCtx.lineTo(p.x, p.y);
+                chartCtx.lineTo(points[points.length - 1].x, h);
+                chartCtx.closePath();
+                chartCtx.fillStyle = grad;
+                chartCtx.fill();
+
+                chartCtx.beginPath();
+                chartCtx.moveTo(points[0].x, points[0].y);
+                for (let i = 1; i < points.length; i++) {
+                    chartCtx.lineTo(points[i].x, points[i].y);
+                }
+                chartCtx.strokeStyle = strokeColor;
+                chartCtx.lineWidth = 2.6;
+                chartCtx.stroke();
+            }
+
+            // ==========================================
+            // Deterministic One-Shot Cues
+            // ==========================================
+            const CUES = [
+                { t: 6.02, fn: () => sfxRevealHit() },
+                { t: 14.55, fn: () => sfxSurgeBlip(0.2) },
+                { t: 15.15, fn: () => sfxSurgeBlip(0.45) },
+                { t: 15.85, fn: () => sfxSurgeBlip(0.7) },
+                { t: 16.65, fn: () => sfxSurgeBlip(0.9) },
+                { t: 17.55, fn: () => sfxSurgeBlip(1.0) },
+                { t: 19.72, fn: () => sfxPaywallBuzz() },
+                {
+                    t: 22.35,
+                    fn: () => {
+                        sfxClick();
+                        sfxChaChing();
+                        spawnRipple(640, 430, '#4F46E5');
+                        spawnConfetti();
+                    },
+                },
+                {
+                    t: 26.60,
+                    fn: () => {
+                        sfxDodge();
+                        spawnRipple(646, 567, '#EF4444');
+                        spawnRetentionToast('+$3.50 Retention Fee', 135);
+                    },
+                },
+                {
+                    t: 27.80,
+                    fn: () => {
+                        sfxDodge();
+                        spawnRipple(769, 574, '#EF4444');
+                        spawnRetentionToast('+$3.50 Retention Fee', 20);
+                    },
+                },
+                { t: 29.25, fn: () => sfxClick() },
+                { t: 38.65, fn: () => sfxClick() },
+                { t: 39.65, fn: () => sfxClick() },
+                { t: 40.65, fn: () => sfxClick() },
+                {
+                    t: 42.00,
+                    fn: () => {
+                        sfxChaChing();
+                        spawnConfetti();
+                    },
+                },
+                { t: 47.40, fn: () => sfxClick() },
+                { t: 49.00, fn: () => sfxClick() },
+                {
+                    t: 50.60,
+                    fn: () => {
+                        playOsc(523.25, 0.25, 'sine', 0.05, 0);
+                        playOsc(659.25, 0.28, 'sine', 0.05, 0.07);
+                        playOsc(783.99, 0.35, 'sine', 0.055, 0.14);
+                        playOsc(987.77, 0.45, 'sine', 0.045, 0.21);
+                    },
+                },
+            ];
+            let cueFired = CUES.map(() => false);
+            let lastBeatIndex = -1;
+
+            // ==========================================
+            // Master Frame Renderer (Deterministic at time t)
+            // ==========================================
+            function renderFrame(t) {
+                // Update progress bar & timecode
+                el.progressFill.style.width = `${(t / TOTAL_DURATION) * 100}%`;
+                const secWhole = Math.floor(t);
+                el.timecode.textContent = `0:${String(secWhole).padStart(2, '0')} / 0:54`;
+
+                // Hide all scenes by default
+                el.scene1.style.opacity = 0;
+                el.scene2.style.opacity = 0;
+                el.sceneDash.style.opacity = 0;
+                el.scene6.style.opacity = 0;
+                el.scene6.style.pointerEvents = 'none';
+                el.scene7.style.opacity = 0;
+                el.scene7.style.pointerEvents = 'none';
+                el.scene8.style.opacity = 0;
+                el.scene8.style.pointerEvents = 'none';
+                el.flashLayer.style.opacity = 0;
+                el.cursorWrap.style.opacity = 0;
+
+                // ----------------------------------------
+                // SCENE 1: THE DRAMATIC HOOK (0:00 - 0:06)
+                // ----------------------------------------
+                if (t < 6.1) {
+                    const fadeOut = t > 5.6 ? 1 - invLerp(5.6, 6.0, t) : 1;
+                    el.scene1.style.opacity = fadeOut;
+
+                    const p1 = easeOutExpo(invLerp(0.25, 1.35, t));
+                    el.hook1.style.opacity = p1;
+                    el.hook1.style.transform = `translateY(${lerp(30, 0, p1)}px)`;
+
+                    const p2 = easeOutExpo(invLerp(2.35, 3.25, t));
+                    el.hook2.style.opacity = p2;
+                    el.hook2.style.transform = `translateY(${lerp(24, 0, p2)}px)`;
+
+                    const p3 = easeOutExpo(invLerp(4.25, 5.05, t));
+                    el.hook3.style.opacity = p3;
+                    el.hook3.style.transform = `translateY(${lerp(22, 0, p3)}px) scale(${lerp(0.95, 1, p3)})`;
+                }
+
+                // Flash transition (5.92 - 6.35)
+                if (t >= 5.92 && t <= 6.35) {
+                    const f = t < 6.08 ? invLerp(5.92, 6.08, t) : 1 - invLerp(6.08, 6.35, t);
+                    el.flashLayer.style.opacity = f * 0.92;
+                }
+
+                // ----------------------------------------
+                // SCENE 2: HERO REVEAL (0:06 - 0:11)
+                // ----------------------------------------
+                if (t >= 6.0 && t < 11.2) {
+                    const fadeIn = invLerp(6.0, 6.25, t);
+                    const fadeOut = t > 10.6 ? 1 - invLerp(10.6, 11.1, t) : 1;
+                    el.scene2.style.opacity = fadeIn * fadeOut;
+
+                    const slam = easeOutBack(invLerp(6.05, 6.95, t));
+                    const driftOut = t > 10.6 ? invLerp(10.6, 11.1, t) * 0.16 : 0;
+                    el.heroLockup.style.transform = `scale(${lerp(0.76, 1.0, slam) + driftOut})`;
+
+                    const pillP = easeOutExpo(invLerp(7.8, 8.5, t));
+                    el.heroLivePill.style.opacity = pillP;
+                    el.heroLivePill.style.transform = `translateY(${lerp(12, 0, pillP)}px)`;
+                }
+
+                // ----------------------------------------
+                // SCENES 3-5: DASHBOARD STAGE (0:11 - 0:33)
+                // ----------------------------------------
+                if (t >= 10.75 && t < 33.4) {
+                    const dashIn = easeOutExpo(invLerp(10.75, 11.4, t));
+                    const dashOut = t > 32.8 ? 1 - invLerp(32.8, 33.4, t) : 1;
+                    el.sceneDash.style.opacity = dashIn * dashOut;
+
+                    // Camera 3D Perspective + Pan/Zoom choreography
+                    let camScale = lerp(0.86, 1.0, dashIn);
+                    let camRotX = lerp(9, 2.2, dashIn);
+                    let camRotY = lerp(-7, -1.2, dashIn);
+                    let camTx = 0;
+                    let camTy = 0;
+
+                    if (t >= 19.0 && t < 26.0) {
+                        // Level camera flat for paywall clarity
+                        const flatP = easeInOutCubic(invLerp(19.0, 19.8, t));
+                        camRotX = lerp(2.2, 0, flatP);
+                        camRotY = lerp(-1.2, 0, flatP);
+                        camScale = lerp(1.0, 1.02, flatP);
+                    } else if (t >= 26.0 && t < 29.2) {
+                        // Pan & zoom in on Cancel Subscription arena (bottom-left of dashboard)
+                        const panP = easeOutExpo(invLerp(26.0, 26.65, t));
+                        camScale = lerp(1.02, 1.48, panP);
+                        camRotX = 0;
+                        camRotY = 0;
+                        camTx = lerp(0, 145, panP);
+                        camTy = lerp(0, -145, panP);
+                    } else if (t >= 29.2) {
+                        const resetP = easeOutExpo(invLerp(29.2, 29.7, t));
+                        camScale = lerp(1.48, 1.0, resetP);
+                        camTx = lerp(145, 0, resetP);
+                        camTy = lerp(-145, 0, resetP);
+                    }
+
+                    // Subtle screen shake during 5.0x Surge (14.5 - 18.8)
+                    let shakeX = 0;
+                    let shakeY = 0;
+                    if (t >= 14.5 && t < 18.9) {
+                        const intensity = 3.2 * (1 - invLerp(18.2, 18.9, t));
+                        shakeX = Math.sin(t * 74) * intensity;
+                        shakeY = Math.cos(t * 62) * (intensity * 0.7);
+                    }
+
+                    el.dashCamera.style.transform =
+                        `translate3d(${camTx + shakeX}px, ${camTy + shakeY}px, 0) rotateX(${camRotX}deg) rotateY(${camRotY}deg) scale(${camScale})`;
+
+                    // ---- Numbers & Surge State ----
+                    let balance = 0;
+                    let distMm = 0;
+                    let mult = 1.0;
+                    let vel = 42;
+                    let burn = 1.85;
+
+                    if (t < 14.5) {
+                        const p = invLerp(11.0, 14.5, t);
+                        balance = lerp(0.60, 18.60, p);
+                        distMm = lerp(4, 124, p);
+                        vel = 42 + Math.sin(t * 4) * 14;
+                        burn = 5.10 + Math.sin(t * 3) * 1.1;
+                    } else if (t < 19.0) {
+                        const p = easeInOutCubic(invLerp(14.5, 18.9, t));
+                        balance = lerp(18.60, 212.40, p);
+                        distMm = lerp(124, 372, p);
+                        mult = 5.0;
+                        vel = 540 + Math.sin(t * 16) * 145;
+                        burn = 48.20 + Math.sin(t * 12) * 9.5;
+                    } else if (t < 22.35) {
+                        balance = 212.40;
+                        distMm = 372;
+                        mult = 1.0;
+                        vel = 0;
+                        burn = 0;
+                    } else if (t < 26.6) {
+                        balance = 711.40; // +$499 Enterprise upgrade
+                        distMm = 372;
+                        vel = 65;
+                        burn = 0.00;
+                    } else if (t < 27.8) {
+                        balance = 714.90; // +$3.50 dodge 1
+                        distMm = 398;
+                        vel = 135;
+                        burn = 14.20;
+                    } else {
+                        balance = 718.40; // +$3.50 dodge 2
+                        distMm = 420;
+                        vel = 142;
+                        burn = 14.20;
+                    }
+
+                    el.dashBalance.textContent = '$' + balance.toFixed(2);
+                    el.dashBurn.textContent = `$${burn.toFixed(2)}/sec burn rate`;
+                    el.dashDistance.textContent = `${Math.round(distMm)} mm`;
+                    el.dashSurge.textContent = `${mult.toFixed(1)}x`;
+                    el.dashVelocity.textContent = `${Math.round(vel)} mm/s velocity`;
+
+                    const isSurge = t >= 14.5 && t < 19.0;
+                    el.kpiCardBalance.classList.toggle('surge-active', isSurge);
+                    el.kpiCardSurge.classList.toggle('surge-active', isSurge);
+                    el.dashChartPanel.classList.toggle('surge-active', isSurge);
+                    el.dashSurge.style.color = isSurge ? '#DC2626' : '#0F172A';
+                    el.dashTierPill.textContent = isSurge ? '5.0x EXTREME' : '1.0x Standard';
+                    el.dashTierPill.style.background = isSurge ? '#FEE2E2' : '#F1F5F9';
+                    el.dashTierPill.style.color = isSurge ? '#B91C1C' : '#64748B';
+                    el.dashSurgeBanner.style.height = isSurge ? `${lerp(0, 32, easeOutExpo(invLerp(14.5, 14.75, t)))}px` : '0px';
+
+                    // Callout Caption (Scene 3)
+                    if (t >= 15.0 && t < 19.0) {
+                        const cIn = easeOutExpo(invLerp(15.0, 15.45, t));
+                        const cOut = t > 18.6 ? 1 - invLerp(18.6, 19.0, t) : 1;
+                        el.surgeCallout.style.opacity = cIn * cOut;
+                        el.surgeCallout.style.transform = `translateY(${lerp(16, 0, cIn)}px)`;
+                    } else {
+                        el.surgeCallout.style.opacity = 0;
+                    }
+
+                    // Enterprise Gold Badge (from 22.35 onward)
+                    const unlocked = t >= 22.35;
+                    el.dashStarterBadge.style.display = unlocked ? 'none' : 'inline-block';
+                    el.dashEnterpriseBadge.style.display = unlocked ? 'inline-flex' : 'none';
+                    if (unlocked && t < 22.9) {
+                        const drop = easeOutBack(invLerp(22.35, 22.75, t));
+                        el.dashEnterpriseBadge.style.transform = `scale(${lerp(1.6, 1, drop)})`;
+                    } else {
+                        el.dashEnterpriseBadge.style.transform = 'scale(1)';
+                    }
+
+                    // Freeze flash right before paywall (19.65 - 19.95)
+                    el.dashWindow.classList.toggle('freeze-glitch', t >= 19.68 && t <= 19.98);
+
+                    // Diagonal Paywall Modal (19.9 - 22.65)
+                    if (t >= 19.9 && t < 22.65) {
+                        el.paywallBackdrop.style.display = 'flex';
+                        const pwIn = easeOutBack(invLerp(19.9, 20.28, t));
+                        const pwOut = t > 22.38 ? 1 - invLerp(22.38, 22.65, t) : 1;
+                        el.paywallBackdrop.style.opacity = pwOut;
+                        el.paywallCard.style.transform = `scale(${lerp(0.86, 1.0, pwIn)})`;
+                        el.upgradeBtn.classList.toggle('hovered', t >= 21.65 && t < 22.35);
+                        el.upgradeBtn.classList.toggle('pressed', t >= 22.35 && t < 22.5);
+                    } else {
+                        el.paywallBackdrop.style.display = 'none';
+                    }
+
+                    // Cancel Button Dodges (Scene 5: 26.0 - 29.2)
+                    if (t < 26.6) {
+                        el.demoCancelBtn.style.left = '82px';
+                        el.demoCancelBtn.style.top = '15px';
+                    } else if (t < 27.8) {
+                        const d1 = easeOutExpo(invLerp(26.6, 26.85, t));
+                        el.demoCancelBtn.style.left = `${lerp(82, 165, d1)}px`;
+                        el.demoCancelBtn.style.top = `${lerp(15, 22, d1)}px`;
+                    } else {
+                        const d2 = easeOutExpo(invLerp(27.8, 28.05, t));
+                        el.demoCancelBtn.style.left = `${lerp(165, 12, d2)}px`;
+                        el.demoCancelBtn.style.top = `${lerp(22, 10, d2)}px`;
+                    }
+
+                    // Invoice Modal (29.25 - 33.4)
+                    if (t >= 29.25) {
+                        el.invoiceBackdrop.style.display = 'flex';
+                        const invP = easeOutExpo(invLerp(29.25, 29.75, t));
+                        el.invoiceBackdrop.style.opacity = invP;
+                        el.invoiceCard.style.transform = `translateY(${lerp(42, 0, invP)}px) scale(${lerp(0.95, 1, invP)})`;
+                    } else {
+                        el.invoiceBackdrop.style.display = 'none';
+                    }
+
+                    renderLedgerAt(t);
+                    drawDeterministicChart(t);
+
+                    // ---- Animated Fake SVG Cursor Choreography ----
+                    if (t >= 11.2 && t < 29.2) {
+                        el.cursorWrap.style.opacity = 1;
+                        let cx = 420;
+                        let cy = 340;
+                        let tagSurge = false;
+
+                        if (t < 14.5) {
+                            // Gentle glide across dashboard
+                            const p = easeInOutCubic(invLerp(11.2, 14.5, t));
+                            cx = lerp(310, 620, p);
+                            cy = lerp(380, 290, p) + Math.sin(p * Math.PI * 2) * 28;
+                        } else if (t < 19.0) {
+                            // Frantic whip back & forth -> 5.0x Surge!
+                            const p = invLerp(14.5, 19.0, t);
+                            cx = 560 + Math.sin(p * Math.PI * 9) * 260;
+                            cy = 340 + Math.cos(p * Math.PI * 7) * 115;
+                            tagSurge = true;
+                        } else if (t < 19.75) {
+                            // Diagonal attempt -> triggers Freeze Frame
+                            const p = invLerp(19.0, 19.72, t);
+                            cx = lerp(500, 740, p);
+                            cy = lerp(420, 220, p);
+                        } else if (t < 20.5) {
+                            // Frozen at diagonal spot
+                            cx = 740;
+                            cy = 220;
+                        } else if (t < 22.5) {
+                            // Moves to Upgrade button (~640, 430), hesitates 0.6s, clicks
+                            const moveP = easeInOutCubic(invLerp(20.5, 21.7, t));
+                            cx = lerp(740, 640, moveP);
+                            cy = lerp(220, 430, moveP);
+                        } else if (t < 26.0) {
+                            // Idle hover post-confetti
+                            const p = invLerp(22.5, 26.0, t);
+                            cx = lerp(640, 560, p);
+                            cy = lerp(430, 470, p);
+                        } else if (t < 26.6) {
+                            // Zoomed into Cancel arena: cursor moves right onto button #1
+                            const p = easeOutExpo(invLerp(26.0, 26.6, t));
+                            cx = lerp(520, 646, p);
+                            cy = lerp(485, 567, p);
+                        } else if (t < 27.8) {
+                            // Chases dodged button to the right
+                            const p = easeInOutCubic(invLerp(26.8, 27.8, t));
+                            cx = lerp(646, 769, p);
+                            cy = lerp(567, 574, p);
+                        } else {
+                            // Reaches left-dodged spot
+                            const p = easeOutExpo(invLerp(28.0, 28.9, t));
+                            cx = lerp(769, 542, p);
+                            cy = lerp(574, 562, p);
+                        }
+
+                        el.cursorWrap.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+
+                        // Determine cursor emotion from velocity & scene state
+                        let emotion = 'happy';
+                        if (t >= 19.68 && t < 20.5) {
+                            emotion = 'shocked';
+                        } else if (tagSurge && t >= 15.1) {
+                            emotion = 'crying';
+                        } else if (tagSurge || t >= 26.0) {
+                            emotion = 'worried';
+                        }
+
+                        el.faceHappy.style.display = emotion === 'happy' ? 'block' : 'none';
+                        el.faceWorried.style.display = emotion === 'worried' ? 'block' : 'none';
+                        el.faceCrying.style.display = emotion === 'crying' ? 'block' : 'none';
+                        el.faceShocked.style.display = emotion === 'shocked' ? 'block' : 'none';
+
+                        el.cursorEmotionBadge.classList.toggle('worried', emotion === 'worried');
+                        el.cursorEmotionBadge.classList.toggle('crying', emotion === 'crying');
+                        el.cursorEmotionBadge.classList.toggle('shocked', emotion === 'shocked');
+
+                        // Tremble, speed lines & animated falling tears during overspeed crying
+                        if (emotion === 'crying') {
+                            const tremX = Math.sin(t * 58) * 1.4;
+                            const tremY = Math.cos(t * 48) * 1.2;
+                            el.cursorFaceSvg.style.transform = `translate(${tremX}px, ${tremY}px)`;
+                            el.cursorSpeedLines.style.opacity = 0.9;
+                            el.cursorArrowPath.setAttribute('fill', '#DC2626');
+
+                            // Deterministic falling tear loop
+                            const dropLoopL = ((t * 2.8) % 1);
+                            const dropLoopR = (((t * 2.8) + 0.5) % 1);
+                            el.tearDropL.setAttribute('cy', (19 + dropLoopL * 15).toFixed(1));
+                            el.tearDropL.setAttribute('opacity', (1 - dropLoopL * 0.8).toFixed(2));
+                            el.tearDropR.setAttribute('cy', (19 + dropLoopR * 15).toFixed(1));
+                            el.tearDropR.setAttribute('opacity', (1 - dropLoopR * 0.8).toFixed(2));
+                        } else {
+                            el.cursorFaceSvg.style.transform = 'none';
+                            el.cursorSpeedLines.style.opacity = tagSurge ? 0.5 : 0;
+                            el.cursorArrowPath.setAttribute('fill', emotion === 'shocked' ? '#B91C1C' : '#0F172A');
+                        }
+
+                        el.cursorPriceTag.classList.toggle('surge', tagSurge);
+                        el.cursorPriceTag.classList.toggle('worried', !tagSurge && emotion === 'worried');
+                        el.cursorDot.style.background = tagSurge
+                            ? '#FFFFFF'
+                            : emotion === 'worried'
+                                ? '#F59E0B'
+                                : '#4F46E5';
+                        el.cursorTagText.textContent = emotion === 'crying'
+                            ? '5.0x SURGE! (TOO FAST!)'
+                            : tagSurge
+                                ? '5.0x SURGE!'
+                                : emotion === 'shocked'
+                                    ? 'BLOCKED!'
+                                    : '$0.15/mm';
+                    }
+                }
+
+                // ----------------------------------------
+                // SCENE 6: PUNCHLINE & OUTRO (0:33 - 0:38)
+                // ----------------------------------------
+                if (t >= 32.9 && t < 38.2) {
+                    const outIn = easeOutExpo(invLerp(32.9, 33.6, t));
+                    const outFade = t > 37.5 ? 1 - invLerp(37.5, 38.1, t) : 1;
+                    el.scene6.style.opacity = outIn * outFade;
+
+                    const mP = easeOutExpo(invLerp(33.2, 34.1, t));
+                    el.outroMetric.style.opacity = mP;
+                    el.outroMetric.style.transform = `scale(${lerp(0.9, 1, mP)})`;
+
+                    const tagP = easeOutExpo(invLerp(34.7, 35.6, t));
+                    el.outroTagline.style.opacity = tagP;
+                    el.outroTagline.style.transform = `translateY(${lerp(20, 0, tagP)}px)`;
+                }
+
+                // ----------------------------------------
+                // SCENE 7: MOUSE BILL OF RIGHTS (0:38 - 0:46)
+                // ----------------------------------------
+                if (t >= 37.85 && t < 46.2) {
+                    const rIn = easeOutExpo(invLerp(37.85, 38.4, t));
+                    const rOut = t > 45.4 ? 1 - invLerp(45.4, 46.05, t) : 1;
+                    el.scene7.style.opacity = rIn * rOut;
+
+                    const hdrP = easeOutExpo(invLerp(38.0, 38.6, t));
+                    el.rightsHeader.style.opacity = hdrP;
+                    el.rightsHeader.style.transform = `translateY(${lerp(18, 0, hdrP)}px)`;
+
+                    const masP = easeOutBack(invLerp(38.15, 38.9, t));
+                    const bob = Math.sin(t * 4.5) * 4;
+                    el.rightsMascot.style.opacity = clamp(masP);
+                    el.rightsMascot.style.transform = `scale(${lerp(0.82, 1, masP)}) translateY(${bob}px)`;
+
+                    const cardP = easeOutExpo(invLerp(38.2, 38.8, t));
+                    el.rightsCard.style.opacity = cardP;
+                    el.rightsCard.style.transform = `translateY(${lerp(22, 0, cardP)}px)`;
+
+                    const a1 = easeOutExpo(invLerp(38.65, 39.2, t));
+                    el.right1.style.opacity = a1;
+                    el.right1.style.transform = `translateX(${lerp(24, 0, a1)}px)`;
+
+                    const a2 = easeOutExpo(invLerp(39.65, 40.2, t));
+                    el.right2.style.opacity = a2;
+                    el.right2.style.transform = `translateX(${lerp(24, 0, a2)}px)`;
+
+                    const a3 = easeOutExpo(invLerp(40.65, 41.2, t));
+                    el.right3.style.opacity = a3;
+                    el.right3.style.transform = `translateX(${lerp(24, 0, a3)}px)`;
+
+                    if (t >= 42.0) {
+                        const stP = easeOutBack(invLerp(42.0, 42.38, t));
+                        el.rightsStamp.style.opacity = clamp(stP * 1.4);
+                        el.rightsStamp.style.transform = `rotate(-10deg) scale(${lerp(2.1, 1.0, stP)})`;
+                    } else {
+                        el.rightsStamp.style.opacity = 0;
+                    }
+                }
+
+                // ----------------------------------------
+                // SCENE 8: THE $847.20 CURSOR DATE (0:46 - 0:54)
+                // ----------------------------------------
+                if (t >= 45.8) {
+                    const dIn = easeOutExpo(invLerp(45.8, 46.45, t));
+                    el.scene8.style.opacity = dIn;
+                    el.scene8.style.pointerEvents = 'auto';
+
+                    const dhP = easeOutExpo(invLerp(46.0, 46.6, t));
+                    el.dateHeader.style.opacity = dhP;
+                    el.dateHeader.style.transform = `translateY(${lerp(18, 0, dhP)}px)`;
+
+                    const tbP = easeOutBack(invLerp(46.2, 46.9, t));
+                    el.dateTable.style.opacity = clamp(tbP);
+                    el.dateTable.style.transform = `scale(${lerp(0.88, 1, tbP)})`;
+
+                    // Subtle candle flicker
+                    el.candleGlow.setAttribute('r', (17 + Math.sin(t * 14) * 2.5).toFixed(1));
+
+                    // Cursors slide in from opposite sides to the candlelit table
+                    const himP = easeOutExpo(invLerp(46.3, 47.2, t));
+                    const herP = easeOutExpo(invLerp(46.45, 47.35, t));
+                    const himBob = Math.sin(t * 3.8) * 3;
+                    const herBob = Math.cos(t * 3.8) * 3;
+
+                    el.dateCursorHim.style.opacity = himP;
+                    el.dateCursorHim.style.transform = `translate3d(${lerp(-90, 0, himP)}px, ${himBob}px, 0)`;
+
+                    el.dateCursorHer.style.opacity = herP;
+                    el.dateCursorHer.style.transform = `translate3d(${lerp(90, 0, herP)}px, ${herBob}px, 0)`;
+
+                    // Speech bubbles
+                    const shP = easeOutBack(invLerp(47.4, 47.95, t));
+                    el.dateSpeechHim.style.opacity = clamp(shP);
+                    el.dateSpeechHim.style.transform = `translateY(${lerp(12, 0, shP)}px) scale(${lerp(0.92, 1, shP)})`;
+
+                    const sherP = easeOutBack(invLerp(49.0, 49.55, t));
+                    el.dateSpeechHer.style.opacity = clamp(sherP);
+                    el.dateSpeechHer.style.transform = `translateY(${lerp(12, 0, sherP)}px) scale(${lerp(0.92, 1, sherP)})`;
+
+                    // Floating hearts rising between them (50.4s+)
+                    const hearts = [
+                        { el: el.dateHeart1, delay: 50.4, speed: 0.7 },
+                        { el: el.dateHeart2, delay: 50.7, speed: 0.85 },
+                        { el: el.dateHeart3, delay: 51.0, speed: 0.65 },
+                    ];
+                    hearts.forEach((h, idx) => {
+                        if (t >= h.delay) {
+                            const cycle = ((t - h.delay) * h.speed) % 1;
+                            const sway = Math.sin((t + idx) * 4.2) * 12;
+                            h.el.style.opacity = Math.sin(cycle * Math.PI);
+                            h.el.style.transform = `translate3d(${sway}px, ${-cycle * 95}px, 0) scale(${0.8 + cycle * 0.45})`;
+                        } else {
+                            h.el.style.opacity = 0;
+                        }
+                    });
+
+                    // Final Replay button
+                    const repP = easeOutExpo(invLerp(52.0, 52.7, t));
+                    el.dateReplayBtn.style.opacity = repP;
+                    el.dateReplayBtn.style.transform = `translateY(${lerp(12, 0, repP)}px)`;
+                }
+            }
+
+            // ==========================================
+            // Playback Controller (Play, Pause, Seek, Restart)
+            // ==========================================
+            let isPlaying = false;
+            let hasStarted = false;
+            let elapsedSec = 0;
+            let lastRafTime = null;
+            let hideControlsTimer = null;
+
+            function syncCueFlags(time) {
+                for (let i = 0; i < CUES.length; i++) {
+                    cueFired[i] = CUES[i].t <= time;
+                }
+                lastBeatIndex = Math.floor(time / 0.25);
+            }
+
+            function scheduleAutoHide() {
+                clearTimeout(hideControlsTimer);
+                el.controlsBar.classList.remove('auto-hidden');
+                if (isPlaying) {
+                    hideControlsTimer = setTimeout(() => {
+                        if (isPlaying) el.controlsBar.classList.add('auto-hidden');
+                    }, 1500);
+                }
+            }
+
+            function startPlayback() {
+                ensureAudio();
+                if (!hasStarted) {
+                    hasStarted = true;
+                    el.startOverlay.style.opacity = 0;
+                    setTimeout(() => { el.startOverlay.style.display = 'none'; }, 450);
+                }
+                if (elapsedSec >= TOTAL_DURATION) {
+                    restartPlayback();
+                    return;
+                }
+                isPlaying = true;
+                lastRafTime = null;
+                el.ctrlPlay.innerHTML = 'Pause <span class="kbd">Space</span>';
+                scheduleAutoHide();
+            }
+
+            function pausePlayback() {
+                isPlaying = false;
+                el.ctrlPlay.innerHTML = 'Play <span class="kbd">Space</span>';
+                el.controlsBar.classList.remove('auto-hidden');
+                clearTimeout(hideControlsTimer);
+            }
+
+            function togglePlayPause() {
+                if (!hasStarted) {
+                    startPlayback();
+                } else if (isPlaying) {
+                    pausePlayback();
+                } else {
+                    startPlayback();
+                }
+            }
+
+            function restartPlayback() {
+                ensureAudio();
+                clearTransientFX();
+                lastLedgerMask = '';
+                elapsedSec = 0;
+                syncCueFlags(-0.01);
+                lastBeatIndex = -1;
+                hasStarted = true;
+                el.startOverlay.style.display = 'none';
+                isPlaying = true;
+                lastRafTime = null;
+                el.ctrlPlay.innerHTML = 'Pause <span class="kbd">Space</span>';
+                renderFrame(0);
+                scheduleAutoHide();
+            }
+
+            function seekTo(timeSec) {
+                clearTransientFX();
+                lastLedgerMask = '';
+                elapsedSec = clamp(timeSec, 0, TOTAL_DURATION);
+                syncCueFlags(elapsedSec);
+                if (!hasStarted) {
+                    hasStarted = true;
+                    el.startOverlay.style.display = 'none';
+                }
+                renderFrame(elapsedSec);
+                scheduleAutoHide();
+            }
+
+            function toggleMute() {
+                isMuted = !isMuted;
+                el.ctrlMute.innerHTML = `Sound: ${isMuted ? 'OFF' : 'ON'} <span class="kbd">M</span>`;
+                if (!isMuted) ensureAudio();
+            }
+
+            function toggleCleanRecord() {
+                document.body.classList.toggle('clean-record');
+            }
+
+            // Main RAF Loop
+            function tick(now) {
+                if (isPlaying) {
+                    if (lastRafTime === null) lastRafTime = now;
+                    const dt = Math.min((now - lastRafTime) / 1000, 0.1);
+                    lastRafTime = now;
+
+                    const prevTime = elapsedSec;
+                    elapsedSec = Math.min(elapsedSec + dt, TOTAL_DURATION);
+
+                    // Fire deterministic one-shot cues crossed in this frame
+                    for (let i = 0; i < CUES.length; i++) {
+                        if (!cueFired[i] && prevTime <= CUES[i].t && elapsedSec >= CUES[i].t) {
+                            cueFired[i] = true;
+                            CUES[i].fn();
+                        }
+                    }
+
+                    // Fire procedural soundtrack beats (every 0.25s)
+                    const beatIdx = Math.floor(elapsedSec / 0.25);
+                    if (beatIdx > lastBeatIndex) {
+                        lastBeatIndex = beatIdx;
+                        playBeat(beatIdx, elapsedSec);
+                    }
+
+                    renderFrame(elapsedSec);
+
+                    if (elapsedSec >= TOTAL_DURATION) {
+                        pausePlayback();
+                    }
+                }
+                requestAnimationFrame(tick);
+            }
+
+            // ==========================================
+            // Event Listeners & Shortcuts
+            // ==========================================
+            el.playFilmBtn.addEventListener('click', startPlayback);
+            el.ctrlPlay.addEventListener('click', togglePlayPause);
+            el.ctrlRestart.addEventListener('click', restartPlayback);
+            el.outroReplayBtn.addEventListener('click', restartPlayback);
+            el.rightsReplayBtn.addEventListener('click', restartPlayback);
+            el.dateReplayBtn.addEventListener('click', restartPlayback);
+            el.ctrlMute.addEventListener('click', toggleMute);
+            el.ctrlClean.addEventListener('click', toggleCleanRecord);
+
+            el.progressTrack.addEventListener('click', (e) => {
+                if (e.target.closest('.scene-marker')) return;
+                const rect = el.progressTrack.getBoundingClientRect();
+                const pct = clamp((e.clientX - rect.left) / rect.width);
+                seekTo(pct * TOTAL_DURATION);
+            });
+
+            document.querySelectorAll('.scene-marker').forEach((marker) => {
+                marker.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    seekTo(Number(marker.dataset.time));
+                });
+            });
+
+            window.addEventListener('mousemove', () => {
+                if (hasStarted) scheduleAutoHide();
+            });
+
+            window.addEventListener('keydown', (e) => {
+                if (e.code === 'Space') {
+                    e.preventDefault();
+                    togglePlayPause();
+                } else if (e.key === 'r' || e.key === 'R') {
+                    restartPlayback();
+                } else if (e.key === 'm' || e.key === 'M') {
+                    toggleMute();
+                } else if (e.key === 'h' || e.key === 'H') {
+                    toggleCleanRecord();
+                }
+            });
+
+            // Initial paint at 0:00
+            renderFrame(0);
+            requestAnimationFrame(tick);
+        })();
+    </script>
+</body>
+
+</html>

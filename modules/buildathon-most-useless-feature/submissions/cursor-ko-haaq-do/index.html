@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MouseMeter Enterprise — Real-Time Cursor Monetization &amp; Telemetry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            slatebg: '#F8FAFC',
+            indigoPrimary: '#4F46E5',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Surge states */
+    @keyframes pulse-border-red {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.45), 0 0 22px rgba(239, 68, 68, 0.18);
+      }
+
+      50% {
+        box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.85), 0 0 32px rgba(239, 68, 68, 0.34);
+      }
+    }
+
+    @keyframes pulse-glow-amber {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.4), 0 0 16px rgba(245, 158, 11, 0.16);
+      }
+
+      50% {
+        box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.75), 0 0 24px rgba(245, 158, 11, 0.28);
+      }
+    }
+
+    .surge-amber-card {
+      border-color: #F59E0B !important;
+      animation: pulse-glow-amber 1.4s ease-in-out infinite;
+    }
+
+    .surge-red-card {
+      border-color: #EF4444 !important;
+      animation: pulse-border-red 0.85s ease-in-out infinite;
+    }
+
+    @keyframes banner-flash {
+
+      0%,
+      100% {
+        background-color: #DC2626;
+      }
+
+      50% {
+        background-color: #B91C1C;
+      }
+    }
+
+    .banner-extreme {
+      animation: banner-flash 0.75s ease-in-out infinite;
+    }
+
+    /* Gold Enterprise Shimmer */
+    @keyframes gold-shimmer {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .enterprise-badge {
+      background: linear-gradient(120deg, #B45309, #F59E0B, #FDE68A, #D97706);
+      background-size: 220% 220%;
+      animation: gold-shimmer 3s ease infinite;
+    }
+
+    /* Confetti particles */
+    @keyframes confetti-fall {
+      0% {
+        transform: translate3d(0, -20px, 0) rotate(0deg);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translate3d(var(--tx, 40px), 100vh, 0) rotate(var(--rot, 720deg));
+        opacity: 0;
+      }
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      z-index: 120;
+      pointer-events: none;
+      animation: confetti-fall var(--dur, 2.4s) cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+
+    /* Ledger scrollbar */
+    .ledger-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .ledger-scroll::-webkit-scrollbar-track {
+      background: #F8FAFC;
+    }
+
+    .ledger-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+
+    /* Dodge button transition */
+    #cancel-btn {
+      transition: left 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s ease;
+    }
+
+    /* Print styling for Invoice Modal */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+
+      #invoice-printable,
+      #invoice-printable * {
+        visibility: visible !important;
+      }
+
+      #invoice-modal {
+        position: static !important;
+        background: white !important;
+        padding: 0 !important;
+      }
+
+      #invoice-printable {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body
+  class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col bg-[#F8FAFC] text-slate-900 antialiased select-none">
+
+  <!-- Floating Cursor Price Tag Tooltip -->
+  <div id="cursor-tooltip"
+    class="fixed z-50 pointer-events-none hidden px-2 py-1 rounded-md border border-slate-200 bg-white/95 backdrop-blur-sm shadow-md text-[11px] font-mono font-semibold tabular-nums flex items-center gap-1.5 transition-colors duration-100">
+    <span id="tooltip-dot" class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>
+    <span id="tooltip-rate" class="text-slate-800">$0.15/mm</span>
+  </div>
+
+  <!-- Confetti Layer -->
+  <div id="confetti-layer" class="fixed inset-0 pointer-events-none z-[120]"></div>
+
+  <!-- Toast Stack -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[110] flex flex-col gap-2 max-w-sm pointer-events-none">
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="h-14 shrink-0 bg-white border-b border-[#E2E8F0] px-4 lg:px-6 flex items-center justify-between z-30">
+    <div class="flex items-center gap-3 min-w-0">
+      <!-- Logo SVG -->
+      <div class="w-8 h-8 rounded-lg bg-[#4F46E5] flex items-center justify-center shadow-sm shrink-0">
+        <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 3l14 9-6.5 1.8L9 20.5 5 3z" />
+          <path d="M13 13.5l5 5" />
+        </svg>
+      </div>
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="font-bold text-slate-900 tracking-tight text-sm sm:text-base truncate">MouseMeter</span>
+        <span id="plan-badge"
+          class="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-slate-100 text-slate-600 border border-slate-200">
+          STARTER
+        </span>
+        <span id="enterprise-badge"
+          class="hidden items-center gap-1 px-2 py-0.5 rounded text-[10px] font-extrabold tracking-wider uppercase text-amber-950 enterprise-badge shadow-sm">
+          <svg class="w-3 h-3" viewBox="0 0 20 20" fill="currentColor">
+            <path
+              d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.173c.969 0 1.371 1.24.588 1.81l-3.377 2.454a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.377-2.454a1 1 0 00-1.175 0l-3.377 2.454c-.784.57-1.838-.196-1.539-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.05 9.394c-.783-.57-.38-1.81.588-1.81h4.173a1 1 0 00.95-.69l1.288-3.967z" />
+          </svg>
+          ENTERPRISE
+        </span>
+      </div>
+
+      <!-- Live Billing Pill -->
+      <div id="live-status-pill"
+        class="hidden md:inline-flex items-center gap-1.5 ml-2 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-semibold tracking-wide">
+        <span id="live-status-dot" class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        </span>
+        <span id="live-status-text">LIVE BILLING ACTIVE</span>
+      </div>
+    </div>
+
+    <!-- Header Controls -->
+    <div class="flex items-center gap-2">
+      <!-- Price Tag Tooltip Toggle -->
+      <button id="toggle-tooltip-btn" type="button"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white hover:bg-slate-50 text-xs font-medium text-slate-600 transition-colors cursor-pointer"
+        title="Toggle cursor price tag">
+        <svg class="w-3.5 h-3.5 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z" />
+          <line x1="7" y1="7" x2="7.01" y2="7" />
+        </svg>
+        <span class="hidden sm:inline">Tag:</span>
+        <span id="tooltip-state-label" class="font-mono font-semibold text-slate-900">ON</span>
+      </button>
+
+      <!-- Sound Toggle -->
+      <button id="toggle-sound-btn" type="button"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white hover:bg-slate-50 text-xs font-medium text-slate-600 transition-colors cursor-pointer"
+        title="Toggle Web Audio sound effects">
+        <svg id="sound-icon-on" class="w-3.5 h-3.5 text-indigo-600" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <path d="M15.54 8.46a5 5 0 010 7.07" />
+          <path d="M19.07 4.93a10 10 0 010 14.14" />
+        </svg>
+        <svg id="sound-icon-off" class="w-3.5 h-3.5 text-slate-400 hidden" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <line x1="23" y1="9" x2="17" y2="15" />
+          <line x1="17" y1="9" x2="23" y2="15" />
+        </svg>
+        <span class="hidden sm:inline">Sound:</span>
+        <span id="sound-state-label" class="font-mono font-semibold text-slate-900">ON</span>
+      </button>
+
+      <!-- Export Invoice CTA -->
+      <button id="export-invoice-btn" type="button"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#4F46E5] hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="16" y1="13" x2="8" y2="13" />
+          <line x1="16" y1="17" x2="8" y2="17" />
+          <polyline points="10 9 9 9 8 9" />
+        </svg>
+        <span>Export Invoice</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Reserved Telemetry Alert Bar (Prevents layout shift on surge/loiter) -->
+  <div id="alert-bar"
+    class="h-8 shrink-0 px-4 lg:px-6 border-b border-[#E2E8F0] bg-slate-50 flex items-center justify-between text-xs transition-colors duration-200">
+    <div class="flex items-center gap-2 min-w-0">
+      <span id="alert-dot" class="w-2 h-2 rounded-full bg-indigo-500 shrink-0"></span>
+      <span id="alert-message" class="font-medium text-slate-600 truncate">
+        ADVISORY: Move &amp; scroll slow, or hand over your wallet. ($0.15/mm · $0.75/scroll · 5.0x Surge)
+      </span>
+    </div>
+    <div class="flex items-center gap-3 shrink-0 font-mono text-[11px] tabular-nums">
+      <span id="idle-warning-badge"
+        class="hidden items-center gap-1 px-2 py-0.5 rounded bg-amber-100 border border-amber-300 text-amber-800 font-semibold">
+        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+          <line x1="12" y1="9" x2="12" y2="13" />
+          <line x1="12" y1="17" x2="12.01" y2="17" />
+        </svg>
+        PARKING FEE ACTIVE (+$2.50/s)
+      </span>
+      <span class="hidden sm:inline text-slate-400">ACCT: <span
+          class="text-slate-700 font-semibold">ENT-99402-US</span></span>
+    </div>
+  </div>
+
+  <!-- Main Dashboard Workspace -->
+  <main class="flex-1 min-h-0 max-w-[1440px] w-full mx-auto p-3 lg:p-4 flex flex-col gap-3">
+
+    <!-- Top KPI Grid (4 Cards) -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 shrink-0">
+      <!-- KPI 1: Current Balance Due -->
+      <div id="kpi-balance-card"
+        class="bg-white rounded-xl border border-[#E2E8F0] p-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] flex flex-col justify-between transition-all">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Current Balance Due</span>
+          <span
+            class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">USD</span>
+        </div>
+        <div class="mt-1.5 flex items-baseline gap-2">
+          <span id="kpi-balance"
+            class="text-2xl xl:text-3xl font-bold font-mono tabular-nums tracking-tight text-slate-900">$0.00</span>
+        </div>
+        <div class="mt-1.5 flex items-center justify-between text-[11px] text-slate-500">
+          <span>Burn Rate: <strong id="kpi-burn-rate"
+              class="font-mono tabular-nums text-indigo-600">$0.00/sec</strong></span>
+          <span class="font-mono text-[10px] text-slate-400">Net-0 Terms</span>
+        </div>
+      </div>
+
+      <!-- KPI 2: Distance Billed -->
+      <div
+        class="bg-white rounded-xl border border-[#E2E8F0] p-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Distance Billed</span>
+          <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 6H3" />
+            <path d="M10 12H3" />
+            <path d="M10 18H3" />
+            <circle cx="17" cy="15" r="3" />
+            <path d="M21 19l-1.9-1.9" />
+          </svg>
+        </div>
+        <div class="mt-1.5 flex items-baseline gap-2">
+          <span id="kpi-distance-mm"
+            class="text-2xl xl:text-3xl font-bold font-mono tabular-nums tracking-tight text-slate-900">0 mm</span>
+          <span id="kpi-distance-m" class="text-xs font-mono tabular-nums text-slate-400">(0.00 m)</span>
+        </div>
+        <div class="mt-1.5 text-[11px] text-slate-500 truncate" id="kpi-distance-comp">
+          0.00000% of a marathon
+        </div>
+      </div>
+
+      <!-- KPI 3: Active Surge Multiplier -->
+      <div id="kpi-surge-card"
+        class="bg-white rounded-xl border border-[#E2E8F0] p-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] flex flex-col justify-between transition-all">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Surge Multiplier</span>
+          <span id="surge-tier-badge"
+            class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-600">Standard
+            Tier</span>
+        </div>
+        <div class="mt-1.5 flex items-baseline gap-2">
+          <span id="kpi-surge"
+            class="text-2xl xl:text-3xl font-bold font-mono tabular-nums tracking-tight text-slate-900">1.0x</span>
+          <span id="kpi-velocity" class="text-xs font-mono tabular-nums text-slate-500">0 mm/s</span>
+        </div>
+        <div class="mt-1.5 flex items-center justify-between text-[11px] text-slate-500">
+          <span>Peak Velocity: <strong id="kpi-peak-velocity" class="font-mono tabular-nums text-slate-700">0
+              mm/s</strong></span>
+          <span class="text-[10px] text-slate-400 font-mono">Dynamic</span>
+        </div>
+      </div>
+
+      <!-- KPI 4: Usefulness Index -->
+      <div
+        class="bg-white rounded-xl border border-[#E2E8F0] p-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Usefulness Index</span>
+          <span
+            class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            ▲ +0.00% vs. last quarter
+          </span>
+        </div>
+        <div class="mt-1.5 flex items-baseline gap-2">
+          <span class="text-2xl xl:text-3xl font-bold font-mono tabular-nums tracking-tight text-slate-900">0.00%</span>
+          <span class="text-xs text-slate-400 font-medium">ROI</span>
+        </div>
+        <div class="mt-1.5 flex items-center justify-between text-[11px] text-slate-500">
+          <span>Actual Business Value</span>
+          <span class="font-mono text-[10px] text-emerald-600 font-semibold">KPI Locked</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Content Area -->
+    <section class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-3">
+
+      <!-- Left Column (Chart + Plan/Dark-Pattern Control) -->
+      <div class="lg:col-span-7 flex flex-col gap-3 min-h-0">
+
+        <!-- Live Telemetry Chart Card -->
+        <div id="chart-card"
+          class="flex-1 min-h-[240px] bg-white rounded-xl border border-[#E2E8F0] p-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] flex flex-col transition-all">
+          <div class="flex items-center justify-between mb-2 shrink-0">
+            <div>
+              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
+                Real-Time Monetization Telemetry
+                <span class="font-mono font-normal text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">25s
+                  Rolling · 250ms</span>
+              </h2>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] font-medium text-slate-500">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-sm bg-[#4F46E5]"></span>
+                Burn ($/s)
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>
+                Velocity (mm/s)
+              </span>
+            </div>
+          </div>
+          <div class="relative flex-1 min-h-0">
+            <canvas id="telemetry-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Subscription Plan & Dark-Pattern Cancel Arena -->
+        <div
+          class="shrink-0 bg-white rounded-xl border border-[#E2E8F0] p-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <div class="flex flex-col justify-between min-w-0 sm:max-w-[52%]">
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Active Entitlements</span>
+              <span id="diagonal-status-pill"
+                class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                90° Orthogonal Only
+              </span>
+            </div>
+            <p class="mt-1 text-xs text-slate-600 leading-snug" id="plan-summary-copy">
+              Base: <strong class="font-mono text-slate-800">$0.15/mm</strong> · Left Click: <strong
+                class="font-mono">$1.99</strong> · Right Click: <strong class="font-mono">$4.99</strong> · Scroll:
+              <strong class="font-mono">$0.75</strong> · Roaming: <strong class="font-mono">$15.00</strong>
+            </p>
+            <div class="mt-1.5 flex items-center gap-3 text-[11px] text-slate-400 font-mono">
+              <span>Clicks: <strong id="stat-clicks" class="text-slate-700">0</strong></span>
+              <span>Scrolls: <strong id="stat-scrolls" class="text-slate-700">0</strong></span>
+              <span>Violations: <strong id="stat-penalties" class="text-slate-700">0</strong></span>
+            </div>
+          </div>
+
+          <!-- Dark-Pattern Cancel Button Arena -->
+          <div id="cancel-arena"
+            class="relative h-20 sm:w-[270px] shrink-0 rounded-lg border border-dashed border-slate-200 bg-slate-50/70 p-2 overflow-hidden flex items-center justify-center">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 pointer-events-none select-none">
+              Retention Management Zone
+            </span>
+            <button id="cancel-btn" type="button" style="left: 50%; top: 50%; transform: translate(-50%, -50%);"
+              class="absolute px-3 py-1.5 rounded-md border border-red-200 bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-semibold shadow-sm whitespace-nowrap cursor-pointer">
+              Cancel Subscription
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Live Itemized Transaction Ledger -->
+      <div
+        class="lg:col-span-5 min-h-[260px] lg:min-h-0 bg-white rounded-xl border border-[#E2E8F0] shadow-[0_1px_2px_rgba(15,23,42,0.04)] flex flex-col overflow-hidden">
+        <div class="px-3.5 py-2.5 border-b border-[#E2E8F0] flex items-center justify-between shrink-0 bg-slate-50/60">
+          <div class="flex items-center gap-2">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-800">Live Transaction Ledger</h2>
+            <span id="ledger-count-badge"
+              class="px-1.5 py-0.5 rounded-full bg-slate-200/80 text-slate-700 font-mono text-[10px] font-semibold tabular-nums">0</span>
+          </div>
+          <span class="text-[10px] font-mono text-slate-400">AUTO-SETTLEMENT STREAM</span>
+        </div>
+
+        <div class="flex-1 min-h-0 overflow-y-auto ledger-scroll">
+          <table class="w-full text-left border-collapse">
+            <thead
+              class="sticky top-0 bg-white border-b border-[#E2E8F0] text-[10px] font-semibold uppercase tracking-wider text-slate-400 z-10">
+              <tr>
+                <th class="py-2 pl-3.5 pr-2">Time</th>
+                <th class="py-2 px-2">Line Item</th>
+                <th class="py-2 px-2">Type</th>
+                <th class="py-2 pl-2 pr-3.5 text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-body" class="divide-y divide-slate-100 text-xs">
+              <tr id="ledger-empty-row">
+                <td colspan="4" class="py-10 text-center text-slate-400 text-xs">
+                  Awaiting telemetry events. Move cursor to initialize billing stream.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Startup Funny Warning Modal -->
+  <div id="startup-warning-modal"
+    class="fixed inset-0 z-[105] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white w-full max-w-lg rounded-2xl border border-[#E2E8F0] shadow-2xl overflow-hidden">
+      <div class="bg-slate-900 px-6 py-3.5 text-white flex items-center justify-between border-b border-slate-800">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span class="text-[11px] font-mono font-bold uppercase tracking-widest text-amber-300">
+            Motion &amp; Scroll Warning
+          </span>
+        </div>
+        <span
+          class="px-2 py-0.5 rounded bg-red-500/20 border border-red-400/40 text-red-200 font-mono text-[10px] font-bold">
+          WALLET AT RISK
+        </span>
+      </div>
+
+      <div class="p-6">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-snug">
+          Move Slow. Scroll Gently. Or Give Us Your Money.
+        </h2>
+        <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+          Every millimeter costs <strong class="font-mono text-slate-900">$0.15</strong>, every scroll tick burns
+          <strong class="font-mono text-slate-900">$0.75</strong>, and fast flicks trigger
+          <strong class="font-mono text-red-600">5.0x Surge Pricing</strong>. Treat your mouse like a ticking bomb—or
+          start liquidating your savings.
+        </p>
+
+        <div class="mt-4 grid grid-cols-3 gap-2.5 text-center">
+          <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-2.5">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-amber-800">Scroll Slow</div>
+            <div class="mt-0.5 font-mono text-sm font-extrabold text-slate-900">$0.75<span
+                class="text-[10px] font-normal text-slate-500">/tick</span></div>
+            <div class="text-[10px] text-slate-500">No doomscrolling</div>
+          </div>
+          <div class="rounded-xl border border-red-200 bg-red-50/70 p-2.5">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-red-700">Flick = 5.0x</div>
+            <div class="mt-0.5 font-mono text-sm font-extrabold text-slate-900">$0.75<span
+                class="text-[10px] font-normal text-slate-500">/mm</span></div>
+            <div class="text-[10px] text-slate-500">Calm hands only</div>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-2.5">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Idle 3s</div>
+            <div class="mt-0.5 font-mono text-sm font-extrabold text-slate-900">$2.50<span
+                class="text-[10px] font-normal text-slate-500">/sec</span></div>
+            <div class="text-[10px] text-slate-500">Don't freeze either</div>
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-col gap-2">
+          <button id="start-careful-btn" type="button"
+            class="w-full py-2.5 px-4 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white font-semibold text-sm shadow-md shadow-indigo-500/20 transition-all cursor-pointer">
+            I Promise to Scroll Like a Tortoise — Start Metering
+          </button>
+          <button id="start-reckless-btn" type="button"
+            class="w-full py-2 px-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-medium text-xs transition-colors cursor-pointer">
+            I'm Rich, Charge Me Full Speed <span class="text-amber-700 font-mono font-semibold">(+$5.00 Hubris
+              Deposit)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Diagonal Movement Paywall Modal -->
+  <div id="paywall-modal"
+    class="fixed inset-0 z-[90] hidden items-center justify-center bg-slate-900/55 backdrop-blur-sm p-4">
+    <div
+      class="bg-white w-full max-w-md rounded-2xl border border-[#E2E8F0] shadow-2xl overflow-hidden animate-[fadeIn_0.15s_ease-out]">
+      <div class="bg-gradient-to-r from-[#4F46E5] to-indigo-700 px-6 py-4 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+          <span class="text-xs font-bold uppercase tracking-widest text-indigo-100">Entitlement Violation · 402</span>
+        </div>
+        <span class="px-2 py-0.5 rounded bg-white/15 font-mono text-[10px] font-semibold">2D-VECTOR BLOCKED</span>
+      </div>
+      <div class="p-6">
+        <h3 class="text-xl font-bold text-slate-900 tracking-tight">
+          Diagonal Movement is an Enterprise Feature
+        </h3>
+        <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+          Your Starter plan only covers orthogonal axis travel (Up, Down, Left, Right). Moving in two dimensions
+          simultaneously requires <strong class="text-slate-900">MouseMeter Enterprise</strong>.
+        </p>
+
+        <div class="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs text-slate-600 space-y-1.5">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-emerald-500 shrink-0" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd"
+                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                clip-rule="evenodd" />
+            </svg>
+            <span>Unlimited 360° Euclidean Vector Interpolation</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-emerald-500 shrink-0" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd"
+                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                clip-rule="evenodd" />
+            </svg>
+            <span>Priority Hypotenuse Processing SLA (99.9%)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-emerald-500 shrink-0" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd"
+                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                clip-rule="evenodd" />
+            </svg>
+            <span>Prestigious Gold Navbar Badge for Stakeholder Clout</span>
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-col gap-2.5">
+          <button id="upgrade-enterprise-btn" type="button"
+            class="w-full py-2.5 px-4 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white font-semibold text-sm shadow-md shadow-indigo-500/20 transition-all cursor-pointer">
+            Upgrade to Enterprise — $499/mo
+          </button>
+          <button id="dismiss-paywall-btn" type="button"
+            class="w-full py-2 px-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 font-medium text-xs transition-colors cursor-pointer">
+            Stick to 90° Peasant Grid <span class="text-slate-400 font-mono">(+$9.99 convenience fee)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stripe PDF-Style Invoice Modal -->
+  <div id="invoice-modal"
+    class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-900/55 backdrop-blur-sm p-4 overflow-y-auto">
+    <div id="invoice-printable"
+      class="bg-white w-full max-w-xl rounded-2xl border border-[#E2E8F0] shadow-2xl overflow-hidden my-auto">
+      <!-- Top Stripe-like accent bar -->
+      <div class="h-1.5 bg-[#4F46E5]"></div>
+
+      <div class="p-6 sm:p-8">
+        <!-- Invoice Header -->
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-5">
+          <div>
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 rounded-md bg-[#4F46E5] flex items-center justify-center">
+                <svg class="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.4">
+                  <path d="M5 3l14 9-6.5 1.8L9 20.5 5 3z" />
+                </svg>
+              </div>
+              <span class="font-bold text-slate-900 text-base tracking-tight">MouseMeter Enterprise Inc.</span>
+            </div>
+            <p class="mt-1.5 text-xs text-slate-500">404 Synergy Plaza, Suite 900 · San Francisco, CA 94107</p>
+            <p class="text-xs text-slate-400 font-mono">EIN: 99-4206900 · billing@mousemeter.io</p>
+          </div>
+          <div class="text-right">
+            <span
+              class="inline-flex px-2 py-0.5 rounded bg-red-50 border border-red-200 text-red-700 font-mono text-[10px] font-bold uppercase">DUE
+              IMMEDIATELY</span>
+            <h3 class="mt-1.5 font-mono text-sm font-bold text-slate-900">INVOICE #MM-2026-8841</h3>
+            <p id="invoice-date" class="text-xs text-slate-500 font-mono mt-0.5"></p>
+          </div>
+        </div>
+
+        <!-- Bill To / Telemetry Meta -->
+        <div class="grid grid-cols-2 gap-4 py-4 border-b border-slate-100 text-xs">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Billed To</span>
+            <p class="mt-1 font-semibold text-slate-800">Valued Hostage (Session User)</p>
+            <p class="text-slate-500 font-mono">Account: ENT-99402-US</p>
+          </div>
+          <div class="text-right">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Metered Usage</span>
+            <p class="mt-1 font-mono text-slate-800"><span id="inv-distance-mm">0 mm</span> traversed</p>
+            <p class="text-slate-500 font-mono">Peak Surge: <span id="inv-peak-vel">0 mm/s</span></p>
+          </div>
+        </div>
+
+        <!-- Line Items -->
+        <div class="py-4">
+          <table class="w-full text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <th class="pb-2 text-left">Description</th>
+                <th class="pb-2 text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr>
+                <td class="py-2.5 text-slate-700 font-medium">
+                  Base Cursor Mileage <span class="text-slate-400 font-mono text-[11px]">($0.15/mm)</span>
+                </td>
+                <td id="inv-base-mileage" class="py-2.5 text-right font-mono tabular-nums text-slate-900">$0.00</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 text-slate-700 font-medium">
+                  Surge Pricing Overages <span class="text-slate-400 font-mono text-[11px]">(2.5x / 5.0x Velocity
+                    Tiers)</span>
+                </td>
+                <td id="inv-surge-overage" class="py-2.5 text-right font-mono tabular-nums text-slate-900">$0.00</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 text-slate-700 font-medium">
+                  Click &amp; Scroll Micro-Fees <span class="text-slate-400 font-mono text-[11px]">(Actions, Luxury
+                    Menus, Bandwidth)</span>
+                </td>
+                <td id="inv-micro-fees" class="py-2.5 text-right font-mono tabular-nums text-slate-900">$0.00</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 text-slate-700 font-medium">
+                  Loitering, Roaming &amp; Retention Penalties
+                </td>
+                <td id="inv-penalties" class="py-2.5 text-right font-mono tabular-nums text-slate-900">$0.00</td>
+              </tr>
+              <tr id="inv-enterprise-row" class="hidden">
+                <td class="py-2.5 text-amber-800 font-medium">
+                  MouseMeter Enterprise &amp; Convenience Surcharges
+                </td>
+                <td id="inv-enterprise-fees" class="py-2.5 text-right font-mono tabular-nums text-amber-900">$0.00</td>
+              </tr>
+              <tr class="bg-slate-50/70">
+                <td class="py-2.5 pl-2 text-slate-600 font-semibold">Subtotal (Pre-Synergy)</td>
+                <td id="inv-subtotal"
+                  class="py-2.5 pr-2 text-right font-mono tabular-nums font-semibold text-slate-800">$0.00</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 text-indigo-700 font-semibold">
+                  AI Synergy &amp; Cloud Friction Fee <span
+                    class="font-mono text-[11px] font-normal text-indigo-500">(Mandatory 18%)</span>
+                </td>
+                <td id="inv-synergy-fee" class="py-2.5 text-right font-mono tabular-nums font-semibold text-indigo-700">
+                  $0.00</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="mt-4 pt-3 border-t-2 border-slate-900 flex items-center justify-between">
+            <span class="text-sm font-bold text-slate-900 uppercase tracking-wide">Grand Total Due</span>
+            <span id="inv-grand-total"
+              class="text-2xl font-extrabold font-mono tabular-nums text-slate-900">$0.00</span>
+          </div>
+          <p id="inv-payment-notice"
+            class="hidden mt-2 text-xs font-mono text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+            +$29.99 Payment Processing Convenience Fee applied. Your card was politely charged for trying to pay.
+          </p>
+        </div>
+
+        <!-- Invoice Modal Actions -->
+        <div class="mt-4 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 no-print">
+          <button id="close-invoice-btn" type="button"
+            class="px-3.5 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-600 transition-colors cursor-pointer">
+            Resume Metering
+          </button>
+          <div class="flex items-center gap-2">
+            <button id="print-invoice-btn" type="button"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors cursor-pointer">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 6 2 18 2 18 9" />
+                <path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2" />
+                <rect x="6" y="14" width="12" height="8" />
+              </svg>
+              Print / Save PDF
+            </button>
+            <button id="pay-now-btn" type="button"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer">
+              Pay Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // ==========================================
+      // Constants & Pricing Configuration
+      // ==========================================
+      const PX_PER_MM = 3.78;
+      const BASE_RATE_PER_MM = 0.15;
+      const SURGE_HIGH_THRESHOLD = 150;     // mm/s -> 2.5x
+      const SURGE_EXTREME_THRESHOLD = 450;  // mm/s -> 5.0x
+
+      const FEES = {
+        leftClick: 1.99,
+        rightClick: 4.99,
+        scroll: 0.75,
+        idlePerSec: 2.50,
+        roaming: 15.00,
+        dodgeRetention: 3.50,
+        cancelInquiry: 49.00,
+        enterpriseUpgrade: 499.00,
+        paywallDismiss: 9.99,
+        paymentConvenience: 29.99,
+        synergyRate: 0.18,
+      };
+
+      const MOVEMENT_DESCRIPTIONS = {
+        standard: [
+          'Sub-Optimal Micro-Jitter',
+          'Orthogonal Axis Traversal',
+          'Unlicensed Pointer Drift',
+          'Routine Telemetry Sampling',
+          'Baseline Human Inefficiency',
+          'Non-Linear Hesitation Tax',
+        ],
+        high: [
+          'Elevated Hand-Motion Surge',
+          'Panic-Induced Velocity Spike',
+          'High-Demand Bandwidth Burst',
+          '2.5x Dynamic Telemetry Premium',
+        ],
+        extreme: [
+          'Aggressive Flick Surge (5.0x)',
+          'Extreme Wrist Velocity Overage',
+          'Peak Hand-Motion Traffic Fee',
+          '5.0x Hyper-Jitter Escalation',
+        ],
+      };
+
+      const DISTANCE_COMPARISONS = [
+        { label: 'marathon', meters: 42195 },
+        { label: 'regulation bowling lane', meters: 18.29 },
+        { label: 'blue whale', meters: 29.9 },
+        { label: 'golden gate bridge', meters: 2737 },
+        { label: 'average CVS receipt', meters: 1.37 },
+        { label: 'credit card width', meters: 0.0856 },
+      ];
+
+      // ==========================================
+      // Application State
+      // ==========================================
+      const state = {
+        balance: 0,
+        baseMileageCost: 0,
+        surgeOverageCost: 0,
+        microFeesCost: 0,
+        penaltiesCost: 0,
+        enterpriseFeesCost: 0,
+
+        totalDistanceMm: 0,
+        currentVelocity: 0,
+        peakVelocity: 0,
+        currentMultiplier: 1.0,
+        currentBurnRatePerSec: 0,
+
+        // Tracking pointers
+        lastX: null,
+        lastY: null,
+        lastMoveTime: performance.now(),
+        lastRealMoveTimestamp: Date.now(),
+
+        // Diagonal detection
+        isEnterprise: false,
+        diagonalStreak: 0,
+        diagAccumX: 0,
+        diagAccumY: 0,
+        paywallCooldownUntil: 0,
+
+        // Throttled movement ledger accumulator
+        pendingMoveCost: 0,
+        pendingMoveMultiplier: 1.0,
+        lastMoveLogAt: 0,
+
+        // Burn rate rolling window (samples of { time, cost })
+        burnSamples: [],
+
+        // Idle & pause (starts paused behind startup advisory modal)
+        isPaused: true,
+        isIdleLoitering: false,
+        lastIdleChargeAt: Date.now(),
+        lastIdleLogAt: 0,
+
+        // Counters
+        clicksCount: 0,
+        scrollsCount: 0,
+        penaltiesCount: 0,
+        ledgerTotalCount: 0,
+        dodgeCount: 0,
+        lastDodgeAt: 0,
+
+        // Toggles
+        soundEnabled: true,
+        tooltipEnabled: true,
+        audioUnlocked: false,
+        lastSurgeTickAt: 0,
+
+        // Scroll & Idle ledger coalescing
+        lastScrollSoundAt: 0,
+        scrollLedgerAccum: 0,
+        lastScrollLogAt: 0,
+        idleLedgerAccum: 0,
+      };
+
+      // ==========================================
+      // DOM Elements
+      // ==========================================
+      const el = {
+        balance: document.getElementById('kpi-balance'),
+        burnRate: document.getElementById('kpi-burn-rate'),
+        distanceMm: document.getElementById('kpi-distance-mm'),
+        distanceM: document.getElementById('kpi-distance-m'),
+        distanceComp: document.getElementById('kpi-distance-comp'),
+        surge: document.getElementById('kpi-surge'),
+        velocity: document.getElementById('kpi-velocity'),
+        peakVelocity: document.getElementById('kpi-peak-velocity'),
+        surgeTierBadge: document.getElementById('surge-tier-badge'),
+        kpiBalanceCard: document.getElementById('kpi-balance-card'),
+        kpiSurgeCard: document.getElementById('kpi-surge-card'),
+        chartCard: document.getElementById('chart-card'),
+
+        alertBar: document.getElementById('alert-bar'),
+        alertDot: document.getElementById('alert-dot'),
+        alertMessage: document.getElementById('alert-message'),
+        idleBadge: document.getElementById('idle-warning-badge'),
+
+        liveStatusPill: document.getElementById('live-status-pill'),
+        liveStatusDot: document.getElementById('live-status-dot'),
+        liveStatusText: document.getElementById('live-status-text'),
+
+        planBadge: document.getElementById('plan-badge'),
+        enterpriseBadge: document.getElementById('enterprise-badge'),
+        diagonalStatusPill: document.getElementById('diagonal-status-pill'),
+
+        statClicks: document.getElementById('stat-clicks'),
+        statScrolls: document.getElementById('stat-scrolls'),
+        statPenalties: document.getElementById('stat-penalties'),
+
+        ledgerBody: document.getElementById('ledger-body'),
+        ledgerEmptyRow: document.getElementById('ledger-empty-row'),
+        ledgerCountBadge: document.getElementById('ledger-count-badge'),
+
+        tooltip: document.getElementById('cursor-tooltip'),
+        tooltipDot: document.getElementById('tooltip-dot'),
+        tooltipRate: document.getElementById('tooltip-rate'),
+        toggleTooltipBtn: document.getElementById('toggle-tooltip-btn'),
+        tooltipStateLabel: document.getElementById('tooltip-state-label'),
+
+        toggleSoundBtn: document.getElementById('toggle-sound-btn'),
+        soundStateLabel: document.getElementById('sound-state-label'),
+        soundIconOn: document.getElementById('sound-icon-on'),
+        soundIconOff: document.getElementById('sound-icon-off'),
+
+        cancelArena: document.getElementById('cancel-arena'),
+        cancelBtn: document.getElementById('cancel-btn'),
+
+        startupModal: document.getElementById('startup-warning-modal'),
+        startCarefulBtn: document.getElementById('start-careful-btn'),
+        startRecklessBtn: document.getElementById('start-reckless-btn'),
+
+        paywallModal: document.getElementById('paywall-modal'),
+        upgradeEnterpriseBtn: document.getElementById('upgrade-enterprise-btn'),
+        dismissPaywallBtn: document.getElementById('dismiss-paywall-btn'),
+
+        exportInvoiceBtn: document.getElementById('export-invoice-btn'),
+        invoiceModal: document.getElementById('invoice-modal'),
+        closeInvoiceBtn: document.getElementById('close-invoice-btn'),
+        printInvoiceBtn: document.getElementById('print-invoice-btn'),
+        payNowBtn: document.getElementById('pay-now-btn'),
+
+        invDate: document.getElementById('invoice-date'),
+        invDistanceMm: document.getElementById('inv-distance-mm'),
+        invPeakVel: document.getElementById('inv-peak-vel'),
+        invBaseMileage: document.getElementById('inv-base-mileage'),
+        invSurgeOverage: document.getElementById('inv-surge-overage'),
+        invMicroFees: document.getElementById('inv-micro-fees'),
+        invPenalties: document.getElementById('inv-penalties'),
+        invEnterpriseRow: document.getElementById('inv-enterprise-row'),
+        invEnterpriseFees: document.getElementById('inv-enterprise-fees'),
+        invSubtotal: document.getElementById('inv-subtotal'),
+        invSynergyFee: document.getElementById('inv-synergy-fee'),
+        invGrandTotal: document.getElementById('inv-grand-total'),
+        invPaymentNotice: document.getElementById('inv-payment-notice'),
+
+        toastContainer: document.getElementById('toast-container'),
+        confettiLayer: document.getElementById('confetti-layer'),
+      };
+
+      // ==========================================
+      // Web Audio API Synthesizer (Zero External Files)
+      // ==========================================
+      let audioCtx = null;
+
+      function ensureAudio() {
+        if (!state.soundEnabled) return null;
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => { });
+        }
+        return audioCtx;
+      }
+
+      function unlockAudioOnce() {
+        if (state.audioUnlocked) return;
+        state.audioUnlocked = true;
+        ensureAudio();
+      }
+
+      function playTone(freq, duration, type = 'sine', volume = 0.05, delay = 0) {
+        if (!state.soundEnabled || !state.audioUnlocked) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      function playSurgeBlip(multiplier) {
+        const now = Date.now();
+        const interval = multiplier >= 5.0 ? 110 : 190;
+        if (now - state.lastSurgeTickAt < interval) return;
+        state.lastSurgeTickAt = now;
+        const freq = multiplier >= 5.0 ? 920 : 660;
+        playTone(freq, 0.045, 'triangle', 0.032);
+      }
+
+      function playChaChing(big = false) {
+        if (big) {
+          playTone(1046.5, 0.11, 'triangle', 0.07, 0);
+          playTone(1318.5, 0.12, 'triangle', 0.07, 0.06);
+          playTone(1567.98, 0.22, 'sine', 0.08, 0.12);
+          playTone(2093.0, 0.30, 'sine', 0.06, 0.18);
+        } else {
+          playTone(1174.66, 0.08, 'sine', 0.045, 0);
+          playTone(1567.98, 0.14, 'triangle', 0.05, 0.055);
+        }
+      }
+
+      function playErrorBuzz() {
+        playTone(150, 0.14, 'sawtooth', 0.055, 0);
+        playTone(115, 0.20, 'sawtooth', 0.055, 0.12);
+      }
+
+      // ==========================================
+      // Formatting & Helpers
+      // ==========================================
+      function formatMoney(val) {
+        return '$' + val.toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        });
+      }
+
+      function pickRandom(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function formatTime(d = new Date()) {
+        return d.toTimeString().slice(0, 8);
+      }
+
+      function addCharge(amount, bucket, description, category, logNow = true) {
+        state.balance += amount;
+        state[bucket] += amount;
+        state.burnSamples.push({ time: Date.now(), cost: amount });
+
+        if (logNow) {
+          appendLedgerRow(description, category, amount);
+        }
+      }
+
+      const CATEGORY_STYLES = {
+        TRAVEL: 'bg-slate-100 text-slate-700 border-slate-200',
+        SURGE: 'bg-red-50 text-red-700 border-red-200',
+        CLICK: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        SCROLL: 'bg-sky-50 text-sky-700 border-sky-200',
+        PENALTY: 'bg-amber-50 text-amber-800 border-amber-200',
+        ENTERPRISE: 'bg-amber-100 text-amber-900 border-amber-300',
+        RETENTION: 'bg-rose-50 text-rose-700 border-rose-200',
+      };
+
+      function appendLedgerRow(description, category, amount) {
+        if (el.ledgerEmptyRow) {
+          el.ledgerEmptyRow.remove();
+          el.ledgerEmptyRow = null;
+        }
+
+        state.ledgerTotalCount += 1;
+        el.ledgerCountBadge.textContent = state.ledgerTotalCount.toLocaleString();
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/80 transition-colors';
+
+        const pillClass = CATEGORY_STYLES[category] || CATEGORY_STYLES.TRAVEL;
+        tr.innerHTML = `
+          <td class="py-2 pl-3.5 pr-2 font-mono text-[11px] text-slate-400 tabular-nums whitespace-nowrap">${formatTime()}</td>
+          <td class="py-2 px-2 text-slate-700 font-medium truncate max-w-[190px]" title="${description}">${description}</td>
+          <td class="py-2 px-2 whitespace-nowrap">
+            <span class="inline-flex items-center px-1.5 py-0.5 rounded border text-[9px] font-bold tracking-wider uppercase ${pillClass}">${category}</span>
+          </td>
+          <td class="py-2 pl-2 pr-3.5 text-right font-mono font-semibold text-slate-900 tabular-nums whitespace-nowrap">+${formatMoney(amount)}</td>
+        `;
+
+        el.ledgerBody.prepend(tr);
+
+        // Keep max 15 visible rows for crisp performance & readability
+        while (el.ledgerBody.children.length > 15) {
+          el.ledgerBody.lastElementChild.remove();
+        }
+      }
+
+      function showToast(message, variant = 'danger') {
+        const toast = document.createElement('div');
+        const styles = variant === 'danger'
+          ? 'bg-slate-900 text-white border-red-500/60'
+          : variant === 'gold'
+            ? 'bg-amber-950 text-amber-50 border-amber-400'
+            : 'bg-slate-900 text-white border-slate-700';
+
+        toast.className = `pointer-events-auto rounded-xl border px-4 py-3 shadow-xl text-xs leading-relaxed flex items-start gap-2.5 ${styles}`;
+        toast.innerHTML = `
+          <span class="w-2 h-2 rounded-full mt-1 shrink-0 ${variant === 'gold' ? 'bg-amber-400' : 'bg-red-400'}"></span>
+          <span>${message}</span>
+        `;
+        el.toastContainer.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          setTimeout(() => toast.remove(), 260);
+        }, 4200);
+      }
+
+      function fireConfetti() {
+        const colors = ['#4F46E5', '#F59E0B', '#10B981', '#EC4899', '#FBBF24', '#38BDF8'];
+        for (let i = 0; i < 64; i++) {
+          const piece = document.createElement('div');
+          piece.className = 'confetti-piece rounded-sm';
+          const size = 6 + Math.random() * 6;
+          piece.style.width = `${size}px`;
+          piece.style.height = `${size * 0.6}px`;
+          piece.style.left = `${Math.random() * 100}vw`;
+          piece.style.backgroundColor = colors[i % colors.length];
+          piece.style.setProperty('--tx', `${(Math.random() - 0.5) * 240}px`);
+          piece.style.setProperty('--rot', `${(Math.random() > 0.5 ? 1 : -1) * (360 + Math.random() * 540)}deg`);
+          piece.style.setProperty('--dur', `${1.6 + Math.random() * 1.4}s`);
+          el.confettiLayer.appendChild(piece);
+          setTimeout(() => piece.remove(), 3200);
+        }
+      }
+
+      // ==========================================
+      // Chart.js Setup (25s rolling @ 250ms = 100 pts)
+      // ==========================================
+      const CHART_POINTS = 100;
+      const chartLabels = Array(CHART_POINTS).fill('');
+      const burnSeries = Array(CHART_POINTS).fill(0);
+      const velocitySeries = Array(CHART_POINTS).fill(0);
+
+      const ctxChart = document.getElementById('telemetry-chart').getContext('2d');
+      const indigoGrad = ctxChart.createLinearGradient(0, 0, 0, 260);
+      indigoGrad.addColorStop(0, 'rgba(79, 70, 229, 0.24)');
+      indigoGrad.addColorStop(1, 'rgba(79, 70, 229, 0.0)');
+
+      const telemetryChart = new Chart(ctxChart, {
+        type: 'line',
+        data: {
+          labels: chartLabels,
+          datasets: [
+            {
+              label: 'Burn Rate ($/s)',
+              data: burnSeries,
+              yAxisID: 'yBurn',
+              borderColor: '#4F46E5',
+              backgroundColor: indigoGrad,
+              borderWidth: 2,
+              fill: true,
+              tension: 0.35,
+              pointRadius: 0,
+            },
+            {
+              label: 'Velocity (mm/s)',
+              data: velocitySeries,
+              yAxisID: 'yVel',
+              borderColor: '#F59E0B',
+              borderWidth: 1.75,
+              borderDash: [4, 3],
+              fill: false,
+              tension: 0.35,
+              pointRadius: 0,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0F172A',
+              titleFont: { family: 'JetBrains Mono', size: 11 },
+              bodyFont: { family: 'JetBrains Mono', size: 11 },
+              padding: 8,
+            },
+          },
+          scales: {
+            x: {
+              display: false,
+            },
+            yBurn: {
+              type: 'linear',
+              position: 'left',
+              beginAtZero: true,
+              suggestedMax: 20,
+              grid: { color: '#F1F5F9' },
+              ticks: {
+                font: { family: 'JetBrains Mono', size: 10 },
+                color: '#64748B',
+                callback: (v) => '$' + v,
+              },
+            },
+            yVel: {
+              type: 'linear',
+              position: 'right',
+              beginAtZero: true,
+              suggestedMax: 500,
+              grid: { drawOnChartArea: false },
+              ticks: {
+                font: { family: 'JetBrains Mono', size: 10 },
+                color: '#D97706',
+                callback: (v) => v + 'mm/s',
+              },
+            },
+          },
+        },
+      });
+
+      // ==========================================
+      // UI Rendering & Surge Styling
+      // ==========================================
+      function setPausedState(paused) {
+        state.isPaused = paused;
+        state.lastX = null;
+        state.lastY = null;
+        state.currentVelocity = 0;
+
+        if (paused) {
+          el.liveStatusPill.className = 'hidden md:inline-flex items-center gap-1.5 ml-2 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[11px] font-semibold tracking-wide';
+          el.liveStatusDot.innerHTML = '<span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>';
+          el.liveStatusText.textContent = 'BILLING PAUSED';
+        } else {
+          state.lastRealMoveTimestamp = Date.now();
+          state.lastIdleChargeAt = Date.now();
+          el.liveStatusPill.className = 'hidden md:inline-flex items-center gap-1.5 ml-2 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-semibold tracking-wide';
+          el.liveStatusDot.innerHTML = '<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>';
+          el.liveStatusText.textContent = 'LIVE BILLING ACTIVE';
+        }
+      }
+
+      function updateSurgeVisuals() {
+        const mult = state.currentMultiplier;
+
+        // Reset surge card classes
+        el.kpiSurgeCard.classList.remove('surge-amber-card', 'surge-red-card');
+        el.kpiBalanceCard.classList.remove('surge-amber-card', 'surge-red-card');
+        el.chartCard.classList.remove('surge-amber-card', 'surge-red-card');
+        el.alertBar.classList.remove('banner-extreme', 'bg-red-600', 'text-white', 'bg-amber-50', 'bg-slate-50', 'border-amber-200', 'border-red-700');
+
+        if (mult >= 5.0) {
+          el.kpiSurgeCard.classList.add('surge-red-card');
+          el.kpiBalanceCard.classList.add('surge-red-card');
+          el.chartCard.classList.add('surge-red-card');
+
+          el.kpiSurge.className = 'text-2xl xl:text-3xl font-bold font-mono tabular-nums tracking-tight text-red-600';
+          el.surgeTierBadge.className = 'inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-red-100 text-red-700 border border-red-200';
+          el.surgeTierBadge.textContent = 'EXTREME SURGE';
+
+          el.alertBar.classList.add('banner-extreme', 'text-white', 'border-red-700');
+          el.alertDot.className = 'w-2 h-2 rounded-full bg-white animate-ping shrink-0';
+          el.alertMessage.className = 'font-bold text-white truncate tracking-wide';
+          el.alertMessage.textContent = 'Peak Hand-Motion Traffic Detected — 5.0x Surge Active';
+
+          // Tooltip
+          el.tooltip.className = 'fixed z-50 pointer-events-none px-2 py-1 rounded-md border border-red-400 bg-red-600 shadow-lg text-[11px] font-mono font-bold tabular-nums flex items-center gap-1.5 text-white';
+          el.tooltipDot.className = 'w-1.5 h-1.5 rounded-full bg-white animate-ping';
+          el.tooltipRate.className = 'text-white';
+          el.tooltipRate.textContent = '5.0x SURGE! ($0.75/mm)';
+        } else if (mult >= 2.5) {
+          el.kpiSurgeCard.classList.add('surge-amber-card');
+          el.chartCard.classList.add('surge-amber-card');
+
+          el.kpiSurge.className = 'text-2xl xl:text-3xl font-bold font-mono tabular-nums tracking-tight text-amber-600';
+          el.surgeTierBadge.className = 'inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200';
+          el.surgeTierBadge.textContent = 'High-Demand Surge';
+
+          el.alertBar.classList.add('bg-amber-50', 'border-amber-200');
+          el.alertDot.className = 'w-2 h-2 rounded-full bg-amber-500 shrink-0';
+          el.alertMessage.className = 'font-semibold text-amber-800 truncate';
+          el.alertMessage.textContent = 'High-Demand Telemetry Surge (2.5x) — Please slow cursor to avoid overages.';
+
+          el.tooltip.className = 'fixed z-50 pointer-events-none px-2 py-1 rounded-md border border-amber-300 bg-amber-50/95 backdrop-blur-sm shadow-md text-[11px] font-mono font-bold tabular-nums flex items-center gap-1.5';
+          el.tooltipDot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500';
+          el.tooltipRate.className = 'text-amber-800';
+          el.tooltipRate.textContent = '2.5x SURGE ($0.38/mm)';
+        } else {
+          el.kpiSurge.className = 'text-2xl xl:text-3xl font-bold font-mono tabular-nums tracking-tight text-slate-900';
+          el.surgeTierBadge.className = 'inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-600';
+          el.surgeTierBadge.textContent = 'Standard Tier';
+
+          el.alertBar.classList.add('bg-slate-50');
+          el.alertDot.className = 'w-2 h-2 rounded-full bg-indigo-500 shrink-0';
+          el.alertMessage.className = 'font-medium text-slate-600 truncate';
+          el.alertMessage.textContent = state.isIdleLoitering
+            ? 'Cursor Loitering Violation Detected — Charging $2.50/sec Unauthorized Parking Fee.'
+            : 'ADVISORY: Move & scroll slow, or hand over your wallet. ($0.15/mm · $0.75/scroll · 5.0x Surge)';
+
+          el.tooltip.className = 'fixed z-50 pointer-events-none px-2 py-1 rounded-md border border-slate-200 bg-white/95 backdrop-blur-sm shadow-md text-[11px] font-mono font-semibold tabular-nums flex items-center gap-1.5';
+          el.tooltipDot.className = 'w-1.5 h-1.5 rounded-full bg-indigo-600';
+          el.tooltipRate.className = 'text-slate-800';
+          el.tooltipRate.textContent = '$0.15/mm';
+        }
+      }
+
+      function renderKPIs() {
+        el.balance.textContent = formatMoney(state.balance);
+        el.burnRate.textContent = formatMoney(state.currentBurnRatePerSec) + '/sec';
+
+        const mmRounded = Math.round(state.totalDistanceMm);
+        const meters = state.totalDistanceMm / 1000;
+        el.distanceMm.textContent = mmRounded.toLocaleString('en-US') + ' mm';
+        el.distanceM.textContent = `(${meters.toFixed(2)} m)`;
+
+        // Ridiculous distance comparison
+        const compIdx = Math.floor(meters / 3) % DISTANCE_COMPARISONS.length;
+        const comp = DISTANCE_COMPARISONS[compIdx];
+        const pct = (meters / comp.meters) * 100;
+        const pctStr = pct >= 1 ? pct.toFixed(2) : pct.toFixed(4);
+        el.distanceComp.textContent = `${pctStr}% of a ${comp.label}`;
+
+        el.surge.textContent = state.currentMultiplier.toFixed(1) + 'x';
+        el.velocity.textContent = Math.round(state.currentVelocity) + ' mm/s';
+        el.peakVelocity.textContent = Math.round(state.peakVelocity) + ' mm/s';
+
+        el.statClicks.textContent = state.clicksCount;
+        el.statScrolls.textContent = state.scrollsCount;
+        el.statPenalties.textContent = state.penaltiesCount;
+      }
+
+      // ==========================================
+      // Diagonal Movement Paywall Logic
+      // ==========================================
+      function triggerDiagonalPaywall() {
+        setPausedState(true);
+        state.diagonalStreak = 0;
+        state.diagAccumX = 0;
+        state.diagAccumY = 0;
+        el.paywallModal.classList.remove('hidden');
+        el.paywallModal.classList.add('flex');
+        playErrorBuzz();
+      }
+
+      el.upgradeEnterpriseBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        state.isEnterprise = true;
+        addCharge(FEES.enterpriseUpgrade, 'enterpriseFeesCost', 'MouseMeter Enterprise Upgrade (1 mo)', 'ENTERPRISE', true);
+
+        el.paywallModal.classList.add('hidden');
+        el.paywallModal.classList.remove('flex');
+
+        el.planBadge.classList.add('hidden');
+        el.enterpriseBadge.classList.remove('hidden');
+        el.enterpriseBadge.classList.add('inline-flex');
+        el.diagonalStatusPill.className = 'px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300';
+        el.diagonalStatusPill.textContent = '360° Vector Unlocked';
+
+        setPausedState(false);
+        playChaChing(true);
+        fireConfetti();
+        showToast('Welcome to MouseMeter Enterprise! $499.00 billed. Diagonal travel unlocked.', 'gold');
+        renderKPIs();
+      });
+
+      el.dismissPaywallBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        addCharge(FEES.paywallDismiss, 'enterpriseFeesCost', 'Paywall Dismissal Convenience Fee', 'PENALTY', true);
+        state.penaltiesCount += 1;
+        state.paywallCooldownUntil = Date.now() + 12000;
+
+        el.paywallModal.classList.add('hidden');
+        el.paywallModal.classList.remove('flex');
+        setPausedState(false);
+        playChaChing(false);
+        showToast('90° Peasant Grid retained. Billed $9.99 Paywall Dismissal Convenience Fee.', 'danger');
+        renderKPIs();
+      });
+
+      // ==========================================
+      // Global Mouse & Input Event Listeners
+      // ==========================================
+      function updateTooltipPosition(clientX, clientY) {
+        if (!state.tooltipEnabled || state.isPaused) {
+          el.tooltip.classList.add('hidden');
+          return;
+        }
+        el.tooltip.classList.remove('hidden');
+        const offset = 16;
+        const rect = el.tooltip.getBoundingClientRect();
+        let left = clientX + offset;
+        let top = clientY + offset;
+
+        if (left + rect.width > window.innerWidth - 8) {
+          left = clientX - rect.width - offset;
+        }
+        if (top + rect.height > window.innerHeight - 8) {
+          top = clientY - rect.height - offset;
+        }
+        el.tooltip.style.left = `${left}px`;
+        el.tooltip.style.top = `${top}px`;
+      }
+
+      document.addEventListener('mousemove', (e) => {
+        updateTooltipPosition(e.clientX, e.clientY);
+
+        if (state.isPaused) return;
+
+        const nowPerf = performance.now();
+        const nowDate = Date.now();
+        state.lastRealMoveTimestamp = nowDate;
+
+        if (state.isIdleLoitering) {
+          state.isIdleLoitering = false;
+          el.idleBadge.classList.add('hidden');
+          el.idleBadge.classList.remove('inline-flex');
+        }
+
+        if (state.lastX === null || state.lastY === null) {
+          state.lastX = e.clientX;
+          state.lastY = e.clientY;
+          state.lastMoveTime = nowPerf;
+          return;
+        }
+
+        const dx = e.clientX - state.lastX;
+        const dy = e.clientY - state.lastY;
+        const dtSec = Math.max((nowPerf - state.lastMoveTime) / 1000, 0.004);
+
+        state.lastX = e.clientX;
+        state.lastY = e.clientY;
+        state.lastMoveTime = nowPerf;
+
+        const distPx = Math.hypot(dx, dy);
+        if (distPx < 0.5) return;
+
+        const distMm = distPx / PX_PER_MM;
+        const instantVel = distMm / dtSec;
+
+        // Smooth velocity slightly so surges feel punchy and readable
+        state.currentVelocity = state.currentVelocity * 0.55 + instantVel * 0.45;
+        if (state.currentVelocity > state.peakVelocity) {
+          state.peakVelocity = state.currentVelocity;
+        }
+
+        // Multiplier tier
+        let mult = 1.0;
+        if (state.currentVelocity > SURGE_EXTREME_THRESHOLD) {
+          mult = 5.0;
+        } else if (state.currentVelocity >= SURGE_HIGH_THRESHOLD) {
+          mult = 2.5;
+        }
+        state.currentMultiplier = mult;
+
+        // Bill mileage + surge overage
+        const baseCost = distMm * BASE_RATE_PER_MM;
+        const surgeCost = baseCost * (mult - 1.0);
+        const totalMoveCost = baseCost + surgeCost;
+
+        state.totalDistanceMm += distMm;
+        state.balance += totalMoveCost;
+        state.baseMileageCost += baseCost;
+        state.surgeOverageCost += surgeCost;
+        state.burnSamples.push({ time: nowDate, cost: totalMoveCost });
+
+        // Accumulate for throttled ~800ms ledger rows
+        state.pendingMoveCost += totalMoveCost;
+        if (mult > state.pendingMoveMultiplier) {
+          state.pendingMoveMultiplier = mult;
+        }
+
+        if (nowDate - state.lastMoveLogAt >= 800 && state.pendingMoveCost > 0.01) {
+          const logMult = state.pendingMoveMultiplier;
+          const desc = logMult >= 5.0
+            ? pickRandom(MOVEMENT_DESCRIPTIONS.extreme)
+            : logMult >= 2.5
+              ? pickRandom(MOVEMENT_DESCRIPTIONS.high)
+              : pickRandom(MOVEMENT_DESCRIPTIONS.standard);
+          const cat = logMult >= 2.5 ? 'SURGE' : 'TRAVEL';
+          appendLedgerRow(desc, cat, state.pendingMoveCost);
+          state.pendingMoveCost = 0;
+          state.pendingMoveMultiplier = 1.0;
+          state.lastMoveLogAt = nowDate;
+        }
+
+        if (mult >= 2.5) {
+          playSurgeBlip(mult);
+        }
+
+        updateSurgeVisuals();
+
+        // Diagonal Paywall Detection (~12 consecutive diagonal steps)
+        if (!state.isEnterprise && nowDate >= state.paywallCooldownUntil) {
+          state.diagAccumX += dx;
+          state.diagAccumY += dy;
+
+          if (Math.hypot(state.diagAccumX, state.diagAccumY) >= 10) {
+            if (Math.abs(state.diagAccumX) > 4 && Math.abs(state.diagAccumY) > 4) {
+              state.diagonalStreak += 1;
+            } else {
+              state.diagonalStreak = 0;
+            }
+            state.diagAccumX = 0;
+            state.diagAccumY = 0;
+
+            if (state.diagonalStreak >= 12) {
+              triggerDiagonalPaywall();
+              return;
+            }
+          }
+        }
+
+        renderKPIs();
+      });
+
+      // Reset cursor anchor on re-entry so teleporting across edges isn't billed
+      document.addEventListener('mouseenter', (e) => {
+        state.lastX = e.clientX;
+        state.lastY = e.clientY;
+        state.lastMoveTime = performance.now();
+      });
+
+      // Left Click Micro-Fee
+      document.addEventListener('click', (e) => {
+        unlockAudioOnce();
+        if (state.isPaused) return;
+        // Ignore clicks on cancel button (handled separately) or header toggles
+        if (e.target.closest('#export-invoice-btn')) return;
+
+        state.clicksCount += 1;
+        addCharge(FEES.leftClick, 'microFeesCost', 'Action Execution Fee (Left Click)', 'CLICK', true);
+        playChaChing(false);
+        renderKPIs();
+      });
+
+      // Right Click Luxury Tax
+      document.addEventListener('contextmenu', (e) => {
+        unlockAudioOnce();
+        e.preventDefault();
+        if (state.isPaused) return;
+
+        state.clicksCount += 1;
+        addCharge(FEES.rightClick, 'microFeesCost', 'Context Menu Luxury Tax (Right Click)', 'CLICK', true);
+        playChaChing(false);
+        renderKPIs();
+      });
+
+      // Scroll Wheel Bandwidth Overage
+      document.addEventListener('wheel', () => {
+        unlockAudioOnce();
+        if (state.isPaused) return;
+
+        state.scrollsCount += 1;
+        state.balance += FEES.scroll;
+        state.microFeesCost += FEES.scroll;
+        state.burnSamples.push({ time: Date.now(), cost: FEES.scroll });
+        state.scrollLedgerAccum += FEES.scroll;
+
+        const now = Date.now();
+        if (now - state.lastScrollLogAt >= 320) {
+          appendLedgerRow('Vertical Bandwidth Overage (Scroll)', 'SCROLL', state.scrollLedgerAccum);
+          state.scrollLedgerAccum = 0;
+          state.lastScrollLogAt = now;
+        }
+        if (now - state.lastScrollSoundAt > 140) {
+          playTone(880, 0.04, 'sine', 0.03);
+          state.lastScrollSoundAt = now;
+        }
+        renderKPIs();
+      }, { passive: true });
+
+      // Leaving the Window -> Off-Network Roaming Penalty
+      document.addEventListener('mouseleave', () => {
+        el.tooltip.classList.add('hidden');
+        if (state.isPaused) return;
+
+        state.penaltiesCount += 1;
+        addCharge(FEES.roaming, 'penaltiesCost', 'Off-Network Roaming Penalty', 'PENALTY', true);
+        playErrorBuzz();
+        showToast('Off-Network Roaming Penalty: +$15.00 billed for leaving the viewport.', 'danger');
+        renderKPIs();
+      });
+
+      // ==========================================
+      // Dark-Pattern "Cancel Subscription" Dodge
+      // ==========================================
+      function dodgeCancelButton() {
+        const now = Date.now();
+        if (now - state.lastDodgeAt < 180) return; // debounce rapid re-triggers mid-flight
+        state.lastDodgeAt = now;
+
+        state.dodgeCount += 1;
+        state.penaltiesCount += 1;
+        addCharge(FEES.dodgeRetention, 'penaltiesCost', `Retention Friction Fee (Attempt #${state.dodgeCount})`, 'RETENTION', true);
+        playTone(440 + state.dodgeCount * 90, 0.08, 'triangle', 0.05);
+
+        const arenaRect = el.cancelArena.getBoundingClientRect();
+        const btnRect = el.cancelBtn.getBoundingClientRect();
+        const pad = 8;
+        const maxX = Math.max(arenaRect.width - btnRect.width - pad * 2, 10);
+        const maxY = Math.max(arenaRect.height - btnRect.height - pad * 2, 6);
+
+        const nextLeft = pad + Math.random() * maxX;
+        const nextTop = pad + Math.random() * maxY;
+
+        el.cancelBtn.style.transform = 'none';
+        el.cancelBtn.style.left = `${nextLeft}px`;
+        el.cancelBtn.style.top = `${nextTop}px`;
+
+        if (state.dodgeCount >= 3) {
+          el.cancelBtn.textContent = 'Fine, Click to Cancel';
+        }
+        renderKPIs();
+      }
+
+      el.cancelBtn.addEventListener('mouseenter', () => {
+        if (state.isPaused) return;
+        if (state.dodgeCount < 3) {
+          dodgeCancelButton();
+        }
+      });
+
+      el.cancelBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        unlockAudioOnce();
+        if (state.isPaused) return;
+
+        if (state.dodgeCount < 3) {
+          dodgeCancelButton();
+          return;
+        }
+
+        state.penaltiesCount += 1;
+        addCharge(FEES.cancelInquiry, 'penaltiesCost', 'Early Termination Inquiry Fee', 'RETENTION', true);
+        playErrorBuzz();
+        showToast('Cancellation request denied. You have been billed $49.00 for an Early Termination Inquiry.', 'danger');
+        renderKPIs();
+      });
+
+      // ==========================================
+      // Header Toggles (Sound & Price Tag Tooltip)
+      // ==========================================
+      el.toggleSoundBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        state.soundEnabled = !state.soundEnabled;
+        el.soundStateLabel.textContent = state.soundEnabled ? 'ON' : 'OFF';
+        el.soundIconOn.classList.toggle('hidden', !state.soundEnabled);
+        el.soundIconOff.classList.toggle('hidden', state.soundEnabled);
+        if (state.soundEnabled) {
+          unlockAudioOnce();
+          playChaChing(false);
+        }
+      });
+
+      el.toggleTooltipBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        state.tooltipEnabled = !state.tooltipEnabled;
+        el.tooltipStateLabel.textContent = state.tooltipEnabled ? 'ON' : 'OFF';
+        if (!state.tooltipEnabled) {
+          el.tooltip.classList.add('hidden');
+        }
+      });
+
+      // ==========================================
+      // Export Invoice Modal (Stripe PDF Style)
+      // ==========================================
+      function refreshInvoiceTotals() {
+        const subtotal =
+          state.baseMileageCost +
+          state.surgeOverageCost +
+          state.microFeesCost +
+          state.penaltiesCost +
+          state.enterpriseFeesCost;
+
+        const synergyFee = subtotal * FEES.synergyRate;
+        const grandTotal = subtotal + synergyFee;
+
+        el.invDate.textContent = new Date().toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+        });
+        el.invDistanceMm.textContent = `${Math.round(state.totalDistanceMm).toLocaleString()} mm`;
+        el.invPeakVel.textContent = `${Math.round(state.peakVelocity)} mm/s`;
+
+        el.invBaseMileage.textContent = formatMoney(state.baseMileageCost);
+        el.invSurgeOverage.textContent = formatMoney(state.surgeOverageCost);
+        el.invMicroFees.textContent = formatMoney(state.microFeesCost);
+        el.invPenalties.textContent = formatMoney(state.penaltiesCost);
+
+        if (state.enterpriseFeesCost > 0) {
+          el.invEnterpriseRow.classList.remove('hidden');
+          el.invEnterpriseFees.textContent = formatMoney(state.enterpriseFeesCost);
+        } else {
+          el.invEnterpriseRow.classList.add('hidden');
+        }
+
+        el.invSubtotal.textContent = formatMoney(subtotal);
+        el.invSynergyFee.textContent = formatMoney(synergyFee);
+        el.invGrandTotal.textContent = formatMoney(grandTotal);
+      }
+
+      el.exportInvoiceBtn.addEventListener('click', () => {
+        unlockAudioOnce();
+        setPausedState(true);
+        el.invPaymentNotice.classList.add('hidden');
+        refreshInvoiceTotals();
+        el.invoiceModal.classList.remove('hidden');
+        el.invoiceModal.classList.add('flex');
+        playChaChing(false);
+      });
+
+      el.closeInvoiceBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        el.invoiceModal.classList.add('hidden');
+        el.invoiceModal.classList.remove('flex');
+        setPausedState(false);
+      });
+
+      el.printInvoiceBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        window.print();
+      });
+
+      el.payNowBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        addCharge(FEES.paymentConvenience, 'enterpriseFeesCost', 'Payment Processing Convenience Fee', 'PENALTY', true);
+        state.penaltiesCount += 1;
+        el.invPaymentNotice.classList.remove('hidden');
+        refreshInvoiceTotals();
+        renderKPIs();
+        playChaChing(false);
+      });
+
+      // ==========================================
+      // 250ms Real-Time Telemetry & Idle Loop
+      // ==========================================
+      setInterval(() => {
+        const now = Date.now();
+
+        if (!state.isPaused) {
+          // Decay velocity smoothly when cursor stops moving
+          if (now - state.lastRealMoveTimestamp > 140) {
+            state.currentVelocity *= 0.52;
+            if (state.currentVelocity < 2) state.currentVelocity = 0;
+
+            if (state.currentVelocity > SURGE_EXTREME_THRESHOLD) {
+              state.currentMultiplier = 5.0;
+            } else if (state.currentVelocity >= SURGE_HIGH_THRESHOLD) {
+              state.currentMultiplier = 2.5;
+            } else {
+              state.currentMultiplier = 1.0;
+            }
+          }
+
+          // Idle Loitering check (>= 3 seconds motionless)
+          if (now - state.lastRealMoveTimestamp >= 3000) {
+            if (!state.isIdleLoitering) {
+              state.isIdleLoitering = true;
+              state.lastIdleChargeAt = now;
+              el.idleBadge.classList.remove('hidden');
+              el.idleBadge.classList.add('inline-flex');
+            }
+
+            const elapsedSec = (now - state.lastIdleChargeAt) / 1000;
+            if (elapsedSec >= 0.25) {
+              const idleCharge = elapsedSec * FEES.idlePerSec;
+              state.lastIdleChargeAt = now;
+              state.balance += idleCharge;
+              state.penaltiesCost += idleCharge;
+              state.idleLedgerAccum += idleCharge;
+              state.burnSamples.push({ time: now, cost: idleCharge });
+
+              if (now - state.lastIdleLogAt >= 2000 && state.idleLedgerAccum > 0) {
+                state.penaltiesCount += 1;
+                appendLedgerRow('Unauthorized Cursor Parking Fee', 'PENALTY', state.idleLedgerAccum);
+                state.idleLedgerAccum = 0;
+                state.lastIdleLogAt = now;
+              }
+            }
+          }
+
+          // Flush leftover scroll or movement cost if cursor paused mid-window
+          if (state.scrollLedgerAccum > 0 && now - state.lastScrollLogAt >= 320) {
+            appendLedgerRow('Vertical Bandwidth Overage (Scroll)', 'SCROLL', state.scrollLedgerAccum);
+            state.scrollLedgerAccum = 0;
+            state.lastScrollLogAt = now;
+          }
+          if (state.pendingMoveCost > 0.01 && now - state.lastMoveLogAt >= 800) {
+            const logMult = state.pendingMoveMultiplier;
+            const desc = logMult >= 5.0
+              ? pickRandom(MOVEMENT_DESCRIPTIONS.extreme)
+              : logMult >= 2.5
+                ? pickRandom(MOVEMENT_DESCRIPTIONS.high)
+                : pickRandom(MOVEMENT_DESCRIPTIONS.standard);
+            appendLedgerRow(desc, logMult >= 2.5 ? 'SURGE' : 'TRAVEL', state.pendingMoveCost);
+            state.pendingMoveCost = 0;
+            state.pendingMoveMultiplier = 1.0;
+            state.lastMoveLogAt = now;
+          }
+
+          updateSurgeVisuals();
+        }
+
+        // Compute 1-second rolling burn rate
+        const cutoff = now - 1000;
+        while (state.burnSamples.length && state.burnSamples[0].time < cutoff) {
+          state.burnSamples.shift();
+        }
+        state.currentBurnRatePerSec = state.burnSamples.reduce((sum, s) => sum + s.cost, 0);
+
+        // Push to rolling 25s chart
+        burnSeries.shift();
+        burnSeries.push(Number(state.currentBurnRatePerSec.toFixed(2)));
+        velocitySeries.shift();
+        velocitySeries.push(Math.round(state.currentVelocity));
+        telemetryChart.update('none');
+
+        renderKPIs();
+      }, 250);
+
+      // ==========================================
+      // Startup Motion Warning Modal Logic
+      // ==========================================
+      function closeStartupModal(reckless) {
+        unlockAudioOnce();
+        el.startupModal.classList.add('hidden');
+        el.startupModal.classList.remove('flex');
+        setPausedState(false);
+
+        if (reckless) {
+          addCharge(5.00, 'enterpriseFeesCost', 'Pre-Authorized Hubris Deposit', 'PENALTY', true);
+          state.penaltiesCount += 1;
+          playChaChing(true);
+          showToast('Respect. $5.00 Hubris Deposit collected. Scroll as fast as your wallet allows.', 'gold');
+        } else {
+          playChaChing(false);
+          showToast('Metering active. Keep those fingers slow and cheap.', 'info');
+        }
+        renderKPIs();
+      }
+
+      el.startCarefulBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeStartupModal(false);
+      });
+
+      el.startRecklessBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeStartupModal(true);
+      });
+
+      // Initial paint
+      setPausedState(true);
+      renderKPIs();
+      updateSurgeVisuals();
+    })();
+  </script>
+</body>
+
+</html>
