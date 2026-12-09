@@ -19,7 +19,7 @@
 
 </div>
 
-> 🏆 **GDGoC NUST Most Useless & Most Inconvenient Buildathon:** submitting your project? Start at [modules/buildathon](modules/buildathon/#how-to-submit-your-project).
+> 🏆 **GDGoC NUST Most Useless & Most Inconvenient Buildathon:** submitting your project? Pick your track: [Most Useless](modules/buildathon-most-useless-feature/#how-to-submit) or [Most Inconvenient](modules/buildathon-most-inconvenient-feature/#how-to-submit).
 
 > 🚀 **Hunting for a hackathon to join?** A curated, open-to-join list, refreshed every Monday — see [opportunities/hackathons.md](opportunities/hackathons.md).
 

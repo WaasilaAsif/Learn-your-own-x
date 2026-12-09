@@ -51,10 +51,11 @@ A worked, runnable example lives in [`example/`](example/) — **The Useless Mac
 
 1. Build your pointless feature. A single self-contained `index.html` is perfect, but any runnable project is fine.
 2. Put it somewhere with a link — a GitHub repo, a Gist, a GitHub Pages URL, a CodePen, or a short screen-recording.
-3. **Add one row to the [submissions table](#submissions) below** via a pull request. One-line description, and one line defending its uselessness.
-4. Open the PR to the `buildathon` branch. Title it `Submit: <your useless thing>`.
+3. Put your code in its own folder: `modules/buildathon-most-useless-feature/submissions/your-project-name/` (lowercase, dashes), with a `README.md` that lists your track, team names and CMS IDs. If your code already lives in its own repo, the folder can hold just that `README.md` with the link. **Don't add it as a submodule** (it shows up as an empty, unclickable folder).
+4. **Add one row to the [submissions table](#submissions) below** in the same pull request, linking to your folder. Keep the description to one line.
+5. Open the PR to `main`. Title it `Submit: <your useless thing>`.
 
-That PR *is* your entry. (For many of you it's also real practice of the module 00 fork → branch → PR workflow.)
+That PR *is* your entry, and nothing goes outside your own folder and your one table row. (For many of you it's also real practice of the module 00 fork → branch → PR workflow.)
 
 ## Submissions
 
@@ -63,7 +64,7 @@ Add your entry as a new row. Newest at the bottom. Keep the example row at the t
 | Feature name | What it does | Why it's useless | Team | Link |
 |--------------|--------------|------------------|------|------|
 | The Useless Machine (example) | A switch that flips itself back off every time you turn it on | You can never leave it on, so it achieves nothing | Maintainers | [example/](example/) |
-| _Your feature_ | _one line_ | _one line_ | _you_ | _repo / demo / video_ |
+| SockMatch | Tinder for single socks, with a real weighted compatibility engine | It matches socks nobody can wear | Maryam Amit, Romaisa Kashif | [submissions/sockmatch](submissions/sockmatch/) |
 
 ---
 

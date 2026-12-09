@@ -41,10 +41,11 @@ A worked, runnable example lives in [`example/`](example/) — **The Inconvenien
 
 1. Build your feature. A single self-contained `index.html` is perfect (no build step, opens anywhere), but any runnable project is fine.
 2. Put it somewhere with a link — a GitHub repo, a Gist, a GitHub Pages URL, a CodePen, or a short screen-recording.
-3. **Add one row to the [submissions table](#submissions) below** via a pull request. Keep the description to one line. Fill every column.
-4. Open the PR to the `buildathon` branch. Title it `Submit: <your feature name>`.
+3. Put your code in its own folder: `modules/buildathon-most-inconvenient-feature/submissions/your-project-name/` (lowercase, dashes), with a `README.md` that lists your track, team names and CMS IDs. If your code already lives in its own repo, the folder can hold just that `README.md` with the link. **Don't add it as a submodule** (it shows up as an empty, unclickable folder).
+4. **Add one row to the [submissions table](#submissions) below** in the same pull request, linking to your folder. Keep the description to one line.
+5. Open the PR to `main`. Title it `Submit: <your feature name>`.
 
-That PR *is* your entry. (Bonus: for many of you this is also real practice of the module 00 fork → branch → PR workflow.)
+That PR *is* your entry, and nothing goes outside your own folder and your one table row. (Bonus: for many of you this is also real practice of the module 00 fork → branch → PR workflow.)
 
 ## Submissions
 
@@ -53,7 +54,9 @@ Add your entry as a new row. Newest at the bottom. Keep the example row at the t
 | Feature name | What it does (and why it's torture) | Team | Link |
 |--------------|-------------------------------------|------|------|
 | The Inconvenient Timer (example) | A working countdown timer you can only set by clicking "+1 second" — and the button runs away | Maintainers | [example/](example/) |
-| _Your feature_ | _one line_ | _you_ | _repo / demo / video_ |
+| Brainrot Bouncer | Chrome extension that makes you solve a puzzle or rant for 5 minutes before every Instagram reel | Alishba Atif, Alishba Noor | [submissions/brainrot-bouncer](submissions/brainrot-bouncer/) |
+| Sarkari Light Switch | A light switch behind government forms, approvals and office hours | Huzaifa Sohail, Alfa Gohar | [submissions/sarkari-light-switch](submissions/sarkari-light-switch/) |
+| Skill Issue 95 | A Windows 98 desktop whose files run from your cursor and want a real smile before they open | Eiman Fatima, Ibrahim Asad | [submissions/skill-issue-95](submissions/skill-issue-95/) |
 
 ---
 

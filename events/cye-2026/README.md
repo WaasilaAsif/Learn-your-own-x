@@ -17,7 +17,7 @@ Submissions for the NUST round of the Capital Youth Expo AI Challenge and Innova
 
 ## Hackathon (by Nov 28, 11:59 PM)
 1. Open `events/cye-2026/hackathon/` → **Add file → Create new file**.
-2. Name it `your-team-name.md` and paste `hackathon/TEMPLATE.md`, filled in.
+2. Name it `your-team-name.md` and paste `hackathon/Template.md`, filled in.
 3. **Propose changes → Create pull request.**
 
 Your PR's timestamp is your submission time. PR not working? Use the backup form: [add link].
