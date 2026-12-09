@@ -1,0 +1,111 @@
+{
+  "app": {
+    "name": "SockMatch",
+    "tagline": "Because no sock should be alone. (Results may vary. They will vary.)"
+  },
+  "loading": [
+    "Searching for a sock in your area...",
+    "Found one 0.3 miles away. It's in a dryer.",
+    "Calibrating lint sensors...",
+    "Checking behind the washing machine...",
+    "Interviewing the lint trap. It's not talking.",
+    "Sorting socks by emotional availability...",
+    "Lowering expectations to industry standard..."
+  ],
+  "nopeToasts": [
+    "Too much pilling.",
+    "Wrong ankle height.",
+    "Swiped left on a sock who really just wanted to be worn.",
+    "Rejected. The sock has been notified. By the dryer.",
+    "Not your type. Your type is also a sock.",
+    "Nope. The elastic was giving mixed signals.",
+    "Left swipe. Fitting, for a left sock.",
+    "Too stretched out. Emotionally and physically.",
+    "Declined. They'll be fine. They're used to being alone.",
+    "Swiped left. Somewhere, a drawer feels a little colder.",
+    "That one had a hole. You noticed. We noticed.",
+    "No. Life is too short for synthetic blends.",
+    "Passed. This sock has been passed on 4,000 times. You're in good company."
+  ],
+  "likeToasts": [
+    "Sent a like. It may take 3 to 5 laundry cycles to arrive.",
+    "Liked. Fingers crossed. Toes too.",
+    "Like delivered. The sock is currently in the wash and cannot respond.",
+    "Liked. We've informed them. They're thinking about it. They're a sock.",
+    "Your interest has been noted and placed in a drawer.",
+    "Liked. This is how it starts. Statistically, also how it ends.",
+    "Heart sent. Heart lost in the dryer.",
+    "Liked. The sock blushed. That's just dye bleeding.",
+    "Bold move. The sock remains unmoved, being fabric."
+  ],
+  "matchFailures": [
+    {
+      "emoji": "🧤",
+      "title": "It's a Match!",
+      "body": "Just kidding. Your match was a glove."
+    },
+    {
+      "emoji": "🧦",
+      "title": "It's a Match!",
+      "body": "Sorry, wrong sock. This one is from a different pair, and a different decade."
+    },
+    {
+      "emoji": "🕳️",
+      "title": "It's a Match!",
+      "body": "The sock has a hole in it and has decided to see other people."
+    },
+    {
+      "emoji": "🧤",
+      "title": "It's a Match!",
+      "body": "Correction: it's a mitten. Similar energy. No toes. Wouldn't work."
+    },
+    {
+      "emoji": "🩴",
+      "title": "It's a Match!",
+      "body": "Your match is a sandal. Your match has said it does not need you. Your match is right."
+    },
+    {
+      "emoji": "💍",
+      "title": "It's a Match!",
+      "body": "Update: that was a single earring. It is also looking for its pair. You two should talk."
+    },
+    {
+      "emoji": "🌀",
+      "title": "It's a Match!",
+      "body": "Your match was lost in the dryer during the 1.5 seconds it took to read this."
+    },
+    {
+      "emoji": "🐕",
+      "title": "It's a Match!",
+      "body": "The dog ate your match. The dog seems happy. That's something."
+    }
+  ],
+  "stats": {
+    "matches": "Matches",
+    "swipes": "Swipes",
+    "likes": "Likes",
+    "matchRate": "Match rate",
+    "matchRateSuffix": "(industry-leading)",
+    "taunts": [
+      "Your match rate: 0%. Average sock: 0%. You're doing great.",
+      "Statistically, this is as good as it gets.",
+      "Zero matches. A record we're proud of.",
+      "Our algorithm is working exactly as intended.",
+      "0 matches and counting. Well, not counting. It's zero.",
+      "You're in the top 100% of users.",
+      "Every swipe brings you no closer. That's our promise.",
+      "Match rate unchanged since launch. Consistency matters."
+    ]
+  },
+  "paywall": {
+    "title": "Upgrade to Sock Gold",
+    "body": "Get unlimited swipes, priority lint-free matching, and a guaranteed 0% match rate.",
+    "button": "Upgrade ($0.00)",
+    "dismiss": "No thanks, I'll stay single"
+  },
+  "emptyDeck": {
+    "title": "You've seen every sock.",
+    "body": "All socks in your area have been judged. Check back after the next laundry day.",
+    "button": "Restart (they'll still be single)"
+  }
+}
