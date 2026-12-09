@@ -1,0 +1,33 @@
+# Brainrot Bouncer 🚪🧠
+
+**Track:** Most Inconvenient
+
+## Team Members
+
+| Name | Email | CMS ID |
+|------|-------|--------|
+| Alishba Atif | aatif.msbi26sines@student.nust.edu.pk | 583317 |
+| Alishba Noor | anoor.msbi26sines@student.nust.edu.pk | 582985 |
+
+## Short Description
+
+Brainrot Bouncer is a Chrome extension that is an ultimate ragebaiter for Instagram Reels. To watch one reel, you must first have to rant loudly for 5 minutes or solve puzzles. When you scroll to the next reel, the bouncer comes back. It cycles through 5 tasks, all generated randomly by the program: math, voice rant (talk for 5 minutes), 4x4 Sudoku, Crack the Code (a Mastermind-style number puzzle), and riddles.
+
+Built with plain JavaScript, HTML/CSS and a JSON manifest. No frameworks and no external services.
+
+## How to Run
+
+1. Download or clone this folder (it contains manifest.json, content.js and style.css).
+2. Open Google Chrome (or Edge) and go to `chrome://extensions`.
+3. Turn on **Developer mode** (top right).
+4. Click **Load unpacked** and select this folder.
+5. Open https://www.instagram.com/reels/ and the bouncer will appear.
+6. For the voice puzzle, click Allow when Chrome asks for the microphone. It only measures loudness and records nothing.
+
+**Testing tip:** in `content.js`, set `RANT_SECONDS = 10` for a quick 10-second voice puzzle (default is 300 seconds = 5 minutes).
+
+## Files
+
+- `manifest.json`: extension settings
+- `content.js`: all the logic (puzzles, scroll lock, counters)
+- `style.css`: the look of the bouncer overlay
