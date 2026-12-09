@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="logo">🎉</div>
+    <div>
+      <h1>Ad Welcomer</h1>
+      <p>The world's first ad <b>un</b>-blocker.<br>Every ad deserves to be seen.</p>
+    </div>
+  </header>
+
+  <div class="stat">Ads welcomed (all time): <b id="total">0</b></div>
+
+  <label class="row"><span>Welcoming ads</span><input type="checkbox" id="enabled"></label>
+
+  <div class="row col">
+    <span>Ad intensity: <b id="lvlName"></b></span>
+    <input type="range" id="intensity" min="1" max="4" step="1">
+    <div class="ticks"><span>Mild</span><span>Times<br>Square</span><span>Mobile<br>Game</span><span>Drama<br>Break 📺</span></div>
+  </div>
+
+  <label class="row"><span>🇵🇰 Desi ad pack</span><input type="checkbox" id="desi"></label>
+  <label class="row"><span>🔊 Jingles</span><input type="checkbox" id="jingles"></label>
+
+  <details>
+    <summary>🎯 AI targeting (Gemini)</summary>
+    <input id="aiKey" type="password" placeholder="Gemini API key (optional)" autocomplete="off">
+    <input id="aiModel" placeholder="gemini-2.5-flash">
+    <button id="test">Test AI ad</button>
+    <div id="testOut"></div>
+    <p class="fine">No key? Ads are still "AI-targeted" by our advanced offline AI (if-statements).</p>
+  </details>
+
+  <div id="farewell" class="farewell" hidden></div>
+
+  <footer>Made with ❤️ and pop-ups · Buildathon 2026</footer>
+  <script src="popup.js"></script>
+</body>
+</html>
