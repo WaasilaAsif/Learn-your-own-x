@@ -1,0 +1,22 @@
+body{width:300px;margin:0;padding:14px;font:13px/1.4 system-ui,sans-serif;background:#111;color:#fff}
+header{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.logo{font-size:38px;animation:bob 1s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px) rotate(-10deg)}}
+h1{margin:0;font:900 20px "Comic Sans MS","Chalkboard SE",system-ui;background:linear-gradient(90deg,#ff0080,#ffcc00);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:2px 0 0;font-size:12px;opacity:.75}
+.stat{background:#222;border:2px solid #ffcc00;border-radius:10px;padding:8px 10px;margin-bottom:10px}
+.stat b{color:#ffcc00;font-size:16px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #2a2a2a;cursor:pointer}
+.row.col{flex-direction:column;align-items:stretch;gap:6px;cursor:default}
+.row b{color:#ff4d94}
+input[type=checkbox]{width:18px;height:18px;accent-color:#ff0080}
+input[type=range]{width:100%;accent-color:#ff0080}
+.ticks{display:flex;justify-content:space-between;font-size:10px;opacity:.7;text-align:center}
+details{margin-top:10px;background:#1b1b1b;border-radius:10px;padding:8px 10px}
+summary{cursor:pointer;font-weight:700}
+details input{width:100%;box-sizing:border-box;margin-top:6px;padding:7px;border-radius:6px;border:1px solid #333;background:#000;color:#fff}
+details button{margin-top:6px;width:100%;padding:7px;border:0;border-radius:6px;background:#ffcc00;font-weight:800;cursor:pointer}
+#testOut{margin-top:6px;font-size:12px}
+.fine{font-size:12px;opacity:.6;margin:6px 0 0}
+.farewell{margin-top:10px;background:linear-gradient(135deg,#ff0080,#ff8c00);border-radius:10px;padding:10px;text-align:center;font-weight:600}
+footer{margin-top:12px;text-align:center;font-size:10px;opacity:.5}

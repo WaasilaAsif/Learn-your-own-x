@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>How to pass exams without studying - Test Page</title>
+  <style>body{font:17px/1.6 Georgia,serif;max-width:720px;margin:60px auto;padding:0 20px;color:#222}</style>
+  <script>
+    // Local test only: lets the content script run outside Chrome's extension system.
+    const p = new URLSearchParams(location.search);
+    window.__AW_TEST = { intensity: +(p.get('level') || 2), jingles: p.get('sound') === '1' };
+  </script>
+</head>
+<body>
+  <h1>How to pass exams without studying</h1>
+  <p>Every semester, millions of students ask the same question at 3 AM the night before a final exam. The answer has eluded philosophers, scientists and that one senior who claims he never opened a book.</p>
+  <p>First, accept that the syllabus is longer than the time you have. This is not a problem; it is a feature. Professors design syllabi the way airlines design legroom: optimistically, and for someone else.</p>
+  <p>Second, find the topper's notes. Every class has one person whose handwriting is so neat it looks printed. Their notes will travel through forty phones before sunrise.</p>
+  <p>Third, learn the art of the confident answer. If you do not know the answer, write the question again in different words, draw a diagram, and underline something important-looking.</p>
+  <p>Fourth, sleep. Research shows that sleep improves memory. Research does not show what happens when there is nothing in memory to improve.</p>
+  <p>Fifth, pray for relative grading. If everyone else also did not study, you are, statistically speaking, a genius.</p>
+  <p>Finally, remember that grades are temporary but the screenshots of your group chat panicking at 4 AM are forever. Good luck, and may the curve be with you.</p>
+  <p>This paragraph exists purely so there is more page to scroll through and more places for advertisements to be warmly welcomed into your reading experience.</p>
+  <p><a id="testlink" href="https://example.com/">A link to somewhere else</a></p>
+  <p>And one more paragraph, because a good article, like a good ad break, should never really end when you want it to end.</p>
+  <script src="../content.js"></script>
+</body>
+</html>
