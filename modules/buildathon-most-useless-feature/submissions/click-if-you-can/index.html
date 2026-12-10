@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Click Me If You Can</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="tier-1 state-start">
+  <!-- arena background: one layer per tier, cross-faded with opacity -->
+  <div id="bg" aria-hidden="true">
+    <div class="bg-layer bg-t1"></div>
+    <div class="bg-layer bg-t2"></div>
+    <div class="bg-layer bg-t3"></div>
+    <div class="bg-layer bg-t4"></div>
+    <div class="bg-rays"></div>
+    <div class="bg-pattern"></div>
+    <div class="bg-stripes"></div>
+    <div class="bg-layer bg-quiet"></div>
+  </div>
+
+  <!-- everything that shakes -->
+  <div id="stage">
+    <div id="fx-back"></div>
+    <div id="actors"></div>
+    <div id="fx-front"></div>
+  </div>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <header id="hud" aria-live="polite">
+    <div class="hud-card hud-dignity" id="hud-dignity" data-level="ok">
+      <div class="hud-row"><span class="hud-label" id="dignity-label">Dignity</span><span class="hud-pct" id="dignity-pct">100%</span></div>
+      <div class="meter"><div class="meter-fill" id="dignity-fill"></div></div>
+    </div>
+    <div class="hud-card" id="hud-attempts">
+      <span class="hud-label">Attempts</span>
+      <span class="hud-value" id="attempts">0</span>
+    </div>
+    <div class="hud-card" id="hud-time">
+      <span class="hud-label">Time wasted</span>
+      <span class="hud-value" id="time">00:00</span>
+    </div>
+  </header>
+
+  <div id="bubble"><div class="bubble-inner"><span id="bubble-text"></span></div></div>
+
+  <div id="start-screen">
+    <div class="title">Click Me<br>If You Can</div>
+    <div class="prompt">Press any key or tap to wake it up</div>
+  </div>
+
+  <div id="verdict" aria-live="assertive">
+    <div class="verdict-title" id="verdict-title">YOU LOST!</div>
+    <div class="verdict-dignity" id="verdict-pill">You lost <b>ALL</b> your dignity: <b>0%</b></div>
+    <div class="verdict-roast" id="verdict-roast"></div>
+    <div class="verdict-stats" id="verdict-stats"></div>
+  </div>
+
+  <div id="nothing">
+    <div id="nothing-main">Kuch nahi hua. Bas itna hi tha.</div>
+    <div class="sub" id="nothing-sub">(Nothing happened. That was all.)</div>
+  </div>
+
+  <div id="comic" aria-hidden="true"></div>
+  <div id="flash" aria-hidden="true"></div>
+
+  <div id="fake-cursor" aria-hidden="true">
+    <svg viewBox="0 0 20 28" width="20" height="28"><path d="M1 1 L1 22 L6.5 16.5 L10.5 26 L14 24.5 L10 15.5 L17.5 15.5 Z" fill="#fff" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/></svg>
+  </div>
+
+  <button id="mute" type="button" aria-label="Mute" title="Mute (M)">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 9h4l5-4v14l-5-4H3z" fill="#1d1d1f" stroke="#1d1d1f" stroke-width="1.5" stroke-linejoin="round"/>
+      <g class="waves" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></g>
+      <g class="x" stroke="#ff3b30" stroke-width="2.4" stroke-linecap="round"><path d="M16 9l5 6"/><path d="M21 9l-5 6"/></g>
+    </svg>
+  </button>
+
+  <script src="js/config.js"></script>
+  <script src="js/lines.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/button.js"></script>
+  <script src="js/escapes.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Click Me If You Can
 
-**Category:** Most Inconvenient
+**Category:** Most Useless
 
 ## Team Members
 
