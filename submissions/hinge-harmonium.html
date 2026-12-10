@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hinge Harmonium</title>
+
+<style>
+  /* ---------- LOOK OF THE PAGE ---------- */
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #22130d;
+    color: #f0e4cc;
+    font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    line-height: 1.5;
+  }
+  main {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 32px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 40px;
+    align-items: center;
+  }
+  @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+
+  #bellows { width: 100%; max-width: 320px; margin: 0 auto; display: block; }
+
+  h1 { margin: 0 0 4px; font-size: 36px; font-weight: normal; font-style: italic; color: #e3c27a; }
+  .sub { margin: 0 0 20px; color: #c9b693; }
+
+  button {
+    font: inherit;
+    color: #22130d;
+    background: #c9a24d;
+    border: 0;
+    border-radius: 4px;
+    padding: 9px 16px;
+    cursor: pointer;
+  }
+  button:hover:not(:disabled) { background: #dcb862; }
+  button:disabled { background: #5a4630; color: #9a8466; cursor: not-allowed; }
+  button:focus-visible, input:focus-visible { outline: 2px solid #f0e4cc; outline-offset: 2px; }
+
+  .note { display: flex; align-items: baseline; gap: 14px; margin: 22px 0 6px; }
+  #noteName { font-size: 64px; line-height: 1; color: #e3c27a; min-width: 2.2em; }
+  #noteHz { color: #c9b693; }
+
+  #state { margin: 0; font-size: 18px; }
+  #joke  { margin: 2px 0 18px; font-style: italic; color: #c9b693; min-height: 1.5em; }
+
+  .readouts { display: grid; gap: 2px; margin-bottom: 18px; color: #c9b693; }
+  .readouts small { color: #8f7d5f; }
+
+  .calib { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+
+  .slider-row, .options { display: grid; gap: 8px; margin-bottom: 18px; color: #c9b693; }
+  .options label { display: flex; gap: 8px; align-items: center; }
+  input[type="range"] { width: 100%; accent-color: #c9a24d; }
+
+  #cam { width: 120px; height: 90px; object-fit: cover; transform: scaleX(-1); border-radius: 4px; background: #000; display: none; }
+  .warranty { margin: 18px 0 0; font-size: 13px; color: #8f7d5f; }
+</style>
+</head>
+
+<body>
+<main>
+
+  <!-- The bellows picture. It squeezes and stretches as the lid moves. -->
+  <svg id="bellows" viewBox="0 0 260 380" role="img" aria-label="Harmonium bellows"></svg>
+
+  <section>
+    <h1>Hinge Harmonium</h1>
+    <p class="sub">Fold your laptop lid slowly. The camera notices the light changing and turns it into a note.</p>
+
+    <button id="startBtn">Start</button>
+
+    <div class="note">
+      <span id="noteName">-</span>
+      <span id="noteHz"></span>
+    </div>
+    <p id="state">Press Start. Your laptop will be asked to become an instrument.</p>
+    <p id="joke"></p>
+
+    <div class="readouts">
+      <span>Hinge angle: <span id="angle">-</span> <small>(estimated, we have no idea)</small></span>
+      <span>Camera brightness: <span id="bright">-</span></span>
+    </div>
+
+    <div class="calib">
+      <button id="calOpen" disabled>1. Lid fully open: set</button>
+      <button id="calClosed" disabled>2. Lid folded low: set</button>
+    </div>
+
+    <div class="slider-row">
+      <label for="slider">Hinge (for when the camera refuses)</label>
+      <input id="slider" type="range" min="0" max="100" value="50">
+    </div>
+
+    <div class="options">
+      <label><input id="snap" type="checkbox" checked> Snap to a musical scale</label>
+      <label><input id="bellowsMode" type="checkbox"> Bellows mode: sound only while the lid is moving</label>
+      <label><input id="flip" type="checkbox"> Flip the pitch direction</label>
+    </div>
+
+    <video id="cam" muted playsinline></video>
+
+    <p class="warranty">The manufacturer is not responsible for musical hinges.</p>
+  </section>
+</main>
+
+<script>
+  /* =====================================================
+     SETTINGS: change these to change the instrument
+     ===================================================== */
+  const BASE_FREQ = 261.63;      // the lowest note (middle C). Try 220 for a lower start.
+  const VIBRATO_HZ = 5.5;        // how fast the reed wobbles
+  const VIBRATO_CENTS = 6;       // how much the reed wobbles
+  const MAX_VOLUME = 0.2;        // 0 to 1. Careful, this goes straight to your speakers.
+  const BRIGHTNESS_SMOOTHING = 0.15;   // smaller = smoother but slower to react
+
+  // The notes we snap to: 2 octaves of C major (C4 up to C6)
+  const NOTE_NAMES = ["C4","D4","E4","F4","G4","A4","B4","C5","D5","E5","F5","G5","A5","B5","C6"];
+  const NOTE_STEPS = [0,2,4,5,7,9,11,12,14,16,17,19,21,23,24];   // semitones above C4
+  const NOTES = NOTE_STEPS.map((s, i) => ({ name: NOTE_NAMES[i], freq: BASE_FREQ * Math.pow(2, s / 12) }));
+
+  // Dry little messages that rotate every few seconds
+  const JOKES = [
+    "Calibrating hinge...",
+    "Hinge detected. Probably.",
+    "Please stop bending your laptop.",
+    "Tuning the lid to concert pitch.",
+    "Bellows pressure: unknown.",
+    "The hinge has been informed.",
+    "No harmoniums were harmed. Several hinges were."
+  ];
+
+  /* =====================================================
+     THE INSTRUMENT (you can ignore everything below at first)
+     ===================================================== */
+  const $ = (id) => document.getElementById(id);
+  const startBtn = $("startBtn"), calOpenBtn = $("calOpen"), calClosedBtn = $("calClosed");
+  const noteNameEl = $("noteName"), noteHzEl = $("noteHz"), stateEl = $("state"), jokeEl = $("joke");
+  const angleEl = $("angle"), brightEl = $("bright");
+  const slider = $("slider"), snapBox = $("snap"), bellowsBox = $("bellowsMode"), flipBox = $("flip");
+  const cam = $("cam"), bellowsEl = $("bellows");
+
+  // A tiny hidden canvas used to measure the camera's brightness
+  const W = 32, H = 24;
+  const canvas = document.createElement("canvas");
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+
+  let cameraOn = false;
+  let smooth = null;                    // smoothed camera brightness (0 to 255)
+  const cal = { open: null, closed: null };    // saved brightness at the two ends of the lid
+  const auto = { min: 0, max: 0, ready: false }; // automatic range, used until you calibrate
+  let collecting = null;                // set while a calibration is being recorded
+  let prevOpen = 0.5;
+  let air = 0;                          // "air in the bellows", rises when the lid moves
+
+  function clamp(n, min, max) { return Math.max(min, Math.min(max, n)); }
+
+  /* ---------- SOUND ---------- */
+  let audio = null, osc1, osc2, sub, master;
+
+  function initAudio() {
+    audio = new (window.AudioContext || window.webkitAudioContext)();
+
+    // Reed sound: two slightly detuned sawtooth waves plus a soft low note
+    osc1 = audio.createOscillator(); osc1.type = "sawtooth";
+    osc2 = audio.createOscillator(); osc2.type = "sawtooth"; osc2.detune.value = 7;
+    sub  = audio.createOscillator(); sub.type = "sine";
+    const subGain = audio.createGain(); subGain.gain.value = 0.5;
+
+    const filter = audio.createBiquadFilter();   // softens the harsh buzz
+    filter.type = "lowpass"; filter.frequency.value = 1800; filter.Q.value = 0.7;
+
+    master = audio.createGain(); master.gain.value = 0;
+
+    // Vibrato: a slow wobble added to the pitch
+    const lfo = audio.createOscillator(); lfo.frequency.value = VIBRATO_HZ;
+    const lfoGain = audio.createGain(); lfoGain.gain.value = VIBRATO_CENTS;
+    lfo.connect(lfoGain); lfoGain.connect(osc1.detune); lfoGain.connect(osc2.detune);
+
+    osc1.connect(filter); osc2.connect(filter);
+    sub.connect(subGain); subGain.connect(filter);
+    filter.connect(master); master.connect(audio.destination);
+    osc1.start(); osc2.start(); sub.start(); lfo.start();
+  }
+
+  /* ---------- CAMERA ---------- */
+  startBtn.addEventListener("click", async () => {
+    startBtn.disabled = true;
+    if (!audio) initAudio();
+    await audio.resume();
+    stateText = "Asking the camera for permission...";
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+      cam.srcObject = stream;
+      await cam.play();
+      cam.style.display = "block";
+      cameraOn = true;
+      slider.disabled = true;
+      calOpenBtn.disabled = false;
+      calClosedBtn.disabled = false;
+      stateText = "Camera on. Fold the lid slowly, then calibrate for better results.";
+    } catch (err) {
+      stateText = "Camera unavailable. Allow it in the address bar, or use the slider, which is less fun.";
+    }
+  });
+
+  calOpenBtn.addEventListener("click", () => startCalibration("open"));
+  calClosedBtn.addEventListener("click", () => startCalibration("closed"));
+
+  function startCalibration(which) {
+    if (!cameraOn || smooth === null) return;
+    collecting = { which: which, sum: 0, n: 0, until: performance.now() + 1200 };
+    stateText = "Calibrating hinge... hold the lid still.";
+  }
+
+  function finishCalibration() {
+    cal[collecting.which] = collecting.sum / collecting.n;
+    collecting = null;
+    if (cal.open !== null && cal.closed !== null) {
+      if (Math.abs(cal.open - cal.closed) < 8) {
+        stateText = "Those two readings are almost the same. Fold the lid more, or turn on a light.";
+      } else {
+        stateText = "Hinge calibrated. Probably.";
+      }
+    } else {
+      stateText = "Saved. Now set the other end of the lid.";
+    }
+  }
+
+  // Turn a brightness number into "how open is the lid" from 0 (folded) to 1 (open)
+  function getOpenness(b) {
+    let lo, hi;
+    if (cal.open !== null && cal.closed !== null && Math.abs(cal.open - cal.closed) >= 8) {
+      lo = cal.closed; hi = cal.open;
+    } else {
+      lo = auto.min; hi = auto.max;
+      if (hi - lo < 12) return 0.5;     // not enough change seen yet
+    }
+    return clamp((b - lo) / (hi - lo), 0, 1);
+  }
+
+  /* ---------- THE BELLOWS PICTURE ---------- */
+  const PLEATS = 12;
+  function drawBellows(open) {
+    const gap = 4 + open * 22;           // each pleat gets taller as the lid opens
+    const top = 12;
+    let svg = '<rect x="20" y="0" width="220" height="12" rx="3" fill="#b78a4a" stroke="#1a0e09"/>';
+    for (let i = 0; i < PLEATS; i++) {
+      const inset = i % 2 ? 14 : 0;     // every other pleat is narrower, so the edges zigzag
+      svg += '<rect x="' + (30 + inset) + '" y="' + (top + i * gap) + '" width="' + (200 - inset * 2) +
+             '" height="' + Math.max(gap - 1, 2) + '" fill="' + (i % 2 ? "#5f241a" : "#7a2f23") + '"/>';
+    }
+    const bottom = top + PLEATS * gap;
+    svg += '<rect x="20" y="' + bottom + '" width="220" height="12" rx="3" fill="#b78a4a" stroke="#1a0e09"/>';
+    bellowsEl.innerHTML = svg;
+  }
+
+  /* ---------- THE LOOP: runs about 60 times per second ----------- */
+  let stateText = stateEl.textContent;
+  let last = performance.now();
+  let nextJoke = 0;
+  let jokeIndex = 0;
+
+  function frame(now) {
+    const dt = Math.min(now - last, 50);
+    last = now;
+
+    // 1) Where is the lid? Use the camera if it's on, otherwise the slider.
+    let openness = Number(slider.value) / 100;
+
+    if (cameraOn && cam.readyState >= 2) {
+      ctx.drawImage(cam, 0, 0, W, H);
+      const px = ctx.getImageData(0, 0, W, H).data;
+      let sum = 0;
+      for (let i = 0; i < px.length; i += 4) {
+        sum += 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2];   // red, green, blue to brightness
+      }
+      const raw = sum / (W * H);
+      smooth = smooth === null ? raw : smooth + (raw - smooth) * BRIGHTNESS_SMOOTHING;
+
+      // Automatic range (used until you calibrate)
+      if (!auto.ready) { auto.min = smooth; auto.max = smooth; auto.ready = true; }
+      auto.min = Math.min(auto.min, smooth);
+      auto.max = Math.max(auto.max, smooth);
+      auto.min += (smooth - auto.min) * 0.0008;    // the range slowly forgets old extremes
+      auto.max += (smooth - auto.max) * 0.0008;
+
+      if (collecting) {
+        collecting.sum += smooth; collecting.n++;
+        if (now >= collecting.until) finishCalibration();
+      }
+
+      openness = getOpenness(smooth);
+      slider.value = Math.round(openness * 100);
+      brightEl.textContent = Math.round(smooth);
+    } else {
+      brightEl.textContent = "-";
+    }
+
+    // 2) Pick the note
+    const fold = flipBox.checked ? openness : 1 - openness;    // more fold = higher note
+    let freq, label;
+    if (snapBox.checked) {
+      const note = NOTES[Math.round(fold * (NOTES.length - 1))];
+      freq = note.freq; label = note.name;
+    } else {
+      freq = BASE_FREQ * Math.pow(2, fold * 2);                // smooth siren-like slide over 2 octaves
+      label = "~";
+    }
+
+    // 3) Bellows: air builds up when the lid moves and fades when it stops
+    const speed = Math.abs(openness - prevOpen) / (dt / 1000);  // how fast the lid moves
+    prevOpen = openness;
+    air = Math.max(air * Math.exp(-dt / 600), Math.min(1, speed * 2.5));
+    const loudness = bellowsBox.checked ? air : 1;
+
+    // 4) Make the sound
+    if (audio) {
+      const t = audio.currentTime;
+      osc1.frequency.setTargetAtTime(freq, t, 0.03);
+      osc2.frequency.setTargetAtTime(freq, t, 0.03);
+      sub.frequency.setTargetAtTime(freq / 2, t, 0.03);
+      master.gain.setTargetAtTime(MAX_VOLUME * loudness, t, 0.08);
+    }
+
+    // 5) Update what you see
+    noteNameEl.textContent = audio ? label : "-";
+    noteHzEl.textContent = audio ? Math.round(freq) + " Hz" : "";
+    angleEl.textContent = Math.round(15 + openness * 110) + "\u00B0";
+    drawBellows(openness);
+    if (stateEl.textContent !== stateText) stateEl.textContent = stateText;
+
+    if (now > nextJoke && audio) {
+      jokeEl.textContent = JOKES[jokeIndex % JOKES.length];
+      jokeIndex++;
+      nextJoke = now + 7000;
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+</script>
+</body>
+</html>
