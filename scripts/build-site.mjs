@@ -15,8 +15,8 @@ const OUT = path.join(ROOT, "_site");
 
 // Each track: [folder under modules/, human-readable label]
 const TRACKS = [
-  ["buildathon-most-inconvenient-feature", "🧩 Most Inconvenient"],
-  ["buildathon-most-useless-feature", "🗑️ Most Useless"],
+  ["buildathon-most-inconvenient-feature", "Most Inconvenient"],
+  ["buildathon-most-useless-feature", " Most Useless"],
 ];
 
 // Reset output dir.
