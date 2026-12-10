@@ -3,9 +3,10 @@
 ## Team members
 | Name | Email | CMS ID |
 |------|-------|--------|
-| YOUR NAME | your.email@example.com | 123456 |
+| Uswa Khan | ukhan.msaias25seecs@seecs.edu.pk | 538469 |
+| Fizza Zehra | fizzazehra.0332@gmail.com | 538486 |
 
-(Add one row per team member.)
+
 
 ## Project
 **RandoPresent** is an attendance system that ignores whether students actually showed up. Upload a CSV (or add students by hand), press **Mark**, and it randomly marks each student present or absent, then locks the result forever. You can also switch on bias against a chosen gender or age range, because fairness is inconvenient.
