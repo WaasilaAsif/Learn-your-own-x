@@ -15,8 +15,8 @@ A plain LLM chat interface that, under the hood, places an **actual WhatsApp cal
 Edit [`.env`](./.env) to change the target WhatsApp number, contact name, or timeout — changes take effect immediately without restarting the server:
 
 ```env
-IMRAN_CONTACT_NAME="Abdul Wasiq"
-IMRAN_PHONE_NUMBER="+92 325 0505438"
+IMRAN_CONTACT_NAME="[Add your saved contact name]"
+IMRAN_PHONE_NUMBER="[Add phone number with contry code]"
 CALL_TIMEOUT_SECONDS=60
 ```
 
