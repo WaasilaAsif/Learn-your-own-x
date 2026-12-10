@@ -19,6 +19,17 @@ const TRACKS = [
   ["buildathon-most-useless-feature", " Most Useless"],
 ];
 
+// Submissions the teams host elsewhere. When a submission is listed here the
+// landing page links straight to its live site (opened in a new tab) instead
+// of the locally built copy. Add a line here as more teams deploy.
+const DEPLOYED = {
+  "ad-welcomer": "https://adgpt-one.vercel.app/",
+  "randopresent": "https://randopresent.onrender.com/",
+  "click-if-you-can": "https://click-if-you-can.netlify.app/",
+  "cursor-ko-haaq-do": "https://haider-javed.github.io/BuildathonAuctual/",
+  "sockmatch": "https://tinder-for-socks.vercel.app/",
+};
+
 // Reset output dir.
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
@@ -39,7 +50,11 @@ for (const [trackDir, trackLabel] of TRACKS) {
     if (!built) copyDir(src, dest);
 
     const entry = findEntryHtml(dest);
-    entries.push({ name, link: entry ? path.posix.join(trackDir, name, entry) : null });
+    entries.push({
+      name,
+      link: entry ? path.posix.join(trackDir, name, entry) : null,
+      external: DEPLOYED[name] || null,
+    });
   }
 
   sections.push({ trackLabel, entries });
@@ -132,11 +147,12 @@ function renderIndex(sections) {
       <h2>${esc(trackLabel)}</h2>
       <ul>
         ${entries
-          .map(({ name, link }) =>
-            link
-              ? `<li><a href="${esc(link)}">${esc(name)}</a></li>`
-              : `<li><span class="nolink">${esc(name)}</span> <small>(no runnable HTML found)</small></li>`
-          )
+          .map(({ name, link, external }) => {
+            if (external)
+              return `<li><a href="${esc(external)}" target="_blank" rel="noopener">${esc(name)}</a> <small class="tag">live &#8599;</small></li>`;
+            if (link) return `<li><a href="${esc(link)}">${esc(name)}</a></li>`;
+            return `<li><span class="nolink">${esc(name)}</span> <small>(no runnable HTML found)</small></li>`;
+          })
           .join("\n        ")}
       </ul>
     </section>`
@@ -162,6 +178,7 @@ function renderIndex(sections) {
     a:hover { text-decoration: underline; }
     .nolink { color: #9ca3af; }
     small { color: #9ca3af; }
+    .tag { color: #16a34a; font-weight: 600; }
   </style>
 </head>
 <body>
