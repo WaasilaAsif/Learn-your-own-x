@@ -1,9 +1,9 @@
 # Open Hackathons: Dec 2026 to Apr 2027
 >Updated every Monday
 
-Online, open-to-join hackathons from **Devpost**, **Starfield Labs (formerly lablab.ai)**, **MLH**, **Devfolio** and **Unstop**, sorted by deadline. Invite-only, in-person-only and already-closed events are left out.
+Online, open-to-join hackathons from **Devpost**, **Starfield Labs (formerly lablab.ai)** and **MLH**, sorted by deadline. Invite-only, in-person-only and already-closed events are left out, and so are India-only platforms (Unstop, most of Devfolio), since we're in Pakistan.
 
-> Prizes and dates are as listed on each platform on 15 Dec 2026. Always check the event page for exact deadline times (time zones differ), eligibility (some are students-only, teens-only or country-only) and full rules. "(opens …)" means submissions haven't opened yet; you can usually register now.
+> Prizes and dates are as listed on each platform on 15 Dec 2026. Always check the event page for exact deadline times (time zones differ), eligibility (some are students-only, teens-only or country-only; ⚠️ marks events run by Indian colleges, which are often India-only) and full rules. "(opens …)" means submissions haven't opened yet; you can usually register now.
 
 **Forming a team or want help? Further details in the GDGoC NUST Discord: https://discord.gg/6Y6dqCuPN**
 
@@ -28,7 +28,6 @@ Online, open-to-join hackathons from **Devpost**, **Starfield Labs (formerly lab
 | [Syntax Hacks 2026](https://syntax-hacks-2026.devpost.com/) | Devpost | Jan 17 | $9,420 | Open Ended |
 | [Arbiter Hacks V1](https://arbiter-hacks-v1.devpost.com/) | Devpost | Dec 21 | $7,800 | Beginner Friendly, AI, Open Ended |
 | [Dark Factory Hackathon](https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon) | Starfield Labs | Dec 21 | $3,500 | Multi-agent AI, open models |
-| [Hacktron 2026](https://unstop.com/hackathons/hacktron-2026-shree-venkateshwara-hi-tech-engineering-college-1860794) | Unstop | Register by Dec 20 | ₹175,000 | Open (check eligibility) |
 
 ## 📅 Devpost: full list by deadline
 
@@ -58,8 +57,8 @@ Online, open-to-join hackathons from **Devpost**, **Starfield Labs (formerly lab
 | Hackathon | Deadline | Prizes | Themes |
 |---|---|---|---|
 | [Codegeist 2026](https://codegeist2026.devpost.com/) | Dec 22 | $120,000 | AI, Enterprise, Productivity |
-| [Larpathon](https://larpathon1.devpost.com/) | Dec 22 (opens Dec 22) | — | AI, Open Ended, Voice skills |
-| [Inceptrix 3.0](https://inceptrix-hackathon.devpost.com/) | Dec 24 | — | Beginner Friendly, Education, Web |
+| ⚠️ [Larpathon](https://larpathon1.devpost.com/) | Dec 22 (opens Dec 22) | — | AI, Open Ended, Voice skills |
+| ⚠️ [Inceptrix 3.0](https://inceptrix-hackathon.devpost.com/) | Dec 24 | — | Beginner Friendly, Education, Web |
 | [FRONTIER//26](https://frontier26.devpost.com/) | Dec 24 | — | AI, Beginner Friendly, Low/No Code |
 | [SLAY HACKS](https://slayy-hacks.devpost.com/) | Dec 25 | $4,500 | Beginner Friendly, Open Ended, AI |
 | [GenHacks](https://genhacks-open.devpost.com/) | Dec 26 | CAD 1,050 | Beginner Friendly, IoT, AI |
@@ -94,7 +93,7 @@ Online, open-to-join hackathons from **Devpost**, **Starfield Labs (formerly lab
 | [Checkpoint 1: Games for Good](https://checkpoint-1.devpost.com/) | Jan 10 (opens Jan 8) | $15,560 | Gaming, AI, Social Good |
 | [AI in Finance: Investing & Financial Decisions](https://ai-in-finance-investing.devpost.com/) | Jan 10 | — | Beginner Friendly, FinTech, AI |
 | [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/) | Jan 11 | $10,000 | AI, Web, Social Good |
-| [CSAIC Hack-AI-Thon](https://csaic-hackaithon.devpost.com/) | Jan 11 (opens Jan 8) | — | Education, AI, Social Good |
+| ⚠️ [CSAIC Hack-AI-Thon](https://csaic-hackaithon.devpost.com/) | Jan 11 (opens Jan 8) | — | Education, AI, Social Good |
 | [Cloud9 x JetBrains: Sky's The Limit](https://cloud9.devpost.com/) | Jan 12 | $25,000 | Databases, Gaming, AI |
 | [Syntax Summit](https://syntax-summit.devpost.com/) | Jan 14 | — | DevOps, AI, Robotic Process Automation |
 | [12 Days of AI](https://12-days-of-ai.devpost.com/) | Jan 14 (opens Dec 25) | — | Beginner Friendly, AI, Open Ended |
@@ -106,7 +105,7 @@ Online, open-to-join hackathons from **Devpost**, **Starfield Labs (formerly lab
 | [Women in Data 2026](https://women-in-data-2026.devpost.com/) | Jan 23 (opens Jan 20) | €500 | Education, FinTech, AI |
 | [UniHacks](https://unihacks-youth.devpost.com/) | Jan 25 | — | Beginner Friendly, Education, Social Good |
 | [Twilio Voice AI Hackathon](https://twilio.devpost.com/) | Jan 25 | $30,000 | AI, Communication, Voice skills |
-| [HACKRISE'26](https://hackrise-26.devpost.com/) | Jan 31 | ₹1,000 | DevOps, AI, Web |
+| ⚠️ [HACKRISE'26](https://hackrise-26.devpost.com/) | Jan 31 | ₹1,000 | DevOps, AI, Web |
 
 ### February and later
 
@@ -153,31 +152,7 @@ Beginner-friendly weeks of challenges, live sessions and Discord community. Rewa
 | [GHW: Beginners](https://ghw.mlh.com/events) | Jan 8 to 15 | Beginner builders, kick off the year |
 | [GHW: Agents](https://ghw.mlh.com/events) | Feb 5 to 11 | AI agents |
 
-MLH's main-season hackathons for Jan to Feb 2027 are all in-person (US, Canada, UK, India), so they aren't listed here; see [mlh.io/seasons/2027/events](https://mlh.io/seasons/2027/events) if you're travelling.
-
-## 🧡 Devfolio
-
-Most open Devfolio hackathons right now are in-person in India. Online ones worth a look:
-
-| Event | Apply by | Runs | Notes |
-|---|---|---|---|
-| [Winter of Code 6.0](https://woc6.devfolio.co/) | ~Dec 30 | From Jan 10 | Open-source contribution program (GSoC-style) run by GDG on Campus IIIT Kalyani; free, solo |
-
-## 🟦 Unstop (online only)
-
-Most Unstop events are run by Indian colleges and companies, and many are limited to Indian students. **Check eligibility before registering.** Dates below are registration deadlines; prizes are in INR.
-
-| Event | Register by | Prizes | Notes |
-|---|---|---|---|
-| [Sherlock'D: Detective-Themed CTF](https://unstop.com/hackathons/sherlockd-a-detective-themed-capture-the-flag-challenge-rv-college-of-engineering-rvce-bangalore-1847407) | Dec 18 | — | Capture the Flag (cybersecurity), RVCE |
-| [Script Wars 2026](https://unstop.com/hackathons/script-wars-2026-opencode-indian-institute-of-information-technology-iiit-allahabad-1862855) | Dec 20 | ₹5,000 | IIIT Allahabad |
-| [Hacktron 2026](https://unstop.com/hackathons/hacktron-2026-shree-venkateshwara-hi-tech-engineering-college-1860794) | Dec 20 | ₹175,000 | Runs to Feb 6 |
-| [AI Agent Hackathon 2026](https://unstop.com/hackathons/ai-agent-hackathon-2026-cosmicraft-labs-1852831) | Dec 25 | ₹50,000+ | AI agents, Cosmicraft Labs |
-| [First Orbit: Build using Kepler](https://unstop.com/hackathons/first-orbit-build-using-kepler-ai-charge-labs-1856637) | Dec 29 | ₹30,000+ | AI Charge Labs |
-| [ASIA Hackathon](https://unstop.com/hackathons/asia-hackathon-2027-devharbour-1859609) | Jan 3 | ₹13,000 | DevHarbour |
-| [Code Guerra 2026](https://unstop.com/hackathons/code-guerra-2026-opencode-indian-institute-of-information-technology-iiit-allahabad-1863695) | Jan 8 | ₹5,000 | IIIT Allahabad |
-| [Hack Devengers 3.0](https://unstop.com/hackathons/hack-devengers-30-devengers-1857389) | Jan 23 | ₹70,000+ | Devengers |
-| [Hack On-Line](https://unstop.com/hackathons/hack-on-line-hack-on-line-1859718) | Jan 30 | — | Runs to Feb 28 |
+MLH's main-season hackathons for Jan to Feb 2027 are all in-person (US, Canada, UK), so they aren't listed here; see [mlh.io/seasons/2027/events](https://mlh.io/seasons/2027/events) if you're travelling.
 
 ## 👀 Coming up / watch for
 
