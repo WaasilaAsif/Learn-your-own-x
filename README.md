@@ -23,6 +23,8 @@
 
 > 🚀 **Hunting for a hackathon to join?** A curated, open-to-join list, refreshed every Monday — see [opportunities/hackathons.md](opportunities/hackathons.md).
 
+> 🎓 **Looking for a fellowship?** Fellowships, funded research internships and paid open-source programs that students in Pakistan can apply to — see [opportunities/fellowships.md](opportunities/fellowships.md).
+
 ---
 Each module is a handout for a live workshop run by GDGoC NUST, and a self-paced guide for anyone else. Every module has starter code that runs on day one, and staged checkpoints you can verify yourself.
 
